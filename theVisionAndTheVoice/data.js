@@ -772,9 +772,9 @@ window.ARCHIVE={
     "In Neuburg’s account, sand fills a gap in the circle and a figure knocks him down. He regains his position. Crowley inscribes the name BABALON, and the manifestation ends."
    ],
    "phenomenology": "The frightening instability is also grammatical. The identity behind the word ‘I’ changes from sentence to sentence, and the scribe must keep deciding who is addressing him.",
-   "art": "A broken mirage of human and serpent faces rises over a triangle in windblown sand. A solitary scribe sits across from it inside a fading circle.",
+   "art": "Choronzon reaches out of a storm of sand toward Victor Neuburg, pen in hand. The faces of a woman and a holy man and the head of a serpent emerge from the apparition. A pale dove lies at each vertex of the triangle.",
    "source": "https://hermetic.net/crowley/the-vision-and-the-voice/aethyr10",
-   "alt": "A seated scribe in a circle faces a figure made of swirling sand in a triangle on a desert plain.",
+   "alt": "Victor Neuburg looks up from his notebook as a fanged Choronzon reaches for him. A woman, an old man and a serpent emerge from its swirling body. Three pale doves lie at the corners of a triangle in the sand.",
    "sessions": [
     {
      "date": "1909-12-06",

@@ -719,6 +719,50 @@ footer {
   display: block;
   border: 1px solid #585640;
 }
+.plate-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.plate-switcher legend {
+  color: var(--soft);
+  font: 12px var(--mono);
+  margin-bottom: 6px;
+}
+.plate-switcher label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 5px 11px;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--soft);
+  font: 14px var(--sans);
+}
+.plate-switcher label:has(:checked) {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: #322f23;
+}
+.plate-switcher input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+dialog .plate-switcher {
+  margin: 10px 5px 0;
+}
+.plate-note {
+  display: block;
+  margin-top: 5px;
+  color: var(--soft);
+  font: 14px/1.5 var(--sans);
+}
 .plate-fig figcaption,
 .photo-fig figcaption {
   margin-top: 7px;

@@ -65,12 +65,82 @@
   dlg.addEventListener("click", (ev) => {
     if (ev.target === dlg) dlg.close();
   });
-  function enlarge(v) {
-    dlg.querySelector("img").src = plate(v.number) + ".webp";
-    dlg.querySelector("img").alt = v.alt || v.art;
-    dlg.querySelector("p").textContent =
-      `Aethyr ${v.number} · ${v.code} — ${v.title}`;
-    dlg.showModal();
+  function setPlateCaption(element, caption, note) {
+    element.textContent = caption;
+    if (note) {
+      const explanation = document.createElement("span");
+      explanation.className = "plate-note";
+      explanation.textContent = note;
+      element.append(explanation);
+    }
+  }
+  function showDialogPlate(src, alt, caption, note) {
+    const image = dlg.querySelector("img");
+    image.src = src;
+    image.alt = alt;
+    setPlateCaption(dlg.querySelector("p"), caption, note);
+    dlg.setAttribute("aria-label", caption);
+  }
+  function bindArtwork(v) {
+    const figure = main.querySelector(".plate-fig");
+    const button = figure.querySelector(".plate-large");
+    const image = button.querySelector("img");
+    const caption = `Aethyr ${v.number} · ${v.code}`;
+    if (v.number !== 10) {
+      button.onclick = () => {
+        showDialogPlate(image.src, image.alt, `${caption} — ${v.title}`);
+        dlg.showModal();
+      };
+      return;
+    }
+
+    const versions = [
+      {
+        title: "Neuburg faces Choronzon",
+        edition: "Primary plate",
+        src: plate(10) + ".webp",
+        alt: v.alt || v.art,
+        note: "In the account, Choronzon takes the forms of a woman, a holy man and a serpent in succession. This plate brings them together in one apparition.",
+      },
+      {
+        title: "The figure in the sand",
+        edition: "Original plate",
+        src: plate(10) + "-original.webp",
+        alt: "A seated scribe in a circle faces a figure made of swirling sand in a triangle on a desert plain.",
+      },
+    ];
+    let current = 0;
+    const makePicker = (group) => {
+      const picker = document.createElement("fieldset");
+      picker.className = "plate-switcher";
+      picker.innerHTML = `<legend>Choose a ZAX plate</legend>${versions.map((art, index) => `<label><input type="radio" name="${group}" value="${index}">${e(art.title)}</label>`).join("")}`;
+      picker.onchange = (event) => select(Number(event.target.value));
+      return picker;
+    };
+    const readerPicker = makePicker("reader-plate");
+    const dialogPicker = makePicker("dialog-plate");
+    const figcaption = figure.querySelector("figcaption");
+    figure.insertBefore(readerPicker, button);
+    function select(index) {
+      current = index;
+      const art = versions[index];
+      for (const picker of [readerPicker, dialogPicker]) {
+        picker.querySelectorAll("input")[index].checked = true;
+      }
+      image.src = art.src;
+      image.alt = art.alt;
+      button.setAttribute("aria-label", `Enlarge ZAX artwork — ${art.title}`);
+      setPlateCaption(figcaption, `${art.edition} · ${art.title} · Select to enlarge`, art.note);
+      if (dlg.open) showDialogPlate(art.src, art.alt, `${caption} — ${art.title}`, art.note);
+    }
+    select(0);
+    button.onclick = () => {
+      const art = versions[current];
+      dlg.append(dialogPicker);
+      showDialogPlate(art.src, art.alt, `${caption} — ${art.title}`, art.note);
+      dlg.showModal();
+      dlg.addEventListener("close", () => dialogPicker.remove(), { once: true });
+    };
   }
   function card(v) {
     const s = v.sessions[0];
@@ -205,7 +275,7 @@
       .join(
         "",
       )}<p>${link("1911 facsimile · p. " + s.sourcePage, s.sourceUrl)} · ${link("Later transcription", v.source)} · <a class="body-link" href="#sources">Compare editions</a></p></details><details id="timeline"><summary>Jump to a date in the chronology</summary><label for="time-jump" class="sr">Select a sitting</label><select id="time-jump" class="select">${chronology.map((t, j) => `<option ${j === idx ? "selected" : ""} value="${sitURL(t)}">${e(t.dateLabel)} · ${e(t.time)} · ${e(t.code)} · ${e(t.shortPlace || t.place)}</option>`).join("")}</select></details></div></article>`;
-    main.querySelector(".plate-large").onclick = () => enlarge(v);
+    bindArtwork(v);
     choose(
       main.querySelector("#time-jump"),
       (ev) => (location.hash = ev.target.value),
@@ -230,7 +300,7 @@
     return `<details class="concordance"><summary>Open the sitting-by-sitting register</summary><div class="table-scroll"><table><thead><tr><th>Aethyr</th><th>Recorded date and time</th><th>Place in the record</th><th>Textual evidence</th></tr></thead><tbody>${chronology.map((s) => `<tr><td><a class="body-link" href="${sitURL(s)}">${s.number} · ${e(s.code)}${s.related ? " (related working)" : ""}</a></td><td>${e(s.dateLabel)}<br>${e(s.time)}</td><td>${e(s.place)}</td><td>${s.sourceNote ? e(s.sourceNote) + " " : ""}${link("1911 facsimile · p. " + s.sourcePage, s.sourceUrl)}</td></tr>`).join("")}</tbody></table></div></details>`;
   }
   function sources() {
-    main.innerHTML = `<div class="wrap gap-b">${heading("Editorial notes", "Sources and field guide", "The atlas follows the thirty Aethyrs of Liber 418. The earliest printed record, later editorial colophons and modern place identifications contribute different kinds of evidence.")}<div class="actions"><a class="btn" href="downloads/vision-and-voice.pdf" target="_blank" rel="noopener">${icon("book")} Read the field guide</a><a class="outline" href="downloads/vision-and-voice.docx" download>${icon("down")} Download Word guide</a></div><h2 class="section-title">Comparing the records</h2><div class="reader-text">${data.notes.map((t) => `<p>${e(t)}</p>`).join("")}</div>${concordance()}<div class="source-list">${data.sources.map((s) => `<article class="source-block panel"><h2>${e(s.title)}</h2><p>${e(s.note || "")}</p>${link("Open source", s.url)}</article>`).join("")}</div><h2 class="section-title">How the visions were recorded</h2><div class="reader-text"><p>In the Enochian system an Aethyr is a realm approached through a particular call. Crowley began with the thirtieth in Mexico. In Algeria he gazed into a stone and spoke what he saw and heard while the poet Victor Neuburg took it down. The place names on this map locate those working sessions. Temples, cities and gardens seen inside the visions belong to the illustrated accounts.</p><p>${link("Crowley’s account of the method", "https://www.bibliotecapleyades.net/crowley/vision_voice/aetyr_intro.htm")} · ${link("Alex Owen on the Algerian journey", "https://press.uchicago.edu/Misc/Chicago/642011.htm")}</p></div><h2 class="section-title">Reading the plates</h2><div class="reader-text"><p>Crowley describes ritual scrying. The thirty original illustrations borrow nested patterns, sudden changes of scale and the felt presence of figures from modern first-person DMT reports. That comparison is an artistic interpretation. The event summaries follow the words of the historical record.</p><p>${link("Interview study of DMT experiences", "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.720717/full")} · <a class="body-link" href="art/plate-prompts.txt">ImageGen plate prompts</a></p></div><h2 class="section-title">Geography and photographs</h2><div class="reader-text"><p>The map groups encounters by recorded locality. Its solid markers identify named settlements or features. Open markers stand for areas, routes and proposed identifications. Lines between named Algerian towns show their sequence. Select any marker to read its location evidence and photographic credit.</p><p>Regional relief is shaded and recoloured from Mapzen elevation tiles. Mexican relief comes from INEGI (Continental Relief, 2016). Global SRTM and GMTED2010 data are courtesy of the U.S. Geological Survey, and ETOPO1 comes from NOAA. Country outlines come from Natural Earth. Leaflet handles panning, zooming and selection. ${link("Mapzen terrain attribution", "https://github.com/tilezen/joerd/blob/master/docs/attribution.md")} · ${link("Natural Earth", "https://www.naturalearthdata.com/")} · ${link("Leaflet", "https://leafletjs.com/")}</p><p>Photographs have been resized and converted to WebP. Index thumbnails crop the frame. Each photograph retains its stated licence. Credits and original files are linked in the <a class="body-link" href="#places">place index</a>. The date and caption on each photograph identify its relationship to the journey.</p></div></div>`;
+    main.innerHTML = `<div class="wrap gap-b">${heading("Editorial notes", "Sources and field guide", "The atlas follows the thirty Aethyrs of Liber 418. The earliest printed record, later editorial colophons and modern place identifications contribute different kinds of evidence.")}<div class="actions"><a class="btn" href="downloads/vision-and-voice.pdf" target="_blank" rel="noopener">${icon("book")} Read the field guide</a><a class="outline" href="downloads/vision-and-voice.docx" download>${icon("down")} Download Word guide</a></div><h2 class="section-title">Comparing the records</h2><div class="reader-text">${data.notes.map((t) => `<p>${e(t)}</p>`).join("")}</div>${concordance()}<div class="source-list">${data.sources.map((s) => `<article class="source-block panel"><h2>${e(s.title)}</h2><p>${e(s.note || "")}</p>${link("Open source", s.url)}</article>`).join("")}</div><h2 class="section-title">How the visions were recorded</h2><div class="reader-text"><p>In the Enochian system an Aethyr is a realm approached through a particular call. Crowley began with the thirtieth in Mexico. In Algeria he gazed into a stone and spoke what he saw and heard while the poet Victor Neuburg took it down. The place names on this map locate those working sessions. Temples, cities and gardens seen inside the visions belong to the illustrated accounts.</p><p>${link("Crowley’s account of the method", "https://www.bibliotecapleyades.net/crowley/vision_voice/aetyr_intro.htm")} · ${link("Alex Owen on the Algerian journey", "https://press.uchicago.edu/Misc/Chicago/642011.htm")}</p></div><h2 class="section-title">Reading the plates</h2><div class="reader-text"><p>Crowley describes ritual scrying. The illustrations for the thirty Aethyrs borrow nested patterns, sudden changes of scale and the felt presence of figures from modern first-person DMT reports. That comparison is an artistic interpretation. The event summaries follow the words of the historical record.</p><p>${link("Interview study of DMT experiences", "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.720717/full")} · <a class="body-link" href="art/plate-prompts.txt">ImageGen plate prompts</a></p></div><h2 class="section-title">Geography and photographs</h2><div class="reader-text"><p>The map groups encounters by recorded locality. Its solid markers identify named settlements or features. Open markers stand for areas, routes and proposed identifications. Lines between named Algerian towns show their sequence. Select any marker to read its location evidence and photographic credit.</p><p>Regional relief is shaded and recoloured from Mapzen elevation tiles. Mexican relief comes from INEGI (Continental Relief, 2016). Global SRTM and GMTED2010 data are courtesy of the U.S. Geological Survey, and ETOPO1 comes from NOAA. Country outlines come from Natural Earth. Leaflet handles panning, zooming and selection. ${link("Mapzen terrain attribution", "https://github.com/tilezen/joerd/blob/master/docs/attribution.md")} · ${link("Natural Earth", "https://www.naturalearthdata.com/")} · ${link("Leaflet", "https://leafletjs.com/")}</p><p>Photographs have been resized and converted to WebP. Index thumbnails crop the frame. Each photograph retains its stated licence. Credits and original files are linked in the <a class="body-link" href="#places">place index</a>. The date and caption on each photograph identify its relationship to the journey.</p></div></div>`;
   }
   function missing() {
     main.innerHTML = `<div class="wrap section"><h1>Entry unavailable</h1><a class="body-link" href="#aethyrs">Open the Aethyr index</a></div>`;
