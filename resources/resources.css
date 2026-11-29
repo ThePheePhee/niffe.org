@@ -1,12 +1,10 @@
-
-.resources-page{position:relative;max-width:1000px;padding:48px clamp(28px,7vw,88px) 40px;margin:auto}
-.home{font-size:36px;color:var(--gold);text-decoration:none;letter-spacing:-.04em}.home span{color:#766180;margin-left:12px;font-size:27px}
-header{margin-bottom:64px}h1{font-size:clamp(64px,9vw,100px);margin:0 0 16px;letter-spacing:-.035em}
-.intro{color:var(--muted);font-size:23px;margin:0 0 42px}.resource-list{list-style:none;padding:0;margin:0}
-.resource-list li{border-top:1px solid #c7aa702b}.resource-list li:last-child{border-bottom:1px solid #c7aa702b}
-.resource{display:flex;gap:28px;align-items:center;justify-content:space-between;padding:25px 0;text-decoration:none;color:var(--text)}
-h2{font-size:30px;line-height:1.15;font-weight:400;margin:0 0 8px;transition:color .2s}
-.resource p{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:520px}
-.arrow{color:#bda0d0;font-size:25px;transition:transform .2s}.resource:hover h2{color:var(--gold)}.resource:hover .arrow{transform:translate(3px,-3px)}
-.mandala-scene{opacity:.18;left:91%;top:45%;width:950px}footer{margin-top:36px}footer a{font:12px Arial,Helvetica,sans-serif;color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}footer a:hover{color:var(--gold)}
-@media(max-width:600px){.resources-page{padding-top:28px}header{margin-bottom:44px}.intro{margin-bottom:32px}.resource{padding:23px 0}h2{font-size:27px}.resource p{font-size:12px}.mandala-scene{left:130%;opacity:.14}}
+@font-face{font-family:Cormorant;src:url('/fonts/CormorantGaramond.woff2') format('woff2');font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;font-family:Cormorant,Georgia,serif;color:#e6dfe9;background:#09070d}*{box-sizing:border-box}body{margin:0}a{color:inherit}a:focus-visible{outline:1px solid #d3b1ef;outline-offset:6px}
+.artwork{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.artwork img{width:100%;height:100%;object-fit:cover;object-position:40% 50%;filter:saturate(.75);opacity:.43}.artwork:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#09070d33 0%,#09070d44 23%,#09070de8 51%,#09070df5 100%),linear-gradient(180deg,#09070dc9,transparent 45%,#09070dce)}
+.resources-page{padding:52px clamp(28px,4.5vw,72px) 32px;max-width:1800px;margin:auto}header{position:relative}.home{display:inline-block;font-size:64px;font-weight:400;line-height:1;letter-spacing:-.055em;color:#ddc7ab;text-decoration:none}.home:hover{color:#eddac2}
+main{display:grid;grid-template-columns:42% 1fr;gap:5%;padding-top:72px;align-items:start}.introduction{position:sticky;top:34vh;padding-top:60px}h1{font-size:clamp(60px,6.4vw,100px);font-weight:400;letter-spacing:-.045em;line-height:1;margin:0 0 22px;color:#ddc7ab}.intro{font-size:24px;line-height:1.3;color:#c0afc9;margin:0}
+.resource-list{list-style:none;padding:0;margin:0;max-width:720px}.resource-list li{border-top:1px solid #d5bbdf26}.resource-list li:last-child{border-bottom:1px solid #d5bbdf26}.resource{display:block;padding:26px 0 28px;text-decoration:none}.resource h2{font-size:31px;line-height:1.12;font-weight:400;letter-spacing:-.01em;margin:0 0 10px;color:#e1d7e8;transition:color .2s}.resource p{font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;color:#b8adbf;max-width:590px;margin:0}.resource:hover h2{color:#dfbe93}.medium{display:block;font:11px Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#bc9cd3;margin-bottom:12px}
+footer{margin:32px 0 0 47%}footer a{display:inline-flex;min-height:44px;align-items:center;font:14px Arial,Helvetica,sans-serif;color:#b8adbf;text-decoration:none}footer a:hover{color:#ddc7ab}
+@media(min-width:1700px){.introduction{top:30vh}}
+@media(max-width:800px){.resources-page{padding:32px 28px 24px}.home{font-size:54px}main{display:block;padding-top:66px}.introduction{position:static;padding:0 0 46px}h1{font-size:64px;margin-bottom:16px}.intro{font-size:23px}.artwork img{object-position:35% 50%;opacity:.24}.artwork:after{background:linear-gradient(180deg,#09070d66,#09070dad 40%,#09070de8 75%)}.resource h2{font-size:29px}.resource{padding:25px 0}.resource p{font-size:14px}footer{margin:24px 0 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
