@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50" fill="none" stroke="#dfb570" stroke-width="1.4"><path d="M3 25Q25 1 47 25 25 49 3 25Z"/><circle cx="25" cy="25" r="10.3"/><circle cx="25" cy="25" r="4.1" fill="#dfb570"/><path d="M25 1v8m0 32v8M14 5l3 6m16 28 3 6M36 5l-3 6M17 39l-3 6M5 13l6 3m28 18 6 3M45 13l-6 3M11 34l-6 3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Winged solar disk</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffe3a1"/>
+      <stop offset=".53" stop-color="#e9b95e"/>
+      <stop offset="1" stop-color="#b67d35"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".38" cy=".3" r=".7">
+      <stop stop-color="#fff0b9"/>
+      <stop offset=".62" stop-color="#f1bd60"/>
+      <stop offset="1" stop-color="#c8853d"/>
+    </radialGradient>
+    <g id="pinion">
+      <path fill="url(#gold)" stroke="#221721" stroke-width=".8" stroke-linejoin="round"
+        d="M30 24c-6-2-12-2-17-5C8 16 4 12 1 7c0 8 4 16 11 22l-8-4c3 6 8 10 15 13l-8-1c5 6 11 9 20 8z"/>
+      <path fill="none" stroke="#482c49" stroke-width="2" stroke-linecap="round"
+        d="M5.5 16.5c5 7.4 11.8 11.8 21.5 14M10.7 28.5c4.3 4.2 9.4 6.7 15.5 8.4m-8.5 1.9 8.8 3.1"/>
+    </g>
+  </defs>
+  <use href="#pinion"/>
+  <use href="#pinion" transform="translate(64) scale(-1 1)"/>
+  <path d="M27.7 38.8c-2.2 5.3-1.9 10.4 2.1 14.2M36.3 38.8c2.2 5.3 1.9 10.4-2.1 14.2"
+    fill="none" stroke="#d9a54e" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="31" r="12.1" fill="#130f19" stroke="#efc678" stroke-width="1.8"/>
+  <circle cx="32" cy="31" r="9.7" fill="#82538f"/>
+  <circle cx="32" cy="31" r="7.1" fill="url(#sun)"/>
+</svg>

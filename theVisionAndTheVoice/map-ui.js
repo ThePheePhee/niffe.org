@@ -30,14 +30,14 @@ window.buildAtlasMap = ({ places, initial, focus, onSelect }) => {
     pane: "atlasBase",
     interactive: false,
     style: {
-      color: "#76816a",
+      color: "#8e7496",
       weight: 0.65,
-      fillColor: "#414f40",
-      fillOpacity: 0.85,
+      fillColor: "#3d2e49",
+      fillOpacity: 0.94,
     },
   }).addTo(map);
   for (const [id, bounds] of Object.entries(window.ATLAS_RELIEF)) {
-    L.imageOverlay("map/" + id + ".webp", bounds, {
+    L.imageOverlay("map/" + id + ".webp?v=2", bounds, {
       pane: "atlasRelief",
       interactive: false,
       opacity: 1,
@@ -59,9 +59,9 @@ window.buildAtlasMap = ({ places, initial, focus, onSelect }) => {
   if (line.length > 1)
     L.polyline(line, {
       interactive: false,
-      color: "#d0b271",
+      color: "#f3ce80",
       weight: 2.2,
-      opacity: 0.85,
+      opacity: 0.95,
       dashArray: "4 6",
     }).addTo(map);
   const grain = [];
@@ -76,7 +76,7 @@ window.buildAtlasMap = ({ places, initial, focus, onSelect }) => {
       [lat, 98],
     ]);
   L.polyline(grain, {
-    color: "#8c9b88",
+    color: "#b09bb4",
     weight: 0.5,
     opacity: 0.18,
     interactive: false,
@@ -258,18 +258,18 @@ window.buildAtlasMap = ({ places, initial, focus, onSelect }) => {
         halo = L.geoJSON(country, {
           interactive: false,
           style: {
-            color: "#ebc888",
+            color: "#f0ce88",
             opacity: 0.85,
             weight: 1.6,
             dashArray: "5 5",
-            fillColor: "#dab576",
-            fillOpacity: 0.08,
+            fillColor: "#ad86bc",
+            fillOpacity: 0.10,
           },
         }).addTo(map);
     } else if (p.bounds) {
       halo = L.rectangle(p.bounds, {
         interactive: false,
-        color: "#d7c386",
+        color: "#d9b878",
         weight: 1,
         dashArray: "4 5",
         fillOpacity: 0.045,

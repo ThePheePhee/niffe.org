@@ -13,6 +13,8 @@
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
     grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+    previous: '<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
+    next: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
     down: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
     globe:
       '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
@@ -54,6 +56,7 @@
   const entryURL = (v) => `#journey/${v.number}/1`;
   const sitsAt = (id) => chronology.filter((s) => s.placeId === id);
   let liveMap = null,
+    featuredIndex = 0,
     previousScreen = "",
     selectedPlace = "aumale";
   const choose = (el, fn) => el?.addEventListener("change", fn);
@@ -210,9 +213,41 @@
       onSelect: sync,
     });
   }
+  function bindFeaturedNavigation() {
+    const image = main.querySelector("#featured-art");
+    const nav = main.querySelector(".featured-nav");
+    const readingLink = nav.querySelector(".featured-link");
+    const number = nav.querySelector(".featured-number");
+    const title = nav.querySelector(".featured-title");
+    function move(direction) {
+      featuredIndex = (featuredIndex + direction + visions.length) % visions.length;
+      const v = visions[featuredIndex];
+      image.alt = v.alt || v.art;
+      image.src = plate(v.number) + ".webp";
+      readingLink.href = entryURL(v);
+      number.textContent = `Read Aethyr ${v.number}`;
+      title.textContent = v.title;
+    }
+    for (const button of nav.querySelectorAll("[data-featured-step]")) {
+      button.onclick = () => move(Number(button.dataset.featuredStep));
+    }
+    nav.onkeydown = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    };
+  }
   function home(isMap) {
     const first = chronology[0];
-    main.innerHTML = `<section class="hero"><img class="hero-art" src="${plate(30)}.webp" alt="${e(byNumber.get(30).alt || byNumber.get(30).art)}" fetchpriority="high"><div class="wrap hero-inner"><div class="hero-copy"><div class="kicker">An illustrated atlas · Liber 418</div><h1>The Vision<br><em>and the Voice</em></h1><p>Follow Aleister Crowley’s thirty visionary encounters, from the first scryings in Mexico to the oases of Algeria.</p><div class="actions"><a class="btn" href="${sitURL(first)}">${icon("compass")} Begin the journey</a><a class="outline" href="#map">${icon("map")} Explore the map</a></div></div><a class="plate-caption" href="${entryURL(byNumber.get(30))}"><span class="fig-no">XXX · TEX</span><span>The four books</span></a></div></section><div class="region-strip"><div class="wrap strip-inner"><span>${icon("eye")} <b>30</b> Aethyrs</span><span>${icon("calendar")} 1900 – 1909</span><span>${icon("pin")} Mexico &amp; Algeria</span><span>${icon("book")} Aleister Crowley</span></div></div><section class="wrap section" id="atlas-map-section"><div class="sectionhead"><div><span class="overline">Geography</span><h2>The journey map</h2><p>Select a place to find the visions recorded there.</p></div><a class="text-link" href="#places">${icon("pin")} All places</a></div>${mapMarkup()}</section><section class="wrap section"><div class="sectionhead"><div><span class="overline">Illustrated plates</span><h2>Visions from the record</h2></div><a class="text-link" href="#aethyrs">${icon("grid")} All 30 Aethyrs</a></div><div class="home-grid">${[30, 24, 10].map((n) => card(byNumber.get(n))).join("")}</div></section>`;
+    const featured = visions[featuredIndex];
+    const featuredNav = `<nav class="featured-nav" aria-label="Featured Aethyrs">
+      <button type="button" class="featured-step" data-featured-step="-1" aria-label="Previous featured Aethyr" aria-controls="featured-art">${icon("previous")}</button>
+      <a class="featured-link" href="${entryURL(featured)}" aria-live="polite" aria-atomic="true"><span class="featured-number">Read Aethyr ${featured.number}</span> <span class="featured-title">${e(featured.title)}</span></a>
+      <button type="button" class="featured-step" data-featured-step="1" aria-label="Next featured Aethyr" aria-controls="featured-art">${icon("next")}</button>
+    </nav>`;
+    main.innerHTML = `<section class="hero"><img id="featured-art" class="hero-art" src="${plate(featured.number)}.webp" alt="${e(featured.alt || featured.art)}" fetchpriority="high"><div class="wrap hero-inner"><div class="hero-copy"><div class="kicker">An illustrated atlas · Liber 418</div><h1>The Vision<br><em>and the Voice</em></h1><p>Follow Aleister Crowley’s thirty visionary encounters, from the first scryings in Mexico to the oases of Algeria.</p><div class="actions"><a class="btn" href="${sitURL(first)}">${icon("compass")} Begin the journey</a><a class="outline" href="#map">${icon("map")} Explore the map</a></div></div>${featuredNav}</div></section><div class="region-strip"><div class="wrap strip-inner"><span>${icon("eye")} <b>30</b> Aethyrs</span><span>${icon("calendar")} 1900 – 1909</span><span>${icon("pin")} Mexico &amp; Algeria</span><span>${icon("book")} Aleister Crowley</span></div></div><section class="wrap section" id="atlas-map-section"><div class="sectionhead"><div><span class="overline">Geography</span><h2>The journey map</h2><p>Select a place to find the visions recorded there.</p></div><a class="text-link" href="#places">${icon("pin")} All places</a></div>${mapMarkup()}</section><section class="wrap section"><div class="sectionhead"><div><span class="overline">Illustrated plates</span><h2>Visions from the record</h2></div><a class="text-link" href="#aethyrs">${icon("grid")} All 30 Aethyrs</a></div><div class="home-grid">${[30, 24, 10].map((n) => card(byNumber.get(n))).join("")}</div></section>`;
+    bindFeaturedNavigation();
     mountMap(byPlace.has(selectedPlace) ? selectedPlace : places[0].id);
     if (isMap)
       requestAnimationFrame(() =>
