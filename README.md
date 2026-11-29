@@ -18,7 +18,7 @@ GitHub Pages publishes the root of `main`.
 
 ## Resources
 
-`/resources/` indexes four independently hosted static tools. The homepage links to it.
+`/resources/` indexes the site's interactive tools, illustrated atlas, and film. The homepage links to it.
 
 | URL | Source snapshot |
 | --- | --- |
@@ -26,6 +26,7 @@ GitHub Pages publishes the root of `main`.
 | `/markovEditor/` | Local Markov project, markov-maker.html, copied 2026-10-04 (not yet in the upstream repository) |
 | `/consciousKnot/` | ThePheePhee/ConsciousKnot, `57fc10ba84647c9046c2791d455a92f0ef5721e7` |
 | `/gyroid/` | ThePheePhee/gyroid-minimal-surface-visualizer, `f9084bab301ff2d8a86a6c5235e839610f813066` |
+| `/theVisionAndTheVoice/` | Aethyr Atlas, `3ae32d01c7829b08e06ffe26db4100dfab5a029c`, contents of `dist/` |
 
 The Markov tools are self-contained HTML. To update either React app, check out its source snapshot, install from its lockfile, and run `npm run build -- --configLoader native --base=/consciousKnot/` (or `--base=/gyroid/`). Copy the resulting dist contents into its corresponding directory here. Preserve the case of the paths; asset URLs are built for these directories. The source repositories remain the development homes; these are deployment snapshots.
 

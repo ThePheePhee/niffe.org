@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101512" />
+    <meta
+      name="description"
+      content="An illustrated atlas of The Vision and the Voice. Follow all thirty Aethyrs through Mexico and Algeria, in time and on the map."
+    />
+    <title>The Vision and the Voice · Aethyr Atlas</title>
+    <link rel="icon" href="emblem.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="leaflet.css" />
+    <link rel="stylesheet" href="atlas.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a href="#home" class="brand"
+          ><img src="emblem.svg" alt="" />Aethyr Atlas</a
+        >
+        <nav aria-label="Primary">
+          <a href="#home" data-nav="home">Atlas</a
+          ><a href="#aethyrs" data-nav="aethyrs">Aethyrs</a
+          ><a href="#places" data-nav="places">Places</a
+          ><a href="#sources" data-nav="sources">Sources</a>
+        </nav>
+        <a
+          class="guide-link"
+          href="downloads/vision-and-voice.pdf"
+          target="_blank"
+          rel="noopener"
+          ><i data-icon="book"></i><span>Field guide</span></a
+        >
+      </div>
+    </header>
+    <main id="content" tabindex="-1"></main>
+    <footer>
+      <div>
+        <a class="brand" href="#home"
+          ><img src="emblem.svg" alt="" />Aethyr Atlas</a
+        ><span>An illustrated companion to Liber 418</span>
+      </div>
+      <a href="#sources">Sources &amp; credits</a>
+    </footer>
+    <dialog id="plate-dialog">
+      <button class="iconbtn dialog-close" aria-label="Close artwork" autofocus>
+        ×</button
+      ><img alt="" />
+      <p></p>
+    </dialog>
+    <noscript
+      >Enable JavaScript for the interactive atlas.
+      <a href="downloads/vision-and-voice.pdf"
+        >Read the illustrated field guide</a
+      >.</noscript
+    >
+    <script src="leaflet.js"></script>
+    <script src="map/world.js"></script>
+    <script src="map/relief.js"></script>
+    <script src="map-ui.js"></script>
+    <script src="data.js"></script>
+    <script src="atlas.js"></script>
+  </body>
+</html>
