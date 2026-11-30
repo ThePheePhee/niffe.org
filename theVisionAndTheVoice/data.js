@@ -499,7 +499,11 @@ window.ARCHIVE={
      "eventText": "Madimi shows the balances, feather and quartz filament. A silver angel speaks of justice and of a future encounter with the Holy Guardian Angel.",
      "dateLabel": "2 December 1909",
      "related": false,
-     "order": 13
+     "order": 13,
+     "plateSrc": "art/17.webp",
+     "plateThumb": "art/17-small.webp",
+     "plateTitle": "Madimi’s balances",
+     "plateAlt": "An azure feather stretches across a pair of gold scales. Beneath them, a dark winged figure stands inside a blue sphere."
     },
     {
      "date": "1909-12-02",
@@ -518,7 +522,11 @@ window.ARCHIVE={
      "eventText": "Following the early-morning instruction, Crowley records a solitary meditation in a ridge shelter. The footnote gives the place and hours, with no separate visionary narrative.",
      "dateLabel": "2 December 1909",
      "related": true,
-     "order": 14
+     "order": 14,
+     "plateSrc": "art/17-s2.webp",
+     "plateThumb": "art/17-s2-small.webp",
+     "plateTitle": "Noon on the ridge",
+     "plateAlt": "A bareheaded traveller sits alone in the mouth of a shaded rock shelter. Noon sunlight falls across his shoulders and the folded desert ridges beyond."
     }
    ],
    "note": ""
@@ -630,7 +638,11 @@ window.ARCHIVE={
      "eventText": "On Da’leh Addin, Crowley tears black veils. A star-marked angel appears in an earthquake and tells him to return after dark.",
      "dateLabel": "3 December 1909",
      "related": false,
-     "order": 17
+     "order": 17,
+     "plateSrc": "art/14-s1.webp",
+     "plateThumb": "art/14-s1-small.webp",
+     "plateTitle": "The veils tear",
+     "plateAlt": "A bright star shines on the brow of an angel with raised arms. Torn layers of black gauze spiral around the figure, revealing a sunlit mountainside through a gap."
     },
     {
      "date": "1909-12-03",
@@ -649,7 +661,11 @@ window.ARCHIVE={
      "eventText": "At Bou Saâda, the angel returns. What first looked like rocks becomes a company of silent hooded adepts, each a dark pyramid.",
      "dateLabel": "3 December 1909",
      "related": false,
-     "order": 18
+     "order": 18,
+     "plateSrc": "art/14.webp",
+     "plateThumb": "art/14-small.webp",
+     "plateTitle": "The hooded city",
+     "plateAlt": "A hooded figure sits among receding rows of dark pyramids and silent figures. Small golden lights punctuate the darkness."
     }
    ],
    "note": ""
@@ -977,7 +993,11 @@ window.ARCHIVE={
      "eventText": "An avenue of pylons ascends to a chamber under a silver star. An angel discusses upward and downward arrows and tells Crowley to resume on the road.",
      "dateLabel": "12 December 1909",
      "related": false,
-     "order": 27
+     "order": 27,
+     "plateSrc": "art/05-s1.webp",
+     "plateThumb": "art/05-s1-small.webp",
+     "plateTitle": "The star above the shrine",
+     "plateAlt": "Terraced avenues of stone gateways climb toward a circular summit shrine. A single silver star shines above it in the dark sky."
     },
     {
      "date": "1909-12-13",
@@ -996,7 +1016,11 @@ window.ARCHIVE={
      "eventText": "Eros offers his bow. The black arrow wounds Crowley, a greater arrow burns among the stars and personal memories finally obscure it.",
      "dateLabel": "13 December 1909",
      "related": false,
-     "order": 28
+     "order": 28,
+     "plateSrc": "art/05-s2.webp",
+     "plateThumb": "art/05-s2-small.webp",
+     "plateTitle": "The motionless arrow",
+     "plateAlt": "Twin white plumes crown a golden shaft suspended above a violet sea. Its silver point hangs still while spirals of fire sweep around it."
     }
    ],
    "note": ""
@@ -1110,7 +1134,11 @@ window.ARCHIVE={
      "eventText": "A woman on a bull, associations with Cain and a white rose appear. Crowley says he is still outside the veil and breaks off to prepare again.",
      "dateLabel": "18 December 1909",
      "related": false,
-     "order": 31
+     "order": 31,
+     "plateSrc": "art/02-s1.webp",
+     "plateThumb": "art/02-s1-small.webp",
+     "plateTitle": "The rose before the veil",
+     "plateAlt": "A white swan holds a cream-coloured rose by its stem within a misted stone. Beyond its edge, the faint outline of a rider on a bull appears in shadow."
     },
     {
      "date": "1909-12-18",
@@ -1129,7 +1157,11 @@ window.ARCHIVE={
      "eventText": "Crowley interprets the Call of the Aethyrs as three arrows appear. Heat rises from his feet and he feels close to an obstacle. He puts the stone away and considers the hot springs.",
      "dateLabel": "18 December 1909",
      "related": false,
-     "order": 32
+     "order": 32,
+     "plateSrc": "art/02-s2.webp",
+     "plateThumb": "art/02-s2-small.webp",
+     "plateTitle": "Three arrows in the stone",
+     "plateAlt": "Three dark shafts cross at their midpoints in a brilliant pearl-white stone. Two arrowheads point diagonally upwards and the third points straight down."
     },
     {
      "date": "1909-12-18",
@@ -1148,7 +1180,11 @@ window.ARCHIVE={
      "eventText": "Lightning strikes above a black pyramid. A radiant lens appears at its tip. Images of birth and repeated invocations culminate in a direction to wait for the half moon.",
      "dateLabel": "18 December 1909",
      "related": false,
-     "order": 33
+     "order": 33,
+     "plateSrc": "art/02-s3.webp",
+     "plateThumb": "art/02-s3-small.webp",
+     "plateTitle": "Light at the pyramid’s apex",
+     "plateAlt": "A white almond-shaped opening shines at the tip of a black pyramid. A dark cross stretches behind it as violet forks of lightning branch overhead."
     },
     {
      "date": "1909-12-20",
@@ -1167,7 +1203,11 @@ window.ARCHIVE={
      "eventText": "Faint flute and bell tones accompany hymns and quick-changing scenes. Crowley describes the elusive angel in star-patterned black and a white eagle flying through a forest of fire.",
      "dateLabel": "20 December 1909",
      "related": false,
-     "order": 35
+     "order": 35,
+     "plateSrc": "art/02-s4.webp",
+     "plateThumb": "art/02-s4-small.webp",
+     "plateTitle": "The eagle in the forest of fire",
+     "plateAlt": "A white eagle spreads its wings above a forest of flame. In the smoke behind it, an angel wears a dark starry robe with a green collar."
     }
    ],
    "note": ""

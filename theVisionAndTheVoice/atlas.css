@@ -778,6 +778,48 @@ footer {
   display: block;
   border: 1px solid var(--metal);
 }
+.sitting-plates {
+  margin-top: 16px;
+}
+.sitting-plates .control-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--accent);
+}
+.sitting-plate-list {
+  display: flex;
+  gap: 7px;
+  align-items: stretch;
+}
+.sitting-plate {
+  display: flex;
+  flex: 1 1 0;
+  max-width: 118px;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.sitting-plate img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.sitting-plate span {
+  font: 13px/1.25 var(--sans);
+  padding: 6px;
+}
+.sitting-plate:hover,
+.sitting-plate[aria-current="step"] {
+  border-color: var(--accent);
+  color: var(--gold-light);
+}
+.sitting-plate[aria-current="step"] {
+  box-shadow: 0 2px 0 var(--accent);
+}
 .plate-switcher {
   display: flex;
   flex-wrap: wrap;

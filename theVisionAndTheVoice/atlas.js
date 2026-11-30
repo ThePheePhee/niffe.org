@@ -55,6 +55,20 @@
   const sitURL = (s) => `#journey/${s.number}/${s.index + 1}`;
   const entryURL = (v) => `#journey/${v.number}/1`;
   const sitsAt = (id) => chronology.filter((s) => s.placeId === id);
+  function sittingLabel(v, s, compact = false) {
+    if (s.related) return "Related working";
+    if (v.sessions.some((entry) => entry.related)) return "Vision sitting";
+    return `Sitting ${s.index + 1}${compact ? "" : " of " + v.sessions.length}`;
+  }
+  function sittingArtwork(v, s) {
+    const overview = plate(v.number);
+    return {
+      src: s.plateSrc || overview + ".webp",
+      thumb: s.plateThumb || s.plateSrc || overview + "-small.webp",
+      alt: s.plateAlt || (s.plateSrc ? s.plateTitle || v.title : v.alt || v.art),
+      title: s.plateTitle || v.title,
+    };
+  }
   let liveMap = null,
     featuredIndex = 0,
     previousScreen = "",
@@ -84,14 +98,14 @@
     setPlateCaption(dlg.querySelector("p"), caption, note);
     dlg.setAttribute("aria-label", caption);
   }
-  function bindArtwork(v) {
+  function bindArtwork(v, plateTitle) {
     const figure = main.querySelector(".plate-fig");
     const button = figure.querySelector(".plate-large");
     const image = button.querySelector("img");
     const caption = `Aethyr ${v.number} · ${v.code}`;
     if (v.number !== 10) {
       button.onclick = () => {
-        showDialogPlate(image.src, image.alt, `${caption} — ${v.title}`);
+        showDialogPlate(image.src, image.alt, `${caption} — ${plateTitle}`);
         dlg.showModal();
       };
       return;
@@ -159,7 +173,7 @@
     const sits = sitsAt(id);
     const box = document.querySelector("#map-info");
     if (!box || !p) return;
-    box.innerHTML = `<label class="control-label" for="map-place">Map location</label><select id="map-place" class="select">${places.map((q) => `<option value="${e(q.id)}" ${p.id === q.id ? "selected" : ""}>${e(q.name)}</option>`).join("")}</select><span class="overline">${e(p.country)} · ${e(p.precision)}</span><p>${e(p.shortDescription || p.description)}</p><div class="map-sittings">${sits.map((s) => `<a href="${sitURL(s)}" title="${e(s.dateLabel + " · " + s.time)}">${e(s.code)}${byNumber.get(s.number).sessions.length > 1 ? " · " + (s.index + 1) : ""}</a>`).join("")}</div><a class="text-link" href="#place/${e(p.id)}">${icon("pin")} Place notes &amp; photograph</a>`;
+    box.innerHTML = `<label class="control-label" for="map-place">Map location</label><select id="map-place" class="select">${places.map((q) => `<option value="${e(q.id)}" ${p.id === q.id ? "selected" : ""}>${e(q.name)}</option>`).join("")}</select><span class="overline">${e(p.country)} · ${e(p.precision)}</span><p>${e(p.shortDescription || p.description)}</p><div class="map-sittings">${sits.map((s) => `<a href="${sitURL(s)}" title="${e([s.dateLabel, s.time, s.plateTitle].filter(Boolean).join(" · "))}">${e(s.code)}${byNumber.get(s.number).sessions.length > 1 ? " · " + (s.index + 1) : ""}</a>`).join("")}</div><a class="text-link" href="#place/${e(p.id)}">${icon("pin")} Place notes &amp; photograph</a>`;
     choose(box.querySelector("select"), (ev) =>
       liveMap.select(ev.target.value, true),
     );
@@ -289,18 +303,34 @@
     select.onchange = filter;
     filter();
   }
+  function sittingPlatePicker(v, active) {
+    const links = chronology.filter((s) => s.number === v.number).map((s) => {
+      const art = sittingArtwork(v, s);
+      const label = sittingLabel(v, s, true);
+      const detail = [label, art.title, s.dateLabel, s.time].join(" · ");
+      return `<a class="sitting-plate" href="${sitURL(s)}"${s.index === active ? ' aria-current="step"' : ""} aria-label="${e(detail)}" title="${e(detail)}"><img src="${e(art.thumb)}" alt="" loading="lazy"><span>${e(label)}</span></a>`;
+    });
+    return `<nav class="sitting-plates" aria-label="Sittings in ${e(v.code)}"><span class="control-label">Sittings in ${e(v.code)}</span><div class="sitting-plate-list">${links.join("")}</div></nav>`;
+  }
   function reading(n, i) {
     const v = byNumber.get(n);
     if (!v || !v.sessions[i]) return missing();
     const s = chronology.find((x) => x.number === n && x.index === i),
       idx = chronology.indexOf(s),
       p = byPlace.get(s.placeId);
+    const art = sittingArtwork(v, s);
+    const sessionLabel = v.sessions.length > 1 ? sittingLabel(v, s) : "";
+    const hasSittingPlate = Boolean(s.plateSrc || s.plateTitle);
+    const plateTitle = hasSittingPlate && sessionLabel ? `${sessionLabel} · ${art.title}` : art.title;
+    const caption = hasSittingPlate ? plateTitle : `Interpretive plate · Aethyr ${n}, ${v.code}`;
+    const figure = `<figure class="plate-fig"><button class="plate-large" aria-label="Enlarge ${e(v.code)} artwork${hasSittingPlate ? " — " + e(plateTitle) : ""}"><img src="${e(art.src)}" alt="${e(art.alt)}"></button><figcaption>${e(caption)} · Select to enlarge</figcaption></figure>`;
+    const artColumn = sessionLabel ? `<div>${figure}${sittingPlatePicker(v, i)}</div>` : figure;
     function step(j, label) {
       return j < 0 || j >= chronology.length
         ? `<button class="smallbtn" disabled>${label}</button>`
         : `<a class="smallbtn" href="${sitURL(chronology[j])}">${label}</a>`;
     }
-    main.innerHTML = `<article class="wrap section"><div class="reader-top"><span class="overline">Chronological journey · ${idx + 1} of ${chronology.length}</span><div class="reader-nav">${step(idx - 1, "Previous step")}${step(idx + 1, "Next step")}</div></div><div class="reader-title"><span class="meta">Aethyr ${n} · ${e(v.code)}${v.sessions.length > 1 ? " · " + (s.related ? "Related working" : (v.sessions.some(item => item.related) ? "Vision sitting" : "Sitting " + (i + 1) + " of " + v.sessions.length)) : ""}</span><h1>${e(v.title)}</h1></div><div class="factline"><span>${icon("calendar")}${e(s.dateLabel)}</span><span>${icon("clock")}${e(s.time)}</span><span>${icon("pin")}<a href="#place/${e(s.placeId)}">${e(s.place)}</a></span></div>${v.sessions.length > 1 ? `<div class="session-note"><strong>${s.related ? "Related working" : "This sitting"}</strong> ${e(s.eventText)}</div>` : ""}<div class="reader-grid"><figure class="plate-fig"><button class="plate-large" aria-label="Enlarge ${e(v.code)} artwork"><img src="${plate(n)}.webp" alt="${e(v.alt || v.art)}"></button><figcaption>Interpretive plate · Aethyr ${n}, ${e(v.code)} · Select to enlarge</figcaption></figure><div class="reader-text"><h2>${v.sessions.length > 1 ? "Across the vision" : "In the vision"}</h2>${v.events.map((t) => `<p>${e(t)}</p>`).join("")}<p class="reading"><b>Experiential reading</b>${e(v.phenomenology)}</p>${link("Read the primary text", v.source)}</div></div><div class="sectionhead"><div><span class="overline">The recorded place</span><h2>${e(p.name)}</h2></div></div>${mapMarkup()}<div class="detailsbox"><details${s.sourceNote || v.note ? " open" : ""}><summary>Dating and location evidence</summary>${[
+    main.innerHTML = `<article class="wrap section"><div class="reader-top"><span class="overline">Chronological journey · ${idx + 1} of ${chronology.length}</span><div class="reader-nav">${step(idx - 1, "Previous step")}${step(idx + 1, "Next step")}</div></div><div class="reader-title"><span class="meta">Aethyr ${n} · ${e(v.code)}${sessionLabel ? " · " + e(sessionLabel) : ""}</span><h1>${e(v.title)}</h1></div><div class="factline"><span>${icon("calendar")}${e(s.dateLabel)}</span><span>${icon("clock")}${e(s.time)}</span><span>${icon("pin")}<a href="#place/${e(s.placeId)}">${e(s.place)}</a></span></div>${v.sessions.length > 1 ? `<div class="session-note"><strong>${s.related ? "Related working" : "This sitting"}</strong> ${e(s.eventText)}</div>` : ""}<div class="reader-grid">${artColumn}<div class="reader-text"><h2>${v.sessions.length > 1 ? "Across the vision" : "In the vision"}</h2>${v.events.map((t) => `<p>${e(t)}</p>`).join("")}<p class="reading"><b>Experiential reading</b>${e(v.phenomenology)}</p>${link("Read the primary text", v.source)}</div></div><div class="sectionhead"><div><span class="overline">The recorded place</span><h2>${e(p.name)}</h2></div></div>${mapMarkup()}<div class="detailsbox"><details${s.sourceNote || v.note ? " open" : ""}><summary>Dating and location evidence</summary>${[
       s.sourceNote,
       v.note,
       p.evidence,
@@ -310,7 +340,7 @@
       .join(
         "",
       )}<p>${link("1911 facsimile · p. " + s.sourcePage, s.sourceUrl)} · ${link("Later transcription", v.source)} · <a class="body-link" href="#sources">Compare editions</a></p></details><details id="timeline"><summary>Jump to a date in the chronology</summary><label for="time-jump" class="sr">Select a sitting</label><select id="time-jump" class="select">${chronology.map((t, j) => `<option ${j === idx ? "selected" : ""} value="${sitURL(t)}">${e(t.dateLabel)} · ${e(t.time)} · ${e(t.code)} · ${e(t.shortPlace || t.place)}</option>`).join("")}</select></details></div></article>`;
-    bindArtwork(v);
+    bindArtwork(v, plateTitle);
     choose(
       main.querySelector("#time-jump"),
       (ev) => (location.hash = ev.target.value),
@@ -324,11 +354,17 @@
   function placeIndex() {
     main.innerHTML = `<div class="wrap gap-b">${heading("Geographical index", "Places on the journey", "Explore the towns, mountain workings and stretches of road named in the record. Each place note explains how its position was assigned.")}<div class="catalog place-cards">${places.map((p) => `<a class="plate-card" href="#place/${e(p.id)}">${p.photo ? `<img src="${e(p.photo.path)}" alt="${e(p.photo.caption)}" loading="lazy">` : ""}<div class="card-body"><span class="meta">${e(p.country)} · ${e(p.precision)}</span><h3>${e(p.name)}</h3><p>${e(p.shortDescription || p.description)}</p></div></a>`).join("")}</div></div>`;
   }
+  function placeSittingCard(s) {
+    const v = byNumber.get(s.number);
+    const art = sittingArtwork(v, s);
+    const label = v.sessions.length > 1 ? " · " + sittingLabel(v, s) : "";
+    return `<a class="place-entry panel" href="${sitURL(s)}"><img src="${e(art.thumb)}" loading="lazy" alt="${e(s.plateAlt || "")}"><div><span class="meta">${e(v.code)} · ${e(s.dateLabel)}</span><h3>${e(art.title)}</h3><span class="sub">${e(s.time + label)}</span><p>${e(s.eventText || v.events[0])}</p></div></a>`;
+  }
   function placeView(id) {
     const p = byPlace.get(id);
     if (!p) return missing();
     const sits = sitsAt(id);
-    main.innerHTML = `<div class="wrap gap-b">${heading(p.country + " · " + p.precision, p.name, p.historic || "")}<div class="place-grid">${p.photo ? `<figure class="photo-fig"><img src="${e(p.photo.path)}" alt="${e(p.photo.caption)}"><figcaption>${photoCaption(p)}</figcaption></figure>` : ""}<div class="place-text"><h2>The setting</h2><p>${e(p.description)}</p><h2>Locating the record</h2><p>${e(p.evidence)}</p><p>${p.sources.map((s) => link(s.title, s.url)).join(" · ")}</p></div></div><div class="sectionhead"><div><span class="overline">Chronology</span><h2>Sittings at this place</h2></div></div><div class="place-sittings">${sits.map((s) => {const v=byNumber.get(s.number);return `<a class="place-entry panel" href="${sitURL(s)}"><img src="${plate(s.number)}-small.webp" loading="lazy" alt=""><div><span class="meta">${e(v.code)} · ${e(s.dateLabel)}</span><h3>${e(v.title)}</h3><span class="sub">${e(s.time)}${s.related?" · Related working":""}</span><p>${e(s.eventText||v.events[0])}</p></div></a>`}).join("")}</div><h2 class="section-title">On the map</h2>${mapMarkup()}</div>`;
+    main.innerHTML = `<div class="wrap gap-b">${heading(p.country + " · " + p.precision, p.name, p.historic || "")}<div class="place-grid">${p.photo ? `<figure class="photo-fig"><img src="${e(p.photo.path)}" alt="${e(p.photo.caption)}"><figcaption>${photoCaption(p)}</figcaption></figure>` : ""}<div class="place-text"><h2>The setting</h2><p>${e(p.description)}</p><h2>Locating the record</h2><p>${e(p.evidence)}</p><p>${p.sources.map((s) => link(s.title, s.url)).join(" · ")}</p></div></div><div class="sectionhead"><div><span class="overline">Chronology</span><h2>Sittings at this place</h2></div></div><div class="place-sittings">${sits.map(placeSittingCard).join("")}</div><h2 class="section-title">On the map</h2>${mapMarkup()}</div>`;
     mountMap(id, true);
   }
   function concordance() {
