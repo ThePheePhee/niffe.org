@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e14">
+  <meta name="description" content="Follow the Ensign of Venus from a sixteenth-century drawing to engraved and colour 3D prints. Inspect the lettering, explore the construction and download the models.">
+  <title>Venus studies · The Enochian Temple Workshop</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="atelier.js"></script>
+</head>
+<body>
+<a class="skip" href="#process">Skip to the process</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="index.html" aria-label="Return to the temple collection"><img src="icon.svg" alt=""><span>Temple <i>Atelier</i> / Venus</span></a>
+    <nav aria-label="Venus studies"><a href="index.html#venus">Venus drawings</a><a href="#studies">Material studies</a><a href="#digital">Digital study</a><a href="#print">Print files</a></nav>
+
+  </div>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="hero-atmosphere"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-kicker"><span></span><a href="index.html#venus">Venus ensign</a> / Studies</p>
+        <h1 id="page-title">The Venus<br><em>Ensign</em></h1>
+        <p class="dek">John Dee’s planetary seal, redrawn letter by letter and made for the Bambu Lab A1 mini.</p>
+        <div class="actions"><a class="primary" href="#script">Inspect the calligraphy <span aria-hidden="true">→</span></a><a class="light-link" href="#print">Get the print files <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="hero-art"><img class="hero-object" src="models/hero.webp" alt="Oblique rendering of the Enochian Venus plate with the eight-column inscription"><figcaption><span class="fig-rule"></span><span id="hero-caption">Venus plate <i>/</i> Digital proof</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="bench wrap" id="process" aria-labelledby="bench-title">
+    <div class="section-title"><div><p class="eyebrow"><span></span>Making the ensign</p><h2 id="bench-title">The workbench</h2></div><p>Follow the drawing from ink to filament.</p></div>
+    <nav class="steps" aria-label="Workshop stages">
+      <a href="#source" data-stage="source"><small>01</small>Source</a>
+      <a href="#cleanup" data-stage="cleanup"><small>02</small>Cleanup</a>
+      <a href="#script" data-stage="script"><small>03</small>Enochian script</a>
+      <a href="#print" data-stage="print"><small>04</small>Print models</a>
+    </nav>
+    <div id="stage-host" aria-live="off"></div>
+  </section>
+  <section id="studies" class="studies-section" aria-labelledby="studies-title">
+    <div class="wrap">
+      <div class="section-title"><div><p class="eyebrow"><span></span>Beyond the flat plate</p><h2 id="studies-title">Material studies</h2></div><p>Explore wax, metal, light and moving parts through drawings, models and print files.</p></div>
+      <div id="study-cards" class="study-grid" aria-label="Six material studies"></div>
+    </div>
+  </section>
+  <section class="binary-section" id="digital" aria-labelledby="digital-heading">
+    <div class="wrap">
+      <div class="section-title"><div><p class="eyebrow"><span></span>Digital study</p><h2 id="digital-heading">A machine reads Venus</h2></div><p>151 characters carry the reading. A second set of marks carries the drawing, from a single point to the saltire spanning three cells.</p></div>
+      <div class="binary-controls" aria-label="Digital construction"><button type="button" data-binary="punch" aria-pressed="true">Punched archive</button><button type="button" data-binary="core" aria-pressed="false">Ferrite register</button><button type="button" data-binary="strata" aria-pressed="false">Signal terraces</button></div>
+      <div id="binary-panel"></div>
+      <section class="mark-reader" id="mark-reader" aria-label="Compare a mark in the manuscript and printable plate"></section>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="icon.svg" alt=""><span>Temple <i>Atelier</i></span></a><span>The Venus Ensign</span><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="study-dialog" aria-labelledby="study-dialog-title"><div class="dialog-top"><p class="eyebrow">Material study</p><button class="close" data-close aria-label="Close study">×</button></div><div id="study-body"></div></dialog>
+<noscript><p class="wrap">Enable JavaScript to explore the interactive studies. <a href="models/venus-engraved.stl">Download engraved STL</a> or <a href="models/venus-colour.3mf">download the colour 3MF</a>.</p></noscript>
+</body>
+</html>

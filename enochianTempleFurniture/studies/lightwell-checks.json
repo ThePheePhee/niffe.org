@@ -1,0 +1,206 @@
+{
+  "hardware": "4 \u00d7 M2.5 \u00d7 5 mm plastics screws",
+  "panel_mm": [
+    140,
+    140,
+    2.4
+  ],
+  "thin_glyph_mm": 0.8,
+  "field_mm": 2.4,
+  "pocket_width_mm": 140.7,
+  "pocket_depth_mm": 2.8,
+  "clear_aperture_mm": 133,
+  "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+  "meshes": {
+    "panel": {
+      "triangles": 36984,
+      "vertices": 18494,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 39840.4105,
+      "bounds_mm": [
+        [
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          140.0,
+          140.0,
+          2.4
+        ]
+      ]
+    },
+    "bezel": {
+      "triangles": 2088,
+      "vertices": 1044,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 20499.9428,
+      "bounds_mm": [
+        [
+          -7.0,
+          -7.0,
+          0.0
+        ],
+        [
+          147.0,
+          147.0,
+          4.4
+        ]
+      ]
+    },
+    "keeper": {
+      "triangles": 1200,
+      "vertices": 592,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 10746.695,
+      "bounds_mm": [
+        [
+          -7.0,
+          -7.0,
+          0.0
+        ],
+        [
+          147.0,
+          147.0,
+          1.8
+        ]
+      ]
+    },
+    "coupon": {
+      "triangles": 44,
+      "vertices": 24,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 1024.0,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          40.0,
+          16.0,
+          2.4
+        ]
+      ]
+    }
+  },
+  "slicer": {
+    "panel": {
+      "layers": 12,
+      "estimated_minutes_and_seconds": "2h 13m 7s",
+      "estimated_grams": 48.36,
+      "printer": "Bambu Lab A1 mini 0.4 nozzle",
+      "layer_mm": 0.2,
+      "supports": false,
+      "solid_optical_layers": true,
+      "sparse_infill_printed": false,
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            19.99
+          ],
+          [
+            160.01,
+            160.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 19.99
+      }
+    },
+    "bezel": {
+      "layers": 22,
+      "estimated_minutes_and_seconds": "44m 2s",
+      "estimated_grams": 18.68,
+      "printer": "Bambu Lab A1 mini 0.4 nozzle",
+      "layer_mm": 0.2,
+      "supports": false,
+      "solid_optical_layers": false,
+      "sparse_infill_printed": true,
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            12.99,
+            12.99
+          ],
+          [
+            167.01,
+            167.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 12.99
+      }
+    },
+    "keeper": {
+      "layers": 9,
+      "estimated_minutes_and_seconds": "33m 2s",
+      "estimated_grams": 12.82,
+      "printer": "Bambu Lab A1 mini 0.4 nozzle",
+      "layer_mm": 0.2,
+      "supports": false,
+      "solid_optical_layers": false,
+      "sparse_infill_printed": true,
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            12.99,
+            13.0
+          ],
+          [
+            167.0,
+            167.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 12.99
+      }
+    },
+    "coupon": {
+      "layers": 12,
+      "estimated_minutes_and_seconds": "9m 25s",
+      "estimated_grams": 1.32,
+      "printer": "Bambu Lab A1 mini 0.4 nozzle",
+      "layer_mm": 0.2,
+      "supports": false,
+      "solid_optical_layers": true,
+      "sparse_infill_printed": false,
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            70.0,
+            82.0
+          ],
+          [
+            110.0,
+            98.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 70.0
+      }
+    }
+  }
+}

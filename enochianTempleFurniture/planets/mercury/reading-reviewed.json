@@ -1,0 +1,925 @@
+{
+  "source": "source.png",
+  "sourceUrl": "https://hermetic.net/_media/jdpp/tertius.pdf#page=11",
+  "sourceCredit": "Clay Holden and the John Dee Publication Project, Mysteriorum Liber Tertius, PDF page 11.",
+  "nortonUrl": "https://hermetic.net/norton/seven",
+  "previewSource": "source.gif",
+  "previewUrl": "https://hermetic.net/_media/norton/eoc_5a.gif",
+  "note": "The bottom row places two distinct lowercase b’s, a 4 and a 6 around the cross in B4. Holden’s edition prints a marginal note by this figure. The lettering proof changes the b’s and preserves the complete cross and both numbers. The barred letter in A4 matches the E beside the lower B on Luna. The workshop reads it as E and writes it as Graph.",
+  "uncertainties": [
+    "B1 · The two slender looped uprights inside the diagonal cross are retained. The source does not clearly distinguish the letter l from a stroke-sign here.",
+    "E1, F1 and A2 · The isolated oval forms can be read as o or zero. They stay in witness form; the clearly numeric zero of 30 is also preserved.",
+    "H2 and D4 · The free-standing T forms are treated as letters. The small transverse tick on the H2 T is traced across the new letter. F4’s upright with two flared bars is retained as a figure."
+  ],
+  "grid": "8 columns × 4 rows",
+  "gridEdges": {
+    "x": [
+      2,
+      133,
+      262,
+      393,
+      523,
+      652,
+      782,
+      912,
+      1046
+    ],
+    "y": [
+      0,
+      261,
+      517,
+      776,
+      1042
+    ]
+  },
+  "letterCount": 78,
+  "letters": [
+    {
+      "cell": "A1",
+      "letter": "g",
+      "box": [
+        30,
+        21,
+        81,
+        89
+      ],
+      "id": "A1-1"
+    },
+    {
+      "cell": "A1",
+      "letter": "D",
+      "box": [
+        17,
+        106,
+        71,
+        158
+      ],
+      "id": "A1-2"
+    },
+    {
+      "cell": "A1",
+      "letter": "g",
+      "box": [
+        27,
+        185,
+        74,
+        248
+      ],
+      "id": "A1-3"
+    },
+    {
+      "cell": "B1",
+      "letter": "B",
+      "box": [
+        169,
+        20,
+        209,
+        73
+      ],
+      "id": "B1-1"
+    },
+    {
+      "cell": "C1",
+      "letter": "B",
+      "box": [
+        274,
+        34,
+        306,
+        89
+      ],
+      "id": "C1-1"
+    },
+    {
+      "cell": "C1",
+      "letter": "B",
+      "box": [
+        340,
+        34,
+        376,
+        90
+      ],
+      "id": "C1-2"
+    },
+    {
+      "cell": "D1",
+      "letter": "B",
+      "box": [
+        447,
+        32,
+        492,
+        80
+      ],
+      "id": "D1-1"
+    },
+    {
+      "cell": "E1",
+      "letter": "B",
+      "box": [
+        534,
+        18,
+        570,
+        73
+      ],
+      "id": "E1-1"
+    },
+    {
+      "cell": "E1",
+      "letter": "p",
+      "box": [
+        592,
+        122,
+        629,
+        193
+      ],
+      "id": "E1-2"
+    },
+    {
+      "cell": "E1",
+      "letter": "d",
+      "box": [
+        534,
+        168,
+        566,
+        236
+      ],
+      "id": "E1-3"
+    },
+    {
+      "cell": "F1",
+      "letter": "L",
+      "box": [
+        663,
+        20,
+        713,
+        67
+      ],
+      "id": "F1-1"
+    },
+    {
+      "cell": "F1",
+      "letter": "B",
+      "box": [
+        672,
+        97,
+        701,
+        143
+      ],
+      "id": "F1-2"
+    },
+    {
+      "cell": "F1",
+      "letter": "q",
+      "box": [
+        741,
+        104,
+        763,
+        160
+      ],
+      "id": "F1-3"
+    },
+    {
+      "cell": "F1",
+      "letter": "q",
+      "box": [
+        671,
+        190,
+        692,
+        241
+      ],
+      "id": "F1-4"
+    },
+    {
+      "cell": "G1",
+      "letter": "B",
+      "box": [
+        800,
+        34,
+        842,
+        87
+      ],
+      "id": "G1-1"
+    },
+    {
+      "cell": "H1",
+      "letter": "B",
+      "box": [
+        932,
+        143,
+        989,
+        208
+      ],
+      "id": "H1-1"
+    },
+    {
+      "cell": "A2",
+      "letter": "p",
+      "box": [
+        79,
+        283,
+        104,
+        347
+      ],
+      "id": "A2-1"
+    },
+    {
+      "cell": "A2",
+      "letter": "B",
+      "box": [
+        13,
+        353,
+        89,
+        437
+      ],
+      "id": "A2-2"
+    },
+    {
+      "cell": "B2",
+      "letter": "B",
+      "box": [
+        161,
+        417,
+        221,
+        482
+      ],
+      "id": "B2-1"
+    },
+    {
+      "cell": "C2",
+      "letter": "b",
+      "box": [
+        297,
+        286,
+        320,
+        357
+      ],
+      "id": "C2-1"
+    },
+    {
+      "cell": "C2",
+      "letter": "b",
+      "box": [
+        345,
+        286,
+        370,
+        358
+      ],
+      "id": "C2-2"
+    },
+    {
+      "cell": "C2",
+      "letter": "G",
+      "box": [
+        330,
+        427,
+        368,
+        474
+      ],
+      "id": "C2-3"
+    },
+    {
+      "cell": "D2",
+      "letter": "b",
+      "box": [
+        413,
+        282,
+        438,
+        348
+      ],
+      "id": "D2-1"
+    },
+    {
+      "cell": "D2",
+      "letter": "b",
+      "box": [
+        460,
+        282,
+        488,
+        344
+      ],
+      "id": "D2-2"
+    },
+    {
+      "cell": "D2",
+      "letter": "F",
+      "box": [
+        458,
+        430,
+        506,
+        483
+      ],
+      "id": "D2-3"
+    },
+    {
+      "cell": "E2",
+      "letter": "b",
+      "box": [
+        568,
+        278,
+        589,
+        341
+      ],
+      "id": "E2-1"
+    },
+    {
+      "cell": "E2",
+      "letter": "Q",
+      "box": [
+        590,
+        426,
+        641,
+        467
+      ],
+      "id": "E2-2"
+    },
+    {
+      "cell": "F2",
+      "letter": "b",
+      "box": [
+        670,
+        281,
+        695,
+        340
+      ],
+      "id": "F2-1"
+    },
+    {
+      "cell": "F2",
+      "letter": "b",
+      "box": [
+        708,
+        280,
+        730,
+        336
+      ],
+      "id": "F2-2"
+    },
+    {
+      "cell": "F2",
+      "letter": "b",
+      "box": [
+        739,
+        281,
+        763,
+        336
+      ],
+      "id": "F2-3"
+    },
+    {
+      "cell": "F2",
+      "letter": "Q",
+      "box": [
+        715,
+        411,
+        771,
+        479
+      ],
+      "id": "F2-4"
+    },
+    {
+      "cell": "G2",
+      "letter": "b",
+      "box": [
+        800,
+        281,
+        823,
+        342
+      ],
+      "id": "G2-1"
+    },
+    {
+      "cell": "G2",
+      "letter": "i",
+      "box": [
+        789,
+        414,
+        811,
+        463
+      ],
+      "sourceBox": [
+        803,
+        416,
+        815,
+        463
+      ],
+      "id": "G2-2"
+    },
+    {
+      "cell": "G2",
+      "letter": "i",
+      "box": [
+        815,
+        414,
+        837,
+        463
+      ],
+      "sourceBox": [
+        818,
+        414,
+        831,
+        462
+      ],
+      "id": "G2-3"
+    },
+    {
+      "cell": "G2",
+      "letter": "Q",
+      "box": [
+        860,
+        422,
+        904,
+        487
+      ],
+      "id": "G2-4"
+    },
+    {
+      "cell": "H2",
+      "letter": "B",
+      "box": [
+        927,
+        282,
+        966,
+        334
+      ],
+      "id": "H2-1"
+    },
+    {
+      "cell": "H2",
+      "letter": "B",
+      "box": [
+        967,
+        282,
+        1010,
+        332
+      ],
+      "id": "H2-2"
+    },
+    {
+      "cell": "H2",
+      "letter": "T",
+      "box": [
+        938,
+        414,
+        1018,
+        485
+      ],
+      "id": "H2-3"
+    },
+    {
+      "cell": "A3",
+      "letter": "B",
+      "box": [
+        14,
+        540,
+        58,
+        597
+      ],
+      "id": "A3-1"
+    },
+    {
+      "cell": "A3",
+      "letter": "B",
+      "box": [
+        62,
+        538,
+        106,
+        591
+      ],
+      "id": "A3-2"
+    },
+    {
+      "cell": "A3",
+      "letter": "b",
+      "box": [
+        20,
+        646,
+        47,
+        727
+      ],
+      "id": "A3-3"
+    },
+    {
+      "cell": "B3",
+      "letter": "M",
+      "box": [
+        152,
+        538,
+        241,
+        589
+      ],
+      "id": "B3-1"
+    },
+    {
+      "cell": "B3",
+      "letter": "b",
+      "box": [
+        154,
+        670,
+        175,
+        732
+      ],
+      "id": "B3-2"
+    },
+    {
+      "cell": "B3",
+      "letter": "b",
+      "box": [
+        207,
+        666,
+        233,
+        727
+      ],
+      "id": "B3-3"
+    },
+    {
+      "cell": "C3",
+      "letter": "M",
+      "box": [
+        281,
+        545,
+        368,
+        590
+      ],
+      "id": "C3-1"
+    },
+    {
+      "cell": "C3",
+      "letter": "b",
+      "box": [
+        284,
+        634,
+        305,
+        723
+      ],
+      "id": "C3-2"
+    },
+    {
+      "cell": "D3",
+      "letter": "M",
+      "box": [
+        411,
+        544,
+        505,
+        589
+      ],
+      "id": "D3-1"
+    },
+    {
+      "cell": "D3",
+      "letter": "b",
+      "box": [
+        474,
+        614,
+        499,
+        668
+      ],
+      "id": "D3-2"
+    },
+    {
+      "cell": "D3",
+      "letter": "b",
+      "box": [
+        415,
+        617,
+        436,
+        669
+      ],
+      "id": "D3-3"
+    },
+    {
+      "cell": "D3",
+      "letter": "b",
+      "box": [
+        413,
+        697,
+        436,
+        747
+      ],
+      "id": "D3-4"
+    },
+    {
+      "cell": "E3",
+      "letter": "M",
+      "box": [
+        543,
+        545,
+        631,
+        583
+      ],
+      "id": "E3-1"
+    },
+    {
+      "cell": "E3",
+      "letter": "b",
+      "box": [
+        538,
+        594,
+        559,
+        644
+      ],
+      "id": "E3-2"
+    },
+    {
+      "cell": "E3",
+      "letter": "F",
+      "box": [
+        552,
+        683,
+        612,
+        749
+      ],
+      "id": "E3-3"
+    },
+    {
+      "cell": "F3",
+      "letter": "d",
+      "box": [
+        663,
+        528,
+        693,
+        598
+      ],
+      "id": "F3-1"
+    },
+    {
+      "cell": "F3",
+      "letter": "B",
+      "box": [
+        732,
+        539,
+        768,
+        591
+      ],
+      "id": "F3-2"
+    },
+    {
+      "cell": "G3",
+      "letter": "A",
+      "box": [
+        865,
+        551,
+        905,
+        600
+      ],
+      "id": "G3-1"
+    },
+    {
+      "cell": "G3",
+      "letter": "b",
+      "box": [
+        797,
+        696,
+        819,
+        750
+      ],
+      "id": "G3-2"
+    },
+    {
+      "cell": "H3",
+      "letter": "B",
+      "box": [
+        953,
+        531,
+        994,
+        575
+      ],
+      "id": "H3-1"
+    },
+    {
+      "cell": "H3",
+      "letter": "B",
+      "box": [
+        921,
+        614,
+        952,
+        657
+      ],
+      "id": "H3-2"
+    },
+    {
+      "cell": "H3",
+      "letter": "B",
+      "box": [
+        997,
+        617,
+        1030,
+        661
+      ],
+      "id": "H3-3"
+    },
+    {
+      "cell": "H3",
+      "letter": "H",
+      "box": [
+        947,
+        731,
+        999,
+        763
+      ],
+      "id": "H3-4"
+    },
+    {
+      "cell": "A4",
+      "letter": "M",
+      "box": [
+        16,
+        792,
+        119,
+        848
+      ],
+      "id": "A4-1"
+    },
+    {
+      "cell": "A4",
+      "letter": "b",
+      "box": [
+        23,
+        855,
+        43,
+        912
+      ],
+      "id": "A4-2"
+    },
+    {
+      "cell": "B4",
+      "letter": "b",
+      "box": [
+        155,
+        791,
+        179,
+        849
+      ],
+      "id": "B4-1"
+    },
+    {
+      "cell": "B4",
+      "letter": "b",
+      "box": [
+        217,
+        940,
+        239,
+        1000
+      ],
+      "id": "B4-2"
+    },
+    {
+      "cell": "C4",
+      "letter": "b",
+      "box": [
+        314,
+        789,
+        336,
+        844
+      ],
+      "id": "C4-1"
+    },
+    {
+      "cell": "C4",
+      "letter": "b",
+      "box": [
+        305,
+        956,
+        337,
+        1015
+      ],
+      "id": "C4-2"
+    },
+    {
+      "cell": "D4",
+      "letter": "b",
+      "box": [
+        416,
+        790,
+        441,
+        847
+      ],
+      "id": "D4-1"
+    },
+    {
+      "cell": "D4",
+      "letter": "b",
+      "box": [
+        462,
+        788,
+        485,
+        843
+      ],
+      "id": "D4-2"
+    },
+    {
+      "cell": "D4",
+      "letter": "T",
+      "box": [
+        412,
+        858,
+        471,
+        970
+      ],
+      "sourceBox": [
+        412,
+        858,
+        501,
+        972
+      ],
+      "id": "D4-3"
+    },
+    {
+      "cell": "E4",
+      "letter": "B",
+      "box": [
+        605,
+        845,
+        635,
+        883
+      ],
+      "id": "E4-1"
+    },
+    {
+      "cell": "F4",
+      "letter": "B",
+      "box": [
+        669,
+        928,
+        709,
+        991
+      ],
+      "id": "F4-1"
+    },
+    {
+      "cell": "G4",
+      "letter": "N",
+      "box": [
+        794,
+        812,
+        890,
+        889
+      ],
+      "id": "G4-1"
+    },
+    {
+      "cell": "G4",
+      "letter": "B",
+      "box": [
+        803,
+        921,
+        845,
+        991
+      ],
+      "id": "G4-2"
+    },
+    {
+      "cell": "H4",
+      "letter": "b",
+      "box": [
+        935,
+        798,
+        958,
+        853
+      ],
+      "id": "H4-1"
+    },
+    {
+      "cell": "H4",
+      "letter": "b",
+      "box": [
+        936,
+        865,
+        958,
+        932
+      ],
+      "id": "H4-2"
+    },
+    {
+      "cell": "H4",
+      "letter": "b",
+      "box": [
+        932,
+        946,
+        958,
+        1007
+      ],
+      "id": "H4-3"
+    },
+    {
+      "cell": "A4",
+      "letter": "E",
+      "box": [
+        17,
+        962,
+        80,
+        1009
+      ],
+      "id": "A4-E-review"
+    }
+  ],
+  "cleanup": {
+    "sourceSize": [
+      1058,
+      1042
+    ],
+    "removedFlecks": 8,
+    "removedInkPixels": 8,
+    "retainedInkPixels": 126704,
+    "method": "Traced the larger diary-edition impression in place and removed isolated scan specks. Crossbars, numerals and punctuation retain their source contours."
+  },
+  "sourceSha256": "c7e2b4f9a8b9277ea9a92a68faab89179ba96e16bd14a0347863b63c8d2657e7"
+}

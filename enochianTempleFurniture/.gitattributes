@@ -1,0 +1,3 @@
+# Preserve the exact bytes of artwork and reading inventories shared in the ZIPs.
+*.svg -text
+*.json -text

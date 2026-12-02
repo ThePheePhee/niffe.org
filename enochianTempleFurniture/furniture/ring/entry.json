@@ -1,0 +1,25 @@
+{
+  "title": "The PELE Ring",
+  "subtitle": "The gold signet",
+  "summary": "Four letters surround a single engraved device on the square face of the ring. Starting at the upper left and reading clockwise gives P, E, L, E.",
+  "views": [
+    {"label": "Gold signet", "file": "gold.webp", "caption": "A workshop reconstruction in gold. The square bezel carries the same drawing as the seal-face proof. The shoulder profile, bevel and finish are design choices."},
+    {"label": "Whole ring", "file": "whole.svg", "caption": "Front elevation redrawn from the illustration in Holden’s edition. The square head interrupts both outlines of the hoop."},
+    {"label": "Seal face", "file": "roman.svg", "caption": "The four Roman corner letters in the workshop’s fair hand. A V-like stroke enters the circle from above, an L rises into it from below, and a flared bar passes through the middle."},
+    {"id": "enochian-study", "label": "Angelic seal face", "file": "enochian.svg", "caption": "Van (V) enters the circle from above and Ur (L) from below. Clockwise from the upper left, the corners read Mals, Graph, Ur and Graph. All six letters were drawn for this bezel after the pen shapes on the Holy Table."},
+    {"label": "Angelic gold signet", "file": "gold-angelic.webp", "caption": "The six Angelic letters engraved into the square gold head. Narrow breaks in the circle keep Van’s curved shoulder and Ur’s twin side strokes visible where the letters cross it."},
+    {"label": "Earlier Angelic study", "file": "enochian-first.svg", "caption": "The first lettering study translates the four corners into Angelic and keeps the Roman V and L in the central device."}
+  ],
+  "notes": [
+    {"title": "The record of 14 March 1582", "text": "Dee records the ring in his first book of angelic conversations. The account describes gold, the engraved central device and the four letters. The proportions in the front elevation follow Clay Holden’s published drawing on page 23."},
+    {"title": "Reading the corners", "text": "The lower-left corner is E and the lower-right is L. Reading clockwise gives PELE in both editions."},
+    {"title": "A hand for the Angelic bezel", "text": "The Angelic bezel is a workshop interpretation. Mals takes its arch from the lower border of the Holy Table. The other letters follow examples in the centre panel, including the bowed shoulder of Van, the twin pen strokes of Ur and the overhanging head of Graph. Van serves both U and V."}
+  ],
+  "sources": [
+    {"label": "John Dee, Mysteriorum Liber Primus, 14 March 1582 · Holden edition, p. 23", "url": "https://www.john-dee.org/Primus.pdf#page=23"},
+    {"label": "John Dee, Liber exercitii Heptarchici · Ashmole MS 1790, ff. 24–25", "url": "https://esotericarchives.com/dee/hm1790.htm"},
+    {"label": "Dee’s named Angelic alphabet", "url": "https://esotericarchives.com/dee/enoch2.gif"},
+    {"label": "Joseph H. Peterson · lettering key to the Holy Table", "url": "https://esotericarchives.com/dee/holy_table_lettering.pdf"}
+  ],
+  "related": [{"label":"The Lamen","href":"#lamen"},{"label":"The Holy Table","href":"#table"}]
+}

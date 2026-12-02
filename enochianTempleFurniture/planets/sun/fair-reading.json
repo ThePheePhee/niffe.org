@@ -1,0 +1,262 @@
+{
+ "planet": "sun",
+ "letters": 3,
+ "digits": 12,
+ "occurrences": [
+  {
+   "id": "Upper-right, first sign",
+   "kind": "letter",
+   "letter": "L",
+   "box": [
+    671.2,
+    192.966,
+    713.574,
+    230.926
+   ],
+   "sourceBox": [
+    672.966,
+    194.731,
+    723.284,
+    230.926
+   ]
+  },
+  {
+   "id": "Upper-right, second sign",
+   "kind": "letter",
+   "letter": "V",
+   "box": [
+    719.753,
+    195.614,
+    755.064,
+    230.926
+   ],
+   "sourceBox": [
+    717.105,
+    198.263,
+    753.299,
+    230.926
+   ]
+  },
+  {
+   "id": "Lower angle of the triangle",
+   "kind": "letter",
+   "letter": "A",
+   "box": [
+    456.684,
+    681.145,
+    504.354,
+    729.698
+   ],
+   "sourceBox": [
+    458.449,
+    681.145,
+    502.588,
+    728.815
+   ]
+  },
+  {
+   "id": "Top roundel",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    479.636,
+    140.882,
+    488.464,
+    164.717
+   ],
+   "sourceBox": [
+    479.636,
+    140.882,
+    488.464,
+    164.717
+   ]
+  },
+  {
+   "id": "Centre, above star",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    473.457,
+    368.64,
+    493.761,
+    405.717
+   ],
+   "sourceBox": [
+    473.457,
+    368.64,
+    493.761,
+    405.717
+   ]
+  },
+  {
+   "id": "Centre, left of star",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    371.054,
+    439.262,
+    397.537,
+    465.746
+   ],
+   "sourceBox": [
+    371.054,
+    439.262,
+    397.537,
+    465.746
+   ]
+  },
+  {
+   "id": "Centre, right of star",
+   "kind": "number",
+   "letter": "4",
+   "box": [
+    562.618,
+    435.731,
+    590.867,
+    471.043
+   ],
+   "sourceBox": [
+    562.618,
+    435.731,
+    590.867,
+    471.043
+   ]
+  },
+  {
+   "id": "Centre, below star at left",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    416.958,
+    551.376,
+    433.731,
+    577.859
+   ],
+   "sourceBox": [
+    416.958,
+    551.376,
+    433.731,
+    577.859
+   ]
+  },
+  {
+   "id": "Centre, below star at right",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    534.369,
+    543.431,
+    556.438,
+    572.563
+   ],
+   "sourceBox": [
+    534.369,
+    543.431,
+    556.438,
+    572.563
+   ]
+  },
+  {
+   "id": "Left of triangle",
+   "kind": "number",
+   "letter": "7",
+   "box": [
+    251.878,
+    524.01,
+    290.72,
+    571.68
+   ],
+   "sourceBox": [
+    251.878,
+    524.01,
+    290.72,
+    571.68
+   ]
+  },
+  {
+   "id": "Right roundel, top",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    686.207,
+    480.753,
+    699.449,
+    498.409
+   ],
+   "sourceBox": [
+    686.207,
+    480.753,
+    699.449,
+    498.409
+   ]
+  },
+  {
+   "id": "Right roundel, lower left",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    662.372,
+    507.237,
+    680.911,
+    534.603
+   ],
+   "sourceBox": [
+    662.372,
+    507.237,
+    680.911,
+    534.603
+   ]
+  },
+  {
+   "id": "Right roundel, lower right",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    706.511,
+    506.354,
+    723.284,
+    526.658
+   ],
+   "sourceBox": [
+    706.511,
+    506.354,
+    723.284,
+    526.658
+   ]
+  },
+  {
+   "id": "Right of square",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    845.991,
+    511.651,
+    876.006,
+    537.251
+   ],
+   "sourceBox": [
+    845.991,
+    511.651,
+    876.006,
+    537.251
+   ]
+  },
+  {
+   "id": "Foot of circle",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    469.925,
+    865.647,
+    496.409,
+    902.724
+   ],
+   "sourceBox": [
+    469.925,
+    865.647,
+    496.409,
+    902.724
+   ]
+  }
+ ]
+}

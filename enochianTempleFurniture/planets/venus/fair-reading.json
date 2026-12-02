@@ -1,0 +1,1672 @@
+{
+ "planet": "venus",
+ "letters": 101,
+ "digits": 50,
+ "occurrences": [
+  {
+   "id": "A1-n1",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    19,
+    23,
+    48,
+    54
+   ]
+  },
+  {
+   "id": "A1-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    89,
+    17,
+    111,
+    65
+   ]
+  },
+  {
+   "id": "A1-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    18,
+    129,
+    38,
+    187
+   ]
+  },
+  {
+   "id": "A1-n2",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    82,
+    146,
+    110,
+    195
+   ]
+  },
+  {
+   "id": "B1-l1",
+   "kind": "letter",
+   "letter": "G",
+   "box": [
+    171,
+    26,
+    211,
+    104
+   ]
+  },
+  {
+   "id": "B1-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    164,
+    124,
+    187,
+    184
+   ]
+  },
+  {
+   "id": "B1-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    213,
+    122,
+    236,
+    187
+   ]
+  },
+  {
+   "id": "C1-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    324,
+    76,
+    357,
+    155
+   ],
+   "variant": "upturned-b"
+  },
+  {
+   "id": "D1-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    412,
+    66,
+    484,
+    151
+   ]
+  },
+  {
+   "id": "D1-n1",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    422,
+    159,
+    459,
+    190
+   ]
+  },
+  {
+   "id": "D1-n2",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    463,
+    158,
+    498,
+    189
+   ]
+  },
+  {
+   "id": "E1-n1",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    527,
+    32,
+    556,
+    59
+   ]
+  },
+  {
+   "id": "E1-n2",
+   "kind": "number",
+   "letter": "4",
+   "box": [
+    572,
+    29,
+    599,
+    74
+   ]
+  },
+  {
+   "id": "E1-n3",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    618,
+    28,
+    641,
+    63
+   ]
+  },
+  {
+   "id": "E1-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    532,
+    80,
+    552,
+    139
+   ]
+  },
+  {
+   "id": "E1-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    575,
+    80,
+    595,
+    139
+   ]
+  },
+  {
+   "id": "E1-n4",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    526,
+    147,
+    551,
+    172
+   ]
+  },
+  {
+   "id": "E1-n5",
+   "kind": "number",
+   "letter": "4",
+   "box": [
+    556,
+    147,
+    593,
+    174
+   ]
+  },
+  {
+   "id": "F1-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    663,
+    13,
+    680,
+    56
+   ]
+  },
+  {
+   "id": "F1-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    745,
+    14,
+    767,
+    65
+   ]
+  },
+  {
+   "id": "F1-l3",
+   "kind": "letter",
+   "letter": "L",
+   "box": [
+    681,
+    72,
+    734,
+    125
+   ]
+  },
+  {
+   "id": "F1-l4",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    661,
+    160,
+    680,
+    198
+   ]
+  },
+  {
+   "id": "G1-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    805,
+    74,
+    852,
+    127
+   ]
+  },
+  {
+   "id": "G1-l2",
+   "kind": "letter",
+   "letter": "r",
+   "box": [
+    796,
+    153,
+    835,
+    187
+   ]
+  },
+  {
+   "id": "G1-l3",
+   "kind": "letter",
+   "letter": "o",
+   "box": [
+    838,
+    155,
+    857,
+    179
+   ]
+  },
+  {
+   "id": "G1-l4",
+   "kind": "letter",
+   "letter": "g",
+   "box": [
+    859,
+    154,
+    900,
+    200
+   ]
+  },
+  {
+   "id": "H1-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    958,
+    85,
+    1000,
+    133
+   ]
+  },
+  {
+   "id": "A2-n1",
+   "kind": "number",
+   "letter": "8",
+   "box": [
+    18,
+    220,
+    46,
+    275
+   ]
+  },
+  {
+   "id": "A2-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    94,
+    215,
+    112,
+    271
+   ]
+  },
+  {
+   "id": "A2-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    45,
+    275,
+    70,
+    334
+   ]
+  },
+  {
+   "id": "A2-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    19,
+    349,
+    39,
+    408
+   ]
+  },
+  {
+   "id": "A2-n2",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    95,
+    372,
+    128,
+    401
+   ]
+  },
+  {
+   "id": "B2-n1",
+   "kind": "number",
+   "letter": "8",
+   "box": [
+    172,
+    299,
+    197,
+    342
+   ]
+  },
+  {
+   "id": "C2-l1",
+   "kind": "letter",
+   "letter": "G",
+   "box": [
+    292,
+    231,
+    332,
+    304
+   ]
+  },
+  {
+   "id": "C2-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    302,
+    338,
+    321,
+    397
+   ]
+  },
+  {
+   "id": "D2-l1",
+   "kind": "letter",
+   "letter": "G",
+   "box": [
+    405,
+    235,
+    445,
+    300
+   ]
+  },
+  {
+   "id": "D2-l2",
+   "kind": "letter",
+   "letter": "G",
+   "box": [
+    462,
+    236,
+    503,
+    299
+   ]
+  },
+  {
+   "id": "D2-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    433,
+    341,
+    455,
+    398
+   ]
+  },
+  {
+   "id": "E2-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    544,
+    241,
+    558,
+    274
+   ]
+  },
+  {
+   "id": "E2-n2",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    569,
+    236,
+    595,
+    278
+   ]
+  },
+  {
+   "id": "E2-n3",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    601,
+    245,
+    627,
+    272
+   ]
+  },
+  {
+   "id": "E2-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    603,
+    341,
+    623,
+    401
+   ]
+  },
+  {
+   "id": "F2-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    664,
+    234,
+    678,
+    267
+   ]
+  },
+  {
+   "id": "F2-n2",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    693,
+    228,
+    720,
+    267
+   ]
+  },
+  {
+   "id": "F2-n3",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    723,
+    236,
+    759,
+    262
+   ]
+  },
+  {
+   "id": "F2-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    732,
+    344,
+    750,
+    399
+   ]
+  },
+  {
+   "id": "G2-n1",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    823,
+    232,
+    848,
+    269
+   ]
+  },
+  {
+   "id": "G2-n2",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    848,
+    241,
+    882,
+    264
+   ]
+  },
+  {
+   "id": "G2-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    788,
+    291,
+    818,
+    330
+   ]
+  },
+  {
+   "id": "G2-l2",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    822,
+    292,
+    852,
+    329
+   ]
+  },
+  {
+   "id": "G2-l3",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    860,
+    292,
+    886,
+    327
+   ]
+  },
+  {
+   "id": "H2-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    935,
+    233,
+    981,
+    276
+   ]
+  },
+  {
+   "id": "H2-l2",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    937,
+    360,
+    981,
+    405
+   ]
+  },
+  {
+   "id": "A3-l1",
+   "kind": "letter",
+   "letter": "q",
+   "box": [
+    18,
+    503,
+    40,
+    557
+   ]
+  },
+  {
+   "id": "A3-l2",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    89,
+    496,
+    126,
+    536
+   ]
+  },
+  {
+   "id": "A3-l3",
+   "kind": "letter",
+   "letter": "q",
+   "box": [
+    65,
+    554,
+    91,
+    615
+   ]
+  },
+  {
+   "id": "B3-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    161,
+    435,
+    181,
+    486
+   ]
+  },
+  {
+   "id": "C3-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    302,
+    435,
+    345,
+    488
+   ]
+  },
+  {
+   "id": "C3-n1",
+   "kind": "number",
+   "letter": "7",
+   "box": [
+    275,
+    573,
+    308,
+    611
+   ]
+  },
+  {
+   "id": "C3-n2",
+   "kind": "number",
+   "letter": "9",
+   "box": [
+    361,
+    571,
+    387,
+    612
+   ]
+  },
+  {
+   "id": "D3-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    416,
+    434,
+    434,
+    484
+   ]
+  },
+  {
+   "id": "D3-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    448,
+    431,
+    469,
+    483
+   ]
+  },
+  {
+   "id": "D3-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    479,
+    433,
+    499,
+    482
+   ]
+  },
+  {
+   "id": "D3-l4",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    412,
+    494,
+    433,
+    543
+   ]
+  },
+  {
+   "id": "D3-l5",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    446,
+    494,
+    467,
+    542
+   ]
+  },
+  {
+   "id": "D3-l6",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    482,
+    496,
+    503,
+    542
+   ]
+  },
+  {
+   "id": "D3-l7",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    414,
+    562,
+    432,
+    606
+   ]
+  },
+  {
+   "id": "D3-l8",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    444,
+    555,
+    469,
+    603
+   ]
+  },
+  {
+   "id": "D3-l9",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    480,
+    556,
+    501,
+    603
+   ]
+  },
+  {
+   "id": "E3-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    571,
+    435,
+    585,
+    467
+   ]
+  },
+  {
+   "id": "E3-n2",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    588,
+    435,
+    601,
+    469
+   ]
+  },
+  {
+   "id": "E3-n3",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    578,
+    568,
+    604,
+    613
+   ]
+  },
+  {
+   "id": "F3-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    665,
+    433,
+    686,
+    485
+   ]
+  },
+  {
+   "id": "F3-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    735,
+    431,
+    759,
+    482
+   ]
+  },
+  {
+   "id": "F3-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    701,
+    490,
+    719,
+    547
+   ]
+  },
+  {
+   "id": "F3-l4",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    664,
+    557,
+    684,
+    612
+   ]
+  },
+  {
+   "id": "F3-l5",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    742,
+    547,
+    762,
+    608
+   ]
+  },
+  {
+   "id": "G3-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    802,
+    446,
+    830,
+    504
+   ]
+  },
+  {
+   "id": "G3-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    869,
+    446,
+    889,
+    503
+   ]
+  },
+  {
+   "id": "G3-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    829,
+    548,
+    850,
+    607
+   ]
+  },
+  {
+   "id": "H3-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    962,
+    439,
+    980,
+    492
+   ]
+  },
+  {
+   "id": "H3-n1",
+   "kind": "number",
+   "letter": "8",
+   "box": [
+    922,
+    491,
+    945,
+    540
+   ]
+  },
+  {
+   "id": "H3-n2",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    1013,
+    502,
+    1032,
+    545
+   ]
+  },
+  {
+   "id": "H3-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    960,
+    564,
+    977,
+    616
+   ]
+  },
+  {
+   "id": "A4-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    26,
+    637,
+    44,
+    688
+   ]
+  },
+  {
+   "id": "A4-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    95,
+    638,
+    115,
+    686
+   ]
+  },
+  {
+   "id": "A4-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    26,
+    709,
+    43,
+    759
+   ]
+  },
+  {
+   "id": "A4-l4",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    95,
+    707,
+    115,
+    756
+   ]
+  },
+  {
+   "id": "A4-l5",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    23,
+    774,
+    41,
+    817
+   ]
+  },
+  {
+   "id": "A4-l6",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    96,
+    771,
+    118,
+    815
+   ]
+  },
+  {
+   "id": "B4-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    158,
+    636,
+    178,
+    685
+   ]
+  },
+  {
+   "id": "B4-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    233,
+    636,
+    253,
+    684
+   ]
+  },
+  {
+   "id": "B4-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    157,
+    695,
+    175,
+    741
+   ]
+  },
+  {
+   "id": "B4-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    190,
+    698,
+    202,
+    725
+   ]
+  },
+  {
+   "id": "B4-n2",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    205,
+    694,
+    222,
+    725
+   ]
+  },
+  {
+   "id": "B4-l4",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    236,
+    694,
+    257,
+    740
+   ]
+  },
+  {
+   "id": "B4-l5",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    156,
+    746,
+    174,
+    791
+   ]
+  },
+  {
+   "id": "B4-l6",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    234,
+    750,
+    252,
+    790
+   ]
+  },
+  {
+   "id": "B4-l7",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    189,
+    789,
+    209,
+    823
+   ]
+  },
+  {
+   "id": "C4-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    275,
+    638,
+    296,
+    686
+   ]
+  },
+  {
+   "id": "C4-l2",
+   "kind": "letter",
+   "letter": "M",
+   "box": [
+    313,
+    647,
+    390,
+    680
+   ]
+  },
+  {
+   "id": "C4-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    290,
+    786,
+    308,
+    816
+   ]
+  },
+  {
+   "id": "C4-n2",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    315,
+    773,
+    350,
+    815
+   ]
+  },
+  {
+   "id": "C4-n3",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    344,
+    773,
+    376,
+    811
+   ]
+  },
+  {
+   "id": "D4-n1",
+   "kind": "number",
+   "letter": "7",
+   "box": [
+    412,
+    648,
+    444,
+    691
+   ]
+  },
+  {
+   "id": "D4-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    442,
+    732,
+    456,
+    768
+   ]
+  },
+  {
+   "id": "E4-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    576,
+    686,
+    596,
+    742
+   ]
+  },
+  {
+   "id": "E4-n1",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    581,
+    782,
+    602,
+    818
+   ]
+  },
+  {
+   "id": "F4-l1",
+   "kind": "letter",
+   "letter": "G",
+   "box": [
+    694,
+    637,
+    736,
+    703
+   ]
+  },
+  {
+   "id": "F4-l2",
+   "kind": "letter",
+   "letter": "M",
+   "box": [
+    659,
+    686,
+    774,
+    769
+   ]
+  },
+  {
+   "id": "H4-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    933,
+    782,
+    946,
+    811
+   ]
+  },
+  {
+   "id": "H4-n2",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    953,
+    776,
+    979,
+    815
+   ]
+  },
+  {
+   "id": "H4-n3",
+   "kind": "number",
+   "letter": "5",
+   "box": [
+    983,
+    774,
+    1009,
+    814
+   ]
+  },
+  {
+   "id": "H4-n4",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    1010,
+    776,
+    1034,
+    810
+   ]
+  },
+  {
+   "id": "A5-n1",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    104,
+    835,
+    123,
+    868
+   ]
+  },
+  {
+   "id": "A5-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    25,
+    893,
+    54,
+    966
+   ]
+  },
+  {
+   "id": "B5-n1",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    234,
+    838,
+    258,
+    860
+   ]
+  },
+  {
+   "id": "B5-n2",
+   "kind": "number",
+   "letter": "1",
+   "box": [
+    164,
+    1013,
+    174,
+    1035
+   ]
+  },
+  {
+   "id": "B5-n3",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    183,
+    1012,
+    211,
+    1034
+   ]
+  },
+  {
+   "id": "B5-n4",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    213,
+    1010,
+    237,
+    1039
+   ]
+  },
+  {
+   "id": "C5-n1",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    287,
+    839,
+    308,
+    870
+   ]
+  },
+  {
+   "id": "C5-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    344,
+    905,
+    369,
+    961
+   ]
+  },
+  {
+   "id": "D5-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    450,
+    835,
+    469,
+    876
+   ]
+  },
+  {
+   "id": "D5-l2",
+   "kind": "letter",
+   "letter": "T",
+   "box": [
+    417,
+    882,
+    501,
+    957
+   ]
+  },
+  {
+   "id": "D5-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    451,
+    968,
+    471,
+    1021
+   ]
+  },
+  {
+   "id": "E5-n1",
+   "kind": "number",
+   "letter": "4",
+   "box": [
+    572,
+    839,
+    609,
+    876
+   ]
+  },
+  {
+   "id": "E5-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    550,
+    882,
+    623,
+    932
+   ],
+   "angle": -90
+  },
+  {
+   "id": "E5-l2",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    552,
+    935,
+    624,
+    987
+   ],
+   "angle": 90
+  },
+  {
+   "id": "E5-n2",
+   "kind": "number",
+   "letter": "9",
+   "box": [
+    561,
+    991,
+    596,
+    1037
+   ]
+  },
+  {
+   "id": "F5-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    663,
+    839,
+    697,
+    876
+   ]
+  },
+  {
+   "id": "F5-l2",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    703,
+    839,
+    731,
+    876
+   ]
+  },
+  {
+   "id": "F5-l3",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    734,
+    838,
+    764,
+    875
+   ]
+  },
+  {
+   "id": "F5-n1",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    662,
+    901,
+    694,
+    931
+   ]
+  },
+  {
+   "id": "F5-l4",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    702,
+    978,
+    723,
+    1029
+   ]
+  },
+  {
+   "id": "G5-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    804,
+    836,
+    826,
+    881
+   ]
+  },
+  {
+   "id": "G5-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    872,
+    836,
+    897,
+    883
+   ]
+  },
+  {
+   "id": "G5-n1",
+   "kind": "number",
+   "letter": "7",
+   "box": [
+    814,
+    914,
+    844,
+    951
+   ]
+  },
+  {
+   "id": "G5-n2",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    848,
+    912,
+    883,
+    939
+   ]
+  },
+  {
+   "id": "G5-l3",
+   "kind": "letter",
+   "letter": "F",
+   "box": [
+    799,
+    965,
+    848,
+    1019
+   ]
+  },
+  {
+   "id": "H5-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    959,
+    882,
+    985,
+    944
+   ]
+  },
+  {
+   "id": "E1-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    605,
+    78,
+    635,
+    143
+   ]
+  },
+  {
+   "id": "E1-n6",
+   "kind": "number",
+   "letter": "6",
+   "box": [
+    599,
+    143,
+    638,
+    173
+   ]
+  },
+  {
+   "id": "B2-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    155,
+    227,
+    183,
+    292
+   ]
+  },
+  {
+   "id": "B2-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    189,
+    225,
+    218,
+    290
+   ]
+  },
+  {
+   "id": "H3-l3",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    959,
+    501,
+    982,
+    558
+   ]
+  },
+  {
+   "id": "D4-l2",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    463,
+    725,
+    480,
+    769
+   ]
+  },
+  {
+   "id": "E3-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    545,
+    486,
+    616,
+    563
+   ]
+  },
+  {
+   "id": "G4-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    804,
+    707,
+    889,
+    790
+   ],
+   "angle": -90
+  },
+  {
+   "id": "H4-l1",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    949,
+    706,
+    978,
+    764
+   ]
+  },
+  {
+   "id": "H4-l2",
+   "kind": "letter",
+   "letter": "A",
+   "box": [
+    990,
+    709,
+    1034,
+    762
+   ]
+  },
+  {
+   "id": "B5-l1",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    141,
+    850,
+    246,
+    1011
+   ]
+  }
+ ]
+}

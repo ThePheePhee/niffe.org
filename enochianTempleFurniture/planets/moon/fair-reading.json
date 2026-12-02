@@ -1,0 +1,279 @@
+{
+ "planet": "moon",
+ "letters": 8,
+ "digits": 8,
+ "occurrences": [
+  {
+   "id": "Above the disk, capital B",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    456.525,
+    226.599,
+    529.539,
+    314.645
+   ],
+   "sourceBox": [
+    457.599,
+    226.599,
+    528.465,
+    314.645
+   ]
+  },
+  {
+   "id": "Left group, ascending b",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    182.724,
+    402.691,
+    236.41,
+    491.811
+   ],
+   "sourceBox": [
+    193.461,
+    402.691,
+    226.747,
+    491.811
+   ]
+  },
+  {
+   "id": "Left group, first descending q",
+   "kind": "letter",
+   "letter": "q",
+   "box": [
+    159.101,
+    519.728,
+    203.124,
+    593.816
+   ],
+   "sourceBox": [
+    166.618,
+    519.728,
+    197.756,
+    593.816
+   ]
+  },
+  {
+   "id": "Left group, second descending q",
+   "kind": "letter",
+   "letter": "q",
+   "box": [
+    208.493,
+    518.654,
+    253.59,
+    587.373
+   ],
+   "sourceBox": [
+    218.157,
+    518.654,
+    248.221,
+    587.373
+   ]
+  },
+  {
+   "id": "Right group, ascending b",
+   "kind": "letter",
+   "letter": "b",
+   "box": [
+    699.189,
+    404.839,
+    747.507,
+    483.221
+   ],
+   "sourceBox": [
+    713.147,
+    404.839,
+    735.696,
+    483.221
+   ]
+  },
+  {
+   "id": "Right group, descending q",
+   "kind": "letter",
+   "letter": "q",
+   "box": [
+    698.115,
+    512.212,
+    748.581,
+    591.668
+   ],
+   "sourceBox": [
+    705.631,
+    512.212,
+    737.843,
+    591.668
+   ]
+  },
+  {
+   "id": "Below the disk, capital B",
+   "kind": "letter",
+   "letter": "B",
+   "box": [
+    445.788,
+    646.429,
+    525.244,
+    738.77
+   ],
+   "sourceBox": [
+    446.862,
+    646.429,
+    524.171,
+    738.77
+   ]
+  },
+  {
+   "id": "Below the disk, E left of the capital B",
+   "kind": "letter",
+   "letter": "E",
+   "box": [
+    334.12,
+    639.986,
+    393.175,
+    692.599
+   ],
+   "sourceBox": [
+    336.267,
+    642.134,
+    391.028,
+    690.452
+   ]
+  },
+  {
+   "id": "Above disk, upper number",
+   "kind": "number",
+   "letter": "7",
+   "box": [
+    472.631,
+    170.765,
+    512.359,
+    211.567
+   ],
+   "sourceBox": [
+    472.631,
+    170.765,
+    512.359,
+    211.567
+   ]
+  },
+  {
+   "id": "Above disk, left of B",
+   "kind": "number",
+   "letter": "9",
+   "box": [
+    372.774,
+    251.295,
+    417.871,
+    317.866
+   ],
+   "sourceBox": [
+    372.774,
+    251.295,
+    417.871,
+    317.866
+   ]
+  },
+  {
+   "id": "Left group, dotted 3",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    119.373,
+    457.452,
+    154.806,
+    514.359
+   ],
+   "sourceBox": [
+    119.373,
+    457.452,
+    154.806,
+    514.359
+   ]
+  },
+  {
+   "id": "Left group, right of b",
+   "kind": "number",
+   "letter": "9",
+   "box": [
+    255.737,
+    458.525,
+    296.539,
+    520.802
+   ],
+   "sourceBox": [
+    255.737,
+    458.525,
+    296.539,
+    520.802
+   ]
+  },
+  {
+   "id": "Right group, left of b",
+   "kind": "number",
+   "letter": "8",
+   "box": [
+    653.018,
+    435.977,
+    685.23,
+    499.327
+   ],
+   "sourceBox": [
+    653.018,
+    435.977,
+    685.23,
+    499.327
+   ]
+  },
+  {
+   "id": "Right group, right of b",
+   "kind": "number",
+   "letter": "3",
+   "box": [
+    764.687,
+    441.346,
+    800.12,
+    501.475
+   ],
+   "sourceBox": [
+    764.687,
+    441.346,
+    800.12,
+    501.475
+   ]
+  },
+  {
+   "id": "Below disk, right of B",
+   "kind": "number",
+   "letter": "2",
+   "box": [
+    559.604,
+    650.724,
+    606.848,
+    681.862
+   ],
+   "sourceBox": [
+    559.604,
+    650.724,
+    606.848,
+    681.862
+   ]
+  },
+  {
+   "id": "Below disk, dotted 8",
+   "kind": "number",
+   "letter": "8",
+   "box": [
+    457.599,
+    765.613,
+    491.959,
+    821.447
+   ],
+   "sourceBox": [
+    457.599,
+    765.613,
+    491.959,
+    821.447
+   ]
+  }
+ ]
+}

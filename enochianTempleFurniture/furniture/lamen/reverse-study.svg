@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" role="img">
+ <title>Reverse of the lamen · arrangement study</title>
+ <desc>A modern layout of the five angel names mentioned in the May 1583 instructions. The middle circle marks the place for the stone.</desc>
+ <rect x="19" y="19" width="582" height="582" fill="none" stroke="#272328" stroke-width="1.55" />
+ <circle cx="310" cy="310" r="71" fill="none" stroke="#63574e" stroke-width="1.45" />
+ <g aria-label="Corabiel" fill="#272328" font-size="31" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+  <title>Corabiel</title>
+  <text transform="translate(256.39 144.47) rotate(-17.95)">C</text>
+  <text transform="translate(275.48 139.46) rotate(-11.44)">o</text>
+  <text transform="translate(292.28 136.90) rotate(-5.84)">r</text>
+  <text transform="translate(310.00 136.00) rotate(0.00)">a</text>
+  <text transform="translate(328.96 137.04) rotate(6.26)">b</text>
+  <text transform="translate(343.29 139.21) rotate(11.03)">i</text>
+  <text transform="translate(356.19 142.24) rotate(15.39)">e</text>
+  <text transform="translate(368.82 146.24) rotate(19.76)">l</text>
+ </g>
+ <g aria-label="Zedekieil" fill="#272328" font-size="31" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+  <title>Zedekieil</title>
+  <text transform="translate(448.48 204.65) rotate(52.74)">Z</text>
+  <text transform="translate(458.62 219.51) rotate(58.66)">e</text>
+  <text transform="translate(467.06 235.12) rotate(64.51)">d</text>
+  <text transform="translate(473.87 251.50) rotate(70.35)">e</text>
+  <text transform="translate(478.80 267.76) rotate(75.95)">k</text>
+  <text transform="translate(481.69 281.71) rotate(80.64)">i</text>
+  <text transform="translate(483.34 294.86) rotate(85.01)">e</text>
+  <text transform="translate(483.99 308.09) rotate(89.37)">i</text>
+  <text transform="translate(483.79 318.58) rotate(92.83)">l</text>
+ </g>
+ <g aria-label="Madimiel" fill="#272328" font-size="31" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+  <title>Madimiel</title>
+  <text transform="translate(377.22 499.43) rotate(-19.54)">M</text>
+  <text transform="translate(399.98 489.74) rotate(-26.59)">a</text>
+  <text transform="translate(416.96 480.17) rotate(-32.15)">d</text>
+  <text transform="translate(429.36 471.73) rotate(-36.43)">i</text>
+  <text transform="translate(444.64 459.24) rotate(-42.06)">m</text>
+  <text transform="translate(458.64 445.31) rotate(-47.69)">i</text>
+  <text transform="translate(467.23 435.22) rotate(-51.46)">e</text>
+  <text transform="translate(475.13 424.59) rotate(-55.24)">l</text>
+ </g>
+ <g aria-label="Semeliel" fill="#272328" font-size="31" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+  <title>Semeliel</title>
+  <text transform="translate(152.77 435.22) rotate(51.46)">S</text>
+  <text transform="translate(164.26 448.42) rotate(46.48)">e</text>
+  <text transform="translate(180.63 463.84) rotate(40.06)">m</text>
+  <text transform="translate(198.63 477.32) rotate(33.65)">e</text>
+  <text transform="translate(209.89 484.30) rotate(29.87)">l</text>
+  <text transform="translate(219.13 489.29) rotate(26.88)">i</text>
+  <text transform="translate(231.14 494.88) rotate(23.10)">e</text>
+  <text transform="translate(243.49 499.68) rotate(19.32)">l</text>
+ </g>
+ <g aria-label="Nogahel" fill="#272328" font-size="31" font-family="Georgia,serif" font-style="italic" text-anchor="middle">
+  <title>Nogahel</title>
+  <text transform="translate(136.03 306.59) rotate(271.12)">N</text>
+  <text transform="translate(137.82 284.92) rotate(278.29)">o</text>
+  <text transform="translate(141.51 266.55) rotate(284.46)">g</text>
+  <text transform="translate(147.43 247.98) rotate(290.88)">a</text>
+  <text transform="translate(155.27 230.41) rotate(297.22)">h</text>
+  <text transform="translate(164.04 215.28) rotate(302.98)">e</text>
+  <text transform="translate(171.67 204.45) rotate(307.35)">l</text>
+ </g>
+</svg>

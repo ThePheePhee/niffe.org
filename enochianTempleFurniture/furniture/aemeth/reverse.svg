@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Sigillum Dei Aemeth · the AGLA reverse</title>
+  <desc id="desc">Study of the reverse motif in the entry for 10 March 1582. A circle surrounds the crossing. Each arm ends in two transverse bars with small terminal ticks. The four quarters read A, G, L, A clockwise from upper left. The boundary of the wax disc is outside this study.</desc>
+  <g fill="none" stroke="#302826" stroke-linejoin="round">
+    <g stroke-width="3.1">
+      <path d="M320 79 L320 561 M78 320 L562 320"/>
+      <circle cx="320" cy="320" r="80" stroke-width="2.8"/>
+    </g>
+    <g stroke-width="2.8">
+      <path d="M296 79 H344 M273 117 H367 M296 561 H344 M273 523 H367"/>
+      <path d="M78 297 V343 M116 277 V363 M562 297 V343 M524 277 V363"/>
+    </g>
+    <g stroke-width="2">
+      <path d="M296 73 V85 M344 73 V85 M273 110 V124 M367 110 V124
+               M296 555 V567 M344 555 V567 M273 516 V530 M367 516 V530"/>
+      <path d="M72 297 H84 M72 343 H84 M109 277 H123 M109 363 H123
+               M556 297 H568 M556 343 H568 M517 277 H531 M517 363 H531"/>
+    </g>
+  </g>
+  <g fill="#302826" fill-rule="evenodd">
+    <g aria-label="A" transform="translate(188 187)">
+      <path d="M2 62 Q9 61 13 54 L34 2 L39 0 L57 52 Q61 61 67 61 L68 64 L43 64 L43 62 Q50 60 48 54 L43 40 L22 40 L16 55 Q13 61 23 62 L22 65 L1 65 Z M24 36 L42 36 L34 11 Z"/>
+    </g>
+    <g aria-label="G" transform="translate(393 187)">
+      <path d="M55 4 L55 18 L52 18 C49 8 41 4 32 4 C18 4 10 16 10 33 C10 49 19 61 34 61 Q42 61 48 56 L48 40 Q47 36 40 36 L40 33 L62 33 L62 36 Q56 36 56 41 L56 57 Q47 64 33 65 C12 65 0 53 0 35 C0 14 13 1 32 1 Q46 0 55 4 Z"/>
+    </g>
+    <g aria-label="A" transform="translate(188 345)">
+      <path d="M2 63 Q10 61 13 53 L33 3 L38 0 L57 53 Q60 61 67 62 L67 65 L44 65 L43 62 Q50 61 48 55 L43 41 L22 41 L16 55 Q14 61 23 62 L23 65 L1 65 Z M24 36 L41 36 L34 12 Z"/>
+    </g>
+    <g aria-label="L" transform="translate(398 345)">
+      <path d="M2 2 Q15 3 28 1 L28 4 Q19 5 18 12 L18 52 Q18 59 25 60 L38 60 Q49 60 54 49 L57 49 L53 65 Q32 63 2 65 L2 62 Q10 61 10 53 L10 13 Q10 6 2 5 Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,338 @@
+{
+  "unit": "mm",
+  "size_mm": [
+    140.0,
+    140.0,
+    4.8
+  ],
+  "corner_radius_mm": 3.6,
+  "top_chamfer_mm": 0.6,
+  "bottom_chamfer_mm": 0.4,
+  "engraving_mm": 1.6,
+  "engraved_floor_mm": 3.2,
+  "flush_colour_depth_mm": 0.8,
+  "flush_colour_starts_mm": 4.0,
+  "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+  "filled_outline_count": 151,
+  "minimum_centerline_width_mm": 0.91,
+  "stroke_width_range_by_group_mm": {
+    "grid": [
+      0.94,
+      1.25
+    ],
+    "mark": [
+      0.91,
+      2.11
+    ]
+  },
+  "ink_area_mm2": 4482.882,
+  "ink_islands": 165,
+  "meshes": {
+    "engraved": {
+      "triangles": 37088,
+      "vertices": 18546,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 86709.7472,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          140.0,
+          140.0,
+          4.8
+        ]
+      ]
+    },
+    "carrier": {
+      "triangles": 37088,
+      "vertices": 18546,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 90296.0543,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          140.0,
+          140.0,
+          4.8
+        ]
+      ]
+    },
+    "inlay": {
+      "triangles": 36356,
+      "vertices": 18338,
+      "unpaired_or_misoriented_edges": 0,
+      "zero_area_triangles": 0,
+      "volume_mm3": 3586.3081,
+      "bounds_mm": [
+        [
+          5.375,
+          5.375,
+          4.0
+        ],
+        [
+          134.625,
+          134.625,
+          4.8
+        ]
+      ]
+    }
+  },
+  "siteSummary": "The A1 mini lays gold in all 165 distinct ink regions. Each of the three small rings in B3 retains its centre. At this scale, 6 hairline spaces at stroke intersections merge. Each measures less than 0.051 mm\u00b2 in the drawing.",
+  "matched_material_volume_error_mm3": 0.00271,
+  "toolpaths": {
+    "engraved": {
+      "slicer": "Bambu Studio 02.08.02.61",
+      "printer": "Bambu Lab A1 mini",
+      "material": "Generic PLA",
+      "nozzle_mm": 0.4,
+      "layer_mm": 0.2,
+      "walls": 3,
+      "infill_percent": 15,
+      "supports": false,
+      "machine_preset": "Bambu Lab A1 mini 0.4 nozzle",
+      "process_preset": "0.20mm Standard @BBL A1M",
+      "mini_bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            19.99
+          ],
+          [
+            160.01,
+            160.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 19.99
+      },
+      "layers": 24,
+      "top_layer_extrusion_moves": 18474,
+      "model_extrusion_z_by_tool_mm": {
+        "1": [
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.4,
+          1.6,
+          1.8,
+          2.0,
+          2.2,
+          2.4,
+          2.6,
+          2.8,
+          3.0,
+          3.2,
+          3.4,
+          3.6,
+          3.8,
+          4.0,
+          4.2,
+          4.4,
+          4.6,
+          4.8
+        ]
+      },
+      "total_estimate_minutes": 173,
+      "filament_grams": [
+        68.58
+      ],
+      "tool_changes": 0,
+      "slicer_warning": "",
+      "face_lands_receiving_carrier": 80,
+      "face_lands_total": 86,
+      "unresolved_lands": [
+        {
+          "area_mm2": 0.0383,
+          "center_art_xy_mm": [
+            124.68,
+            97.52
+          ]
+        },
+        {
+          "area_mm2": 0.0146,
+          "center_art_xy_mm": [
+            9.59,
+            70.29
+          ]
+        },
+        {
+          "area_mm2": 0.0012,
+          "center_art_xy_mm": [
+            26.41,
+            38.35
+          ]
+        },
+        {
+          "area_mm2": 0.0069,
+          "center_art_xy_mm": [
+            60.02,
+            100.61
+          ]
+        },
+        {
+          "area_mm2": 0.0503,
+          "center_art_xy_mm": [
+            66.45,
+            68.53
+          ]
+        },
+        {
+          "area_mm2": 0.0017,
+          "center_art_xy_mm": [
+            106.09,
+            111.26
+          ]
+        }
+      ],
+      "B3_roundel_centers_with_carrier": 3
+    },
+    "flush_colour": {
+      "slicer": "Bambu Studio 02.08.02.61",
+      "printer": "Bambu Lab A1 mini",
+      "material": "Generic PLA",
+      "nozzle_mm": 0.4,
+      "layer_mm": 0.2,
+      "walls": 3,
+      "infill_percent": 15,
+      "supports": false,
+      "machine_preset": "Bambu Lab A1 mini 0.4 nozzle",
+      "process_preset": "0.20mm Standard @BBL A1M",
+      "mini_bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            3.99
+          ],
+          [
+            160.01,
+            144.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": [
+          [
+            36.93,
+            146.91
+          ],
+          [
+            65.62,
+            175.17
+          ]
+        ],
+        "minimum_bed_edge_margin_mm": 3.99,
+        "part_to_tower_gap_mm": 2.9
+      },
+      "layers": 24,
+      "top_layer_extrusion_moves": 32947,
+      "model_extrusion_z_by_tool_mm": {
+        "1": [
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.4,
+          1.6,
+          1.8,
+          2.0,
+          2.2,
+          2.4,
+          2.6,
+          2.8,
+          3.0,
+          3.2,
+          3.4,
+          3.6,
+          3.8,
+          4.0,
+          4.2,
+          4.4,
+          4.6,
+          4.8
+        ],
+        "2": [
+          4.2,
+          4.4,
+          4.6,
+          4.8
+        ]
+      },
+      "total_estimate_minutes": 140,
+      "filament_grams": [
+        50.67,
+        4.89
+      ],
+      "tool_changes": 4,
+      "slicer_warning": "",
+      "face_lands_receiving_carrier": 80,
+      "face_lands_total": 86,
+      "unresolved_lands": [
+        {
+          "area_mm2": 0.0383,
+          "center_art_xy_mm": [
+            124.68,
+            97.52
+          ]
+        },
+        {
+          "area_mm2": 0.0146,
+          "center_art_xy_mm": [
+            9.59,
+            70.29
+          ]
+        },
+        {
+          "area_mm2": 0.0012,
+          "center_art_xy_mm": [
+            26.41,
+            38.35
+          ]
+        },
+        {
+          "area_mm2": 0.0069,
+          "center_art_xy_mm": [
+            60.02,
+            100.61
+          ]
+        },
+        {
+          "area_mm2": 0.0503,
+          "center_art_xy_mm": [
+            66.45,
+            68.53
+          ]
+        },
+        {
+          "area_mm2": 0.0017,
+          "center_art_xy_mm": [
+            106.09,
+            111.26
+          ]
+        }
+      ],
+      "B3_roundel_centers_with_carrier": 3,
+      "ink_islands_with_top_layer_toolpath": 165,
+      "ink_islands_total": 165
+    }
+  }
+}

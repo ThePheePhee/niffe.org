@@ -1,0 +1,302 @@
+[
+  {
+    "id": "roman-wax",
+    "family": "wax",
+    "waxScript": "Roman",
+    "title": "Roman wax over gold",
+    "short": "Roman letters in red wax give way to Enochian on a square gold corner.",
+    "description": "The wax carries the Roman reading of the ensign. Where the wax draws back, the same cells appear in Enochian on the gold. Choose Gold core to see the entire Enochian plate in register with the outer face.",
+    "editions": {
+      "engraved": {
+        "label": "Engraved gold",
+        "surface": "roman-engraved",
+        "project": "studies/venus-roman-wax.3mf",
+        "check": "studies/roman-wax-job-proof.json",
+        "download": "Download engraved 3MF",
+        "estimate": "6 h 05 min · 24 automatic AMS changes",
+        "detail": "The full Enochian drawing is cut 1.60 mm into smooth gold. Under the Roman wax, red material fills the covered cuts."
+      },
+      "flush": {
+        "label": "Flush colour",
+        "surface": "roman-flush",
+        "project": "studies/venus-roman-wax-flush.3mf",
+        "check": "studies/roman-wax-flush-job-proof.json",
+        "download": "Download flush-colour 3MF",
+        "estimate": "5 h 13 min · 28 automatic AMS changes",
+        "detail": "The full Enochian drawing runs through the upper 0.80 mm of the gold plate in carbon-black PLA. Black and gold meet at the same height."
+      }
+    },
+    "process": [
+      "The Roman impressions follow the cleaned source drawing. The Enochian plate uses the workshop’s hand-drawn lettering. Both drawings share the same grid and orientation, including the saltire at the lower left.",
+      "Open either 3MF as a project in Bambu Studio. Load gold in project slot 1 and oxblood in slot 2. The flush edition uses slot 3 for the Enochian drawing. You can map that slot to a contrasting PLA of your choice.",
+      "The supplied A1 mini project prints back-down at 0.20 mm with a 0.4 mm nozzle. The square gold tip starts on the build plate. The rest of the core is held by the red backing and four concealed flared keys."
+    ],
+    "image": "studies/roman-wax.webp",
+    "images": [
+      {
+        "image": "studies/roman-wax.webp",
+        "label": "Face",
+        "caption": "Roman letters are impressed into the oxblood wax. Where the wax recedes, Enochian is engraved into the exposed gold.",
+        "flushImage": "studies/roman-wax-flush.webp",
+        "flushCaption": "The recessed Roman drawing meets the flush black Enochian drawing at the edge of the wax."
+      },
+      {
+        "image": "studies/roman-wax-corner.webp",
+        "label": "Exposed corner",
+        "caption": "The bare gold face reaches the plate edge for 49 mm along the top and 73 mm down the right. Both straight sides meet in the square point.",
+        "flushImage": "studies/roman-wax-flush-corner.webp",
+        "flushCaption": "The black drawing lies level with the gold. The outermost corner and its side faces are bare gold."
+      },
+      {
+        "image": "studies/roman-wax-detail.webp",
+        "label": "Seam detail",
+        "caption": "One long wax run tapers into the open field. Its raised lip casts a shadow across the engraved metal.",
+        "flushImage": "studies/roman-wax-flush-detail.webp",
+        "flushCaption": "The same wax run over the flush drawing. Look along the boundary to see the script change."
+      },
+      {
+        "image": "studies/roman-wax-core.webp",
+        "label": "Gold core",
+        "compareFace": true,
+        "caption": "All forty cells are engraved in Enochian. Move the divider to compare each cell with the Roman wax in its printed position.",
+        "flushImage": "studies/roman-wax-flush-core.webp",
+        "flushCaption": "The gold and carbon parts carry Enochian across all forty cells. Move the divider to see where the red wax covers the black drawing."
+      },
+      {
+        "image": "studies/roman-wax-section.webp",
+        "label": "Cutaway",
+        "caption": "A section across the exposed corner shows the engraved face and the point where the red backing gives way to gold.",
+        "flushImage": "studies/roman-wax-flush-section.webp",
+        "flushCaption": "A section across the same corner shows the flush drawing, the red backing and the solid gold tip."
+      },
+      {
+        "image": "studies/roman-wax-reverse.webp",
+        "label": "Reverse",
+        "caption": "Red wax covers 99.1% of the underside. The small gold wedge in the corner grows from the first printed layer."
+      },
+      {
+        "image": "studies/roman-wax-toolpaths.webp",
+        "label": "AMS toolpaths",
+        "caption": "Nozzle paths from the engraved A1 mini project at the height of the gold face.",
+        "flushImage": "studies/roman-wax-flush-toolpaths.webp",
+        "flushCaption": "Nozzle paths from the flush project. Carbon and gold are deposited on the same layer."
+      }
+    ],
+    "downloads": []
+  },
+  {
+    "id": "wax",
+    "family": "wax",
+    "waxScript": "Enochian",
+    "title": "Wax over gold",
+    "short": "Engraved wax parts to reveal smooth gold. Compare incised and flush-colour inscriptions.",
+    "description": "This earlier pour carries Enochian in both materials. Follow the drawing out of the rounded red folds onto the smooth gold, where it continues as a cut or as a flush dark line. The wax wraps around the top-right corner.",
+    "editions": {
+      "engraved": {
+        "label": "Engraved gold",
+        "project": "studies/venus-wax.3mf",
+        "check": "studies/wax-job-proof.json",
+        "download": "Download engraved 3MF",
+        "filename": "venus-wax-smooth-engraved.3mf",
+        "estimate": "4 h 44 min · 18 automatic AMS changes",
+        "detail": "Letters, numerals, grid lines and free marks are recessed 1.60 mm into the smooth gold."
+      },
+      "flush": {
+        "label": "Flush colour",
+        "project": "studies/venus-wax-flush.3mf",
+        "check": "studies/wax-flush-job-proof.json",
+        "download": "Download flush-colour 3MF",
+        "filename": "venus-wax-flush-colour.3mf",
+        "estimate": "4 h 30 min · 21 automatic AMS changes",
+        "detail": "Carbon-black PLA carries the drawing through the upper 0.80 mm of the plate. Its top is level with the surrounding gold."
+      }
+    },
+    "process": [
+      "Open either 3MF as a project in Bambu Studio. Map project colour 1 to gold PLA and colour 2 to oxblood PLA. The flush edition adds colour 3 for the drawing. You can assign any contrasting PLA from your AMS lite to that slot.",
+      "Print back-down with the supplied A1 mini profile, 0.4 mm nozzle and 0.20 mm layers. The red underside prints first. Four flared wax keys form inside the gold as the casing grows around the plate.",
+      "Both profiles lay down the top surface at 35 mm/s in parallel passes. The engraved edition adds a gold-only ironing pass over the face and floors of the recesses. The flush edition finishes the carbon and gold in separate passes on the same layer. The sheen depends on the filament."
+    ],
+    "image": "studies/wax.webp",
+    "images": [
+      {
+        "image": "studies/wax.webp",
+        "label": "Face",
+        "caption": "The lettering casts a narrow shadow inside the engraved gold. The field around the drawing is flat.",
+        "flushImage": "studies/wax-flush.webp",
+        "flushCaption": "The ink-coloured letters and grid lie flush with the gold. Their colour follows the drawing right up to the wax."
+      },
+      {
+        "image": "studies/wax-detail.webp",
+        "label": "Seam detail",
+        "caption": "A 55 mm close-up of the middle wax tongue and the cuts in the metal underneath.",
+        "flushImage": "studies/wax-flush-detail.webp",
+        "flushCaption": "The same 55 mm window. The middle tongue casts a shadow over the flat, two-colour drawing."
+      },
+      {
+        "image": "studies/wax-section.webp",
+        "label": "Cutaway",
+        "caption": "A section through the casing, the gold plate and the engraved face.",
+        "flushImage": "studies/wax-flush-section.webp",
+        "flushCaption": "A section through the dark marking material and gold plate shows where their upper faces meet."
+      },
+      {
+        "image": "studies/wax-reverse.webp",
+        "label": "Reverse",
+        "caption": "The broad back and enclosing perimeter are printed in wax-coloured PLA."
+      },
+      {
+        "image": "studies/wax-toolpaths.webp",
+        "label": "AMS toolpaths",
+        "caption": "Each fine line is one nozzle pass at Z 4.80 mm. The open shapes are the engraved letters and grid.",
+        "flushImage": "studies/wax-flush-toolpaths.webp",
+        "flushCaption": "Each fine line is one nozzle pass. Carbon and gold both print at Z 4.80 mm. The 0.4 mm nozzle resolves every complete character. Two flecks at the wax edge, together 0.05 mm², drop out of the slice."
+      }
+    ],
+    "downloads": []
+  },
+  {
+    "id": "lightwell",
+    "title": "The porcelain lightwell",
+    "short": "A printable transmission panel with a removable frame.",
+    "description": "Look through the smooth face of a translucent PLA panel. Light travels through 0.8 mm behind each glyph and 2.4 mm in the surrounding field. A dark open-backed bezel holds the pane in front of your own diffuse light. The two lighting views are simulations.",
+    "process": "First print the 40 mm thickness coupon in natural PLA. Compare its five steps against your light. Print the pane smooth-face down at 0.20 mm with 12 top and bottom shell layers, giving solid material throughout. Seat it in the 154 mm bezel and secure the rear keeper with four M2.5 × 5 mm plastics screws. Print each part on its own mini plate.",
+    "image": "studies/lightwell.webp",
+    "images": [
+      {
+        "image": "studies/lightwell.webp",
+        "label": "Backlit",
+        "caption": "Simulated diffuse illumination through the thickness map."
+      },
+      {
+        "image": "studies/lightwell-off.webp",
+        "label": "Unlit",
+        "caption": "The same smooth viewing face under room light."
+      },
+      {
+        "image": "studies/lightwell-assembly.webp",
+        "label": "Parts",
+        "caption": "Front bezel, mirrored rear of the pane and open keeper ring."
+      }
+    ],
+    "downloads": [
+      {
+        "label": "Lightwell kit · 3MF + STL",
+        "href": "studies/venus-lightwell.zip"
+      },
+      {
+        "label": "Lightwell print checks · JSON",
+        "href": "studies/lightwell-checks.json"
+      }
+    ]
+  },
+  {
+    "id": "register",
+    "title": "The sliding witness",
+    "short": "Slide the Enochian face to reveal its Roman reading, column by column.",
+    "description": "Read the Enochian face with the copper leaf closed. Pull its grooved thumb tab to the right and the jade panel reveals the Roman reading beneath the same columns. Push the leaf back to the stop to cover the answer again.",
+    "process": [
+      "Print the copper Enochian leaf and jade Roman housing as two A1 mini projects, broad backs down. Each uses one loaded AMS filament and solid fill throughout.",
+      "The kit includes a short rail and tongue for testing the fit in your own filament. The full-size leaf has 0.35 mm play on each side. Its bevels run under the two guide lips, and the bearing ledges keep it 0.60 mm above the fixed script.",
+      "With both inscriptions upright and the tab on the right, feed the straight left edge into both rails and slide it to the backstop. The leaf clears the housing after 142 mm of travel."
+    ],
+    "image": "studies/register-closed.webp",
+    "images": [
+      {
+        "image": "studies/register-closed.webp",
+        "label": "Closed",
+        "caption": "The closed Enochian leaf covers the entire Roman reading."
+      },
+      {
+        "image": "studies/register.webp",
+        "label": "Partly open",
+        "caption": "At 62 mm, the first Roman columns are exposed on the left. The Enochian script travels with the copper leaf."
+      },
+      {
+        "image": "studies/register-backing.svg",
+        "label": "Backing section",
+        "caption": "The 1.6 mm engraving leaves 2.8 mm of continuous backing beneath the Enochian letters and the bottom saltire."
+      },
+      {
+        "image": "studies/register-apart.webp",
+        "label": "Both faces",
+        "caption": "The jade Roman reference panel and the removable copper Enochian leaf, both viewed from above."
+      },
+      {
+        "image": "studies/register-profile.svg",
+        "label": "Rail section",
+        "caption": "A section through the mating profiles shows the bearing ledge and the 45° guides."
+      }
+    ],
+    "downloads": [
+      {
+        "label": "Complete sliding witness kit",
+        "href": "studies/venus-sliding-witness.zip"
+      },
+      {
+        "label": "Solid Enochian leaf · 3MF",
+        "href": "studies/venus-solid-leaf.3mf"
+      },
+      {
+        "label": "Roman housing · 3MF",
+        "href": "studies/venus-solid-holder.3mf"
+      },
+      {
+        "label": "Fit and print checks",
+        "href": "studies/register-checks.json"
+      }
+    ]
+  },
+  {
+    "id": "shadow",
+    "title": "The shadow lectern",
+    "short": "An openwork page turns between bronze quadrants.",
+    "description": "An upright page of open lettering sits between two pierced bronze-coloured arcs. The supports give the lectern its profile in daylight. Aim a lamp from behind the page and a second inscription stretches over the pale reading tray.",
+    "process": "Download the connected 140 mm screen and print it flat. Its 1 mm ties connect the individual marks to the grid. Hold it up to a lamp to test the shadows. The illustrated lectern is a proposed fixture with an adjustable crossbar, side pivots and an indexing pin.",
+    "image": "studies/shadow.webp",
+    "images": [
+      {
+        "image": "studies/shadow.webp",
+        "label": "Casting",
+        "caption": "At 53°, the directional lamp stretches the grid across the tray."
+      },
+      {
+        "image": "studies/shadow-form.webp",
+        "label": "Daylight",
+        "caption": "A lower angle and a side view reveal the pierced quadrant cheeks."
+      }
+    ],
+    "downloads": [
+      {
+        "label": "Openwork screen · 3MF + STL",
+        "href": "studies/venus-shadow-screen.zip"
+      }
+    ]
+  },
+  {
+    "id": "strata",
+    "title": "The mineral fault",
+    "short": "The script and the grid slip as each bed is exposed.",
+    "description": "Read upward from the bone-coloured bed. Its Roman figures shift sideways on the green shelf. The ochre shelf carries displaced Angelic forms. At the dark surface the complete new hand settles into alignment. A broken grid line lets your fingertip follow each displacement.",
+    "process": "Map bone, jade, ochre and basalt to four AMS lite slots in that order. Three 3.55 mm steps rise from 4.55 mm to 15.2 mm. A 0.65 mm land supports each lip. The 140 mm assembly sliced into 76 layers with three automatic changes on the A1 mini.",
+    "image": "studies/strata.webp",
+    "downloads": [
+      {
+        "label": "Mineral fault · 3MF",
+        "href": "studies/mineral-fault.3mf"
+      },
+      {
+        "label": "Mineral print checks · JSON",
+        "href": "studies/mineral-checks.json"
+      }
+    ]
+  },
+  {
+    "id": "rubbing",
+    "title": "The blind-embossing pair",
+    "short": "A tool that makes the ensign in paper.",
+    "description": "A mirrored master meets a recessed counter-die around a sheet of paper. Use the raised impression for an uninked bookplate, or make a tactile reference card to handle alongside the engraved ensign.",
+    "process": "Print the dies separately with rounded shoulders. Start with a 0.5 mm relief and make a counter-die clearance coupon for the chosen paper. Use an external press or clamps to test a few cells before scaling the force up.",
+    "image": "studies/rubbing.webp",
+    "downloads": []
+  }
+]

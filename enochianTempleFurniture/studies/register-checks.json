@@ -1,0 +1,298 @@
+{
+  "art_sha256": {
+    "print-strokes.json": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+    "clean.svg": "5e2b289ddebb545dd7466e32462f3270cbe93ee4aa12bc45227befee745e7185"
+  },
+  "interfacing_parts": 2,
+  "closed_view": "Enochian",
+  "revealed_view": "Roman",
+  "hardware": [],
+  "motion": {
+    "check": "Cross-sections of serialized-equivalent solids, swept continuously from closed to 143 mm withdrawal at each test height.",
+    "sections": [
+      {
+        "leaf_z_mm": 0.03,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 0.27,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 0.29,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 2.39,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 2.41,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 2.59,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 2.61,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 2.79,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 2.81,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 3.79,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 3.81,
+        "swept_interference_mm2": 0.0
+      },
+      {
+        "leaf_z_mm": 4.39,
+        "swept_interference_mm2": 0.0
+      }
+    ],
+    "stop_interference_at_0.3mm_overtravel_mm2": 41.37,
+    "rail_interference_at_1.2mm_lift_mm2": 149.19,
+    "side_clearance_mm": 0.35,
+    "nominal_lift_clearance_at_sloped_guides_mm": 0.55,
+    "clearance_over_fixed_script_mm": 0.6,
+    "rail_underside_degrees_from_vertical": 45,
+    "capturing_lip_per_side_mm": 1.85,
+    "free_removal_travel_mm": 141.6,
+    "nominal_reading_origins_xy_mm": [
+      0,
+      0
+    ]
+  },
+  "parts": {
+    "holder": {
+      "meshes": {
+        "Single-piece engraved housing": {
+          "colour": "#476E64",
+          "triangles": 53694,
+          "vertices": 26849,
+          "unpaired_or_misoriented_edges": 0,
+          "zero_area_triangles": 0,
+          "volume_mm3": 104445.6483,
+          "bounds_mm": [
+            [
+              -5.8,
+              -5.8,
+              0.0
+            ],
+            [
+              142.3,
+              145.8,
+              10.3
+            ]
+          ],
+          "connected_shells": 1,
+          "engraving_depth_mm": 1.6,
+          "continuous_backing_mm": 2.8,
+          "script": "Roman",
+          "source_footprint_difference_mm2": 0.0,
+          "verified_field_mm": [
+            130,
+            130
+          ],
+          "missing_area_below_inscription_mm2": 0.0
+        }
+      },
+      "project_sha256": "0f7a10a6d1106751368126c5ce7f841c77bdddb4684177e7b4319aee9edd7476",
+      "printer": "Bambu Lab A1 mini",
+      "nozzle_mm": 0.4,
+      "layer_mm": 0.2,
+      "supports": false,
+      "estimated_minutes": 242,
+      "layers": 52,
+      "grams_per_project_slot": [
+        127.15
+      ],
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            15.95,
+            14.2
+          ],
+          [
+            164.05,
+            165.8
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 14.2
+      },
+      "warnings": "",
+      "material_volumes": 1,
+      "solid_fill_throughout": true,
+      "sparse_extrusions_present": false
+    },
+    "leaf": {
+      "meshes": {
+        "Single-piece engraved leaf": {
+          "colour": "#B67D58",
+          "triangles": 38052,
+          "vertices": 19028,
+          "unpaired_or_misoriented_edges": 0,
+          "zero_area_triangles": 0,
+          "volume_mm3": 80269.1773,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              155.0,
+              140.0,
+              4.4
+            ]
+          ],
+          "connected_shells": 1,
+          "engraving_depth_mm": 1.6,
+          "continuous_backing_mm": 2.8,
+          "script": "Enochian",
+          "source_footprint_difference_mm2": 0.0,
+          "verified_field_mm": [
+            130,
+            130
+          ],
+          "missing_area_below_inscription_mm2": 0.0
+        }
+      },
+      "project_sha256": "1b93d3f04379748e81b8c76c4a1833f345a1e1db498b23155600bf2568bd1687",
+      "printer": "Bambu Lab A1 mini",
+      "nozzle_mm": 0.4,
+      "layer_mm": 0.2,
+      "supports": false,
+      "estimated_minutes": 198,
+      "layers": 22,
+      "grams_per_project_slot": [
+        97.61
+      ],
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            12.5,
+            20.0
+          ],
+          [
+            167.5,
+            160.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 12.5
+      },
+      "warnings": "",
+      "material_volumes": 1,
+      "solid_fill_throughout": true,
+      "sparse_extrusions_present": false
+    },
+    "coupon": {
+      "meshes": {
+        "Jade short guide": {
+          "colour": "#476E64",
+          "triangles": 162,
+          "vertices": 83,
+          "unpaired_or_misoriented_edges": 0,
+          "zero_area_triangles": 0,
+          "volume_mm3": 9013.8439,
+          "bounds_mm": [
+            [
+              -5.8,
+              -5.8,
+              0.0
+            ],
+            [
+              34.3,
+              27.8,
+              10.3
+            ]
+          ],
+          "connected_shells": 1
+        },
+        "Copper test tongue": {
+          "colour": "#B67D58",
+          "triangles": 452,
+          "vertices": 228,
+          "unpaired_or_misoriented_edges": 0,
+          "zero_area_triangles": 0,
+          "volume_mm3": 2446.9583,
+          "bounds_mm": [
+            [
+              43.0,
+              0.0,
+              0.0
+            ],
+            [
+              72.9,
+              22.0,
+              4.4
+            ]
+          ],
+          "connected_shells": 1
+        }
+      },
+      "project_sha256": "5d5229cce06cd0ae46b9d21eadd5b7068ed707d73709c8ac17f411571043b283",
+      "printer": "Bambu Lab A1 mini",
+      "nozzle_mm": 0.4,
+      "layer_mm": 0.2,
+      "supports": false,
+      "estimated_minutes": 69,
+      "layers": 52,
+      "grams_per_project_slot": [
+        10.83,
+        5.67
+      ],
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            50.65,
+            3.2
+          ],
+          [
+            129.35,
+            36.8
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": [
+          [
+            40.92,
+            157.92
+          ],
+          [
+            118.08,
+            167.83
+          ]
+        ],
+        "minimum_bed_edge_margin_mm": 3.2,
+        "part_to_tower_gap_mm": 121.12
+      },
+      "warnings": "",
+      "material_volumes": 2,
+      "solid_fill_throughout": false,
+      "sparse_extrusions_present": true
+    }
+  }
+}

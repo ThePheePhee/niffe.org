@@ -1,0 +1,54 @@
+{
+  "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+  "connected_components": 1,
+  "connections": 172,
+  "tie_width_mm": 1,
+  "screen_thickness_mm": 2.2,
+  "mesh": {
+    "triangles": 39688,
+    "vertices": 19642,
+    "unpaired_or_misoriented_edges": 0,
+    "zero_area_triangles": 0,
+    "volume_mm3": 13560.8844,
+    "bounds_mm": [
+      [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      [
+        140.0,
+        140.0,
+        2.2
+      ]
+    ]
+  },
+  "slicer": {
+    "layers": 11,
+    "estimated_minutes_and_seconds": "1h 8m 26s",
+    "estimated_grams": 16.09,
+    "printer": "Bambu Lab A1 mini 0.4 nozzle",
+    "layer_mm": 0.2,
+    "supports": false,
+    "solid_optical_layers": false,
+    "sparse_infill_printed": false,
+    "bed": {
+      "bed_mm": [
+        180,
+        180
+      ],
+      "print_extrusion_bounds_xy_mm": [
+        [
+          19.99,
+          19.99
+        ],
+        [
+          160.01,
+          160.01
+        ]
+      ],
+      "tower_extrusion_bounds_xy_mm": null,
+      "minimum_bed_edge_margin_mm": 19.99
+    }
+  }
+}

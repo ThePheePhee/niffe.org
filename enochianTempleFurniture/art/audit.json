@@ -1,0 +1,357 @@
+{
+  "columns": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "rows": 5,
+  "grid": {
+    "x": [
+      6.0,
+      22.551724137931036,
+      37.632183908045974,
+      54.30651340996169,
+      69.26436781609195,
+      85.44827586206897,
+      101.14176245210729,
+      117.57088122605364,
+      134.0
+    ],
+    "y": [
+      6.0,
+      31.698366954851103,
+      57.642651296829975,
+      82.4803073967339,
+      107.5638808837656,
+      134.0
+    ],
+    "viewBox": [
+      0,
+      0,
+      140,
+      140
+    ]
+  },
+  "cells": [
+    {
+      "id": "A1",
+      "reading": "2 · b / b · 3 around a cross",
+      "decision": "Keep the full-height cross and its pen terminals. Only the two b forms change script.",
+      "certainty": "clear"
+    },
+    {
+      "id": "B1",
+      "reading": "G above b b",
+      "decision": "A tall Ged crowns two smaller Pa forms; their differing scales copy the source hierarchy.",
+      "certainty": "clear"
+    },
+    {
+      "id": "C1",
+      "reading": "b with its tail upwards",
+      "decision": "The entry identifies this g-like silhouette as an up-tailed b. Its single rising return is built into the contour of Pa.",
+      "certainty": "interpretive"
+    },
+    {
+      "id": "D1",
+      "reading": "B over 22",
+      "decision": "A cut entry and a full downstroke give the large Pa its weight. The two 2s below are individually traced from the cleaned drawing.",
+      "certainty": "clear"
+    },
+    {
+      "id": "E1",
+      "reading": "2·4·6 / b b b / 246",
+      "decision": "Two points separate the upper numerals. The middle row has three Pa forms. The lower 6 touches the b above in the witness. Its numeral contour is separated and a small counter opened in its foot for print.",
+      "certainty": "clear"
+    },
+    {
+      "id": "F1",
+      "reading": "b b / L / b",
+      "decision": "Three Pa forms surround Ur. Keep the empty lower-right quarter.",
+      "certainty": "clear"
+    },
+    {
+      "id": "G1",
+      "reading": "B over rog",
+      "decision": "Read the lower string provisionally as r-o-g. Keep each letter in its visual position so it can be checked against the Latin witness.",
+      "certainty": "interpretive"
+    },
+    {
+      "id": "H1",
+      "reading": "B in a circle",
+      "decision": "The enclosure remains a drawn ring; its center is Pa.",
+      "certainty": "clear"
+    },
+    {
+      "id": "A2",
+      "reading": "8 b / b / b 2",
+      "decision": "Keep the upper-left 8 and lower-right 2 apart from the three small letters.",
+      "certainty": "clear"
+    },
+    {
+      "id": "B2",
+      "reading": "barred b b / 8",
+      "decision": "Retain the shared horizontal stroke across the two b forms and the 8 below.",
+      "certainty": "clear"
+    },
+    {
+      "id": "C2",
+      "reading": "G / b",
+      "decision": "A large Ged over a smaller Pa.",
+      "certainty": "clear"
+    },
+    {
+      "id": "D2",
+      "reading": "G G / b",
+      "decision": "Both upper letters are Ged. Pa sits below the gap between them.",
+      "certainty": "clear"
+    },
+    {
+      "id": "E2",
+      "reading": "152 / b",
+      "decision": "Dee’s 5 has a sloping head. The lower-right b becomes Pa.",
+      "certainty": "clear"
+    },
+    {
+      "id": "F2",
+      "reading": "152 / b",
+      "decision": "Both groups read 152. Each individual numeral retains its own drawn outline, including the long entry into the 5.",
+      "certainty": "clear"
+    },
+    {
+      "id": "G2",
+      "reading": "52 / B B B",
+      "decision": "The diary explicitly pairs 52 with three large Bs and describes them as gold. Retain all three Pa forms.",
+      "certainty": "clear"
+    },
+    {
+      "id": "H2",
+      "reading": "B and a point / cross / B",
+      "decision": "Keep the isolated point next to the top B. The broad cross is an independent device.",
+      "certainty": "clear"
+    },
+    {
+      "id": "A3",
+      "reading": "Crescent / q, B, q around a saltire",
+      "decision": "Keep the upper crescent as a sign. The two long-tailed characters are read as q, supported by Mulcahy’s transcription; compare them with the unambiguous numeral 9 in C3.",
+      "certainty": "interpretive"
+    },
+    {
+      "id": "B3",
+      "reading": "b and three open roundels in quadrants",
+      "decision": "Retain the three open outlines as marks. The drawing leaves open whether they stand for o, zero or points. Their interiors were widened to about 1.24 mm after a first slice filled them. The revised A1 mini toolpath gives each center its own carrier extrusion.",
+      "certainty": "uncertain"
+    },
+    {
+      "id": "C3",
+      "reading": "B in a V / 7 and 9",
+      "decision": "The V is an enclosure. Preserve the bottom point between the two numeric fields.",
+      "certainty": "clear"
+    },
+    {
+      "id": "D3",
+      "reading": "b b b / b b b / b b b",
+      "decision": "Nine individual Pa drawings fill the three rows. Their descents, shoulders and returning nib angles vary from sign to sign.",
+      "certainty": "clear"
+    },
+    {
+      "id": "E3",
+      "reading": "11 / B / 5 crossed by a diagonal",
+      "decision": "Retain the line across the central B. A shared diagonal physically joins the letter and line.",
+      "certainty": "clear"
+    },
+    {
+      "id": "F3",
+      "reading": "b b / b / b b",
+      "decision": "Five Pa forms occupy the four corners and center.",
+      "certainty": "clear"
+    },
+    {
+      "id": "G3",
+      "reading": "b b / b",
+      "decision": "The witness leaves the center clear between the pair and lower b.",
+      "certainty": "clear"
+    },
+    {
+      "id": "H3",
+      "reading": "b / 8, barred b, 3 / b",
+      "decision": "The central Pa shares its bar with the figure. The two counters of 8 were opened locally so both remain legible at plate size.",
+      "certainty": "clear"
+    },
+    {
+      "id": "A4",
+      "reading": "Three pairs of b separated by two bars",
+      "decision": "The assembled table shows six letters. An adjacent diary sketch shows nine, and specifies clearance from the bars. Follow the table’s six and the stated clearance.",
+      "certainty": "interpretive"
+    },
+    {
+      "id": "B4",
+      "reading": "b b / b 15 b / b b / b",
+      "decision": "Seven letters surround 15. The final b sits centrally along the bottom.",
+      "certainty": "clear"
+    },
+    {
+      "id": "C4",
+      "reading": "b M / 166",
+      "decision": "Use Pa and Tal above the three numerals, retaining the compression of the wide M.",
+      "certainty": "clear"
+    },
+    {
+      "id": "D4",
+      "reading": "7 beside a triangle enclosing b b",
+      "decision": "Keep the triangle and its level base. The 7 remains outside it.",
+      "certainty": "clear"
+    },
+    {
+      "id": "E4",
+      "reading": "circled b / 5",
+      "decision": "Center Pa inside the circle, keeping the numeral below the lower edge.",
+      "certainty": "clear"
+    },
+    {
+      "id": "F4",
+      "reading": "G over M over a cross",
+      "decision": "A wide Tal sits below Ged and above the cross. The diary describes this square as gold.",
+      "certainty": "clear"
+    },
+    {
+      "id": "G4",
+      "reading": "Quarter-turned B with a connecting stroke",
+      "decision": "Pa turns a quarter-circle counterclockwise. Its returning stroke meets the fine connector into H4.",
+      "certainty": "clear"
+    },
+    {
+      "id": "H4",
+      "reading": "Connected b A / 1556",
+      "decision": "Keep the line coming from the neighboring sideways B. Convert b and A. Retain all four numerals.",
+      "certainty": "clear"
+    },
+    {
+      "id": "A5",
+      "reading": "1 and a point / b under the three-cell saltire",
+      "decision": "The two broad diagonals span A5–C5. Keep this left b under the upper diagonal.",
+      "certainty": "clear"
+    },
+    {
+      "id": "B5",
+      "reading": "2 / B / 123 under the saltire",
+      "decision": "Retain both heavy diagonal strokes across the enlarged center letter. The 123 is a separate group at the foot.",
+      "certainty": "clear"
+    },
+    {
+      "id": "C5",
+      "reading": "3 / b under the three-cell saltire",
+      "decision": "The upper 3 and lower b remain on the right side of the three-cell device.",
+      "certainty": "clear"
+    },
+    {
+      "id": "D5",
+      "reading": "b / T / b",
+      "decision": "The two Pa forms flank a broad Gisg, drawn from the early script specimen.",
+      "certainty": "clear"
+    },
+    {
+      "id": "E5",
+      "reading": "4 / two opposed sideways B forms / 9",
+      "decision": "Two independently drawn Pa turn a quarter-circle in opposite directions. Their shoulders face outward between 4 and 9.",
+      "certainty": "clear"
+    },
+    {
+      "id": "F5",
+      "reading": "B B B / 6 / b",
+      "decision": "The 6 has a flat entrance stroke and differs from the b underneath it. Keep the 6 numeric.",
+      "certainty": "clear"
+    },
+    {
+      "id": "G5",
+      "reading": "b b / 72 and a point / F",
+      "decision": "Keep the small point under the 7. Set Or in the lower-left position of the Latin F.",
+      "certainty": "clear"
+    },
+    {
+      "id": "H5",
+      "reading": "b with a point beneath",
+      "decision": "A single Pa and a separate point. The surrounding field stays open.",
+      "certainty": "clear"
+    }
+  ],
+  "alphabet": [
+    {
+      "roman": "A",
+      "name": "Un"
+    },
+    {
+      "roman": "B",
+      "name": "Pa"
+    },
+    {
+      "roman": "F",
+      "name": "Or"
+    },
+    {
+      "roman": "G",
+      "name": "Ged"
+    },
+    {
+      "roman": "L",
+      "name": "Ur"
+    },
+    {
+      "roman": "M",
+      "name": "Tal"
+    },
+    {
+      "roman": "O",
+      "name": "Med"
+    },
+    {
+      "roman": "Q",
+      "name": "Ger"
+    },
+    {
+      "roman": "R",
+      "name": "Don"
+    },
+    {
+      "roman": "T",
+      "name": "Gisg"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hermetic Library · The Seven Ensigns of Creation",
+      "url": "https://hermetic.net/norton/seven"
+    },
+    {
+      "title": "Dee / Holden · Mysteriorum Liber Tertius, pp. 5–7 of PDF",
+      "url": "https://www.john-dee.org/Tertius.pdf#page=5"
+    },
+    {
+      "title": "Early handwritten alphabets reproduced by Joseph H. Peterson",
+      "url": "https://esotericarchives.com/dee/sl3188.htm"
+    },
+    {
+      "title": "Named manuscript alphabet used for the strokes",
+      "url": "https://esotericarchives.com/dee/enoch2.gif"
+    },
+    {
+      "title": "Peterson · alphabet and Roman-letter key",
+      "url": "https://esotericarchives.com/dee/holy_table_lettering.pdf"
+    },
+    {
+      "title": "Patrick Mulcahy · comparative redrawing (2010)",
+      "url": "https://www.scribd.com/document/28328766/The-Enochian-Holy-Table"
+    }
+  ],
+  "convention": "A projected Angelic-letter edition. The April 1582 diagram predates the March 1583 alphabet. The letter signs occupy their original slots, including turned and chained characters. Numbers, punctuation, enclosures and the source's orientation are retained. The markings are not a continuous sentence.",
+  "edition": {
+    "name": "Calligraphic proof",
+    "letter_occurrences": 101,
+    "numerals": 50,
+    "method": "Each Angelic letter has its own pen paths. The pen is modelled by an angled broad edge with changing pressure and a lifting terminal. Each numeral follows its individual contour in the cleaned source; very small counters are opened for print."
+  }
+}

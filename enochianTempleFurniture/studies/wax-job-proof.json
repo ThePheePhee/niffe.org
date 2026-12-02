@@ -1,0 +1,408 @@
+{
+  "project_sha256": "fd4f01e6078799c117464cd14014eacf816dc8b4f566a3a95f84a260b2b679e3",
+  "sliced_gcode_sha256": "83bffe67c12f1e7d17ff80cdaf61107c3b3fd9b05ede5f6293b0a71b8fc85729",
+  "slicer": "BambuStudio 02.08.02.61",
+  "printer": "Bambu Lab A1 mini",
+  "nozzle_mm": 0.4,
+  "layer_height_mm": 0.2,
+  "bed_type": "Textured PEI Plate",
+  "tool_change_system": "AMS lite",
+  "build_items": 1,
+  "plates": 1,
+  "placed_assemblies": 1,
+  "parts": [
+    {
+      "slot": 1,
+      "name": "Smooth engraved gold",
+      "colour": "#BE883F",
+      "triangles": 10168
+    },
+    {
+      "slot": 2,
+      "name": "Engraved oxblood wax casing",
+      "colour": "#912937",
+      "triangles": 530944
+    }
+  ],
+  "supports_enabled": false,
+  "slicer_warnings": [],
+  "single_job": {
+    "model_ids_in_gcode": 1,
+    "manual_pause_commands": 0,
+    "ams_selections_including_initial_load": 19,
+    "ironing_by_ams_slot": {
+      "1": {
+        "segments": 9421,
+        "length_mm": 13060.9
+      }
+    },
+    "material_wall_samples": 18,
+    "largest_bead_edge_gap_at_sampled_walls_mm": 0.0,
+    "wall_section_heights_mm": [
+      2.2,
+      3.2,
+      4.2
+    ],
+    "wall_section_y_mm": [
+      28.0,
+      70.0,
+      112.0
+    ],
+    "buried_keys_from_extrusions": [
+      {
+        "xy_mm": [
+          25.0,
+          25.0
+        ],
+        "width_at_1.8_mm": 4.0,
+        "width_at_3.0_mm": 5.57
+      },
+      {
+        "xy_mm": [
+          36.0,
+          95.0
+        ],
+        "width_at_1.8_mm": 4.0,
+        "width_at_3.0_mm": 5.57
+      },
+      {
+        "xy_mm": [
+          74.0,
+          60.0
+        ],
+        "width_at_1.8_mm": 4.0,
+        "width_at_3.0_mm": 5.57
+      },
+      {
+        "xy_mm": [
+          112.0,
+          39.0
+        ],
+        "width_at_1.8_mm": 4.0,
+        "width_at_3.0_mm": 5.57
+      }
+    ],
+    "automatic_changes_between_slots": 18,
+    "deposited_layers": 43,
+    "multicolour_layers": 17,
+    "base_layers_entirely_wax": 7
+  },
+  "estimated_duration_seconds": 17059,
+  "estimated_filament_grams_including_purge": [
+    27.26,
+    67.44
+  ],
+  "wax_drape_probes": [
+    {
+      "toe_xy": [
+        95.686,
+        105.69
+      ],
+      "crest_xy": [
+        92.937,
+        105.781
+      ],
+      "model_heights_mm": [
+        5.214,
+        6.999
+      ],
+      "deposited_heights_mm": [
+        5.2,
+        7.0
+      ],
+      "deposited_difference_mm": 1.8
+    },
+    {
+      "toe_xy": [
+        103.25,
+        111.629
+      ],
+      "crest_xy": [
+        102.475,
+        114.267
+      ],
+      "model_heights_mm": [
+        5.32,
+        7.616
+      ],
+      "deposited_heights_mm": [
+        5.4,
+        7.6
+      ],
+      "deposited_difference_mm": 2.2
+    },
+    {
+      "toe_xy": [
+        115.636,
+        106.591
+      ],
+      "crest_xy": [
+        118.329,
+        107.147
+      ],
+      "model_heights_mm": [
+        5.34,
+        7.617
+      ],
+      "deposited_heights_mm": [
+        5.4,
+        7.4
+      ],
+      "deposited_difference_mm": 2.0
+    },
+    {
+      "toe_xy": [
+        98.64,
+        124.576
+      ],
+      "crest_xy": [
+        95.898,
+        124.364
+      ],
+      "model_heights_mm": [
+        5.246,
+        7.454
+      ],
+      "deposited_heights_mm": [
+        5.2,
+        7.4
+      ],
+      "deposited_difference_mm": 2.2
+    },
+    {
+      "toe_xy": [
+        110.209,
+        121.838
+      ],
+      "crest_xy": [
+        109.139,
+        124.372
+      ],
+      "model_heights_mm": [
+        5.316,
+        6.848
+      ],
+      "deposited_heights_mm": [
+        5.4,
+        6.8
+      ],
+      "deposited_difference_mm": 1.4
+    },
+    {
+      "toe_xy": [
+        101.33,
+        136.599
+      ],
+      "crest_xy": [
+        100.504,
+        139.222
+      ],
+      "model_heights_mm": [
+        5.118,
+        7.067
+      ],
+      "deposited_heights_mm": [
+        5.2,
+        7.0
+      ],
+      "deposited_difference_mm": 1.8
+    }
+  ],
+  "wax_engraving_sections": {
+    "grid": {
+      "shoulder_well_shoulder_xy_mm": [
+        [
+          55.199,
+          80.679
+        ],
+        [
+          55.85,
+          82.25
+        ],
+        [
+          56.501,
+          83.821
+        ]
+      ],
+      "exported_heights_mm": [
+        7.235,
+        5.763,
+        7.283
+      ],
+      "deposited_heights_mm": [
+        7.2,
+        5.8,
+        7.2
+      ]
+    },
+    "mark": {
+      "shoulder_well_shoulder_xy_mm": [
+        [
+          28.908,
+          68.508
+        ],
+        [
+          30.11,
+          69.71
+        ],
+        [
+          31.312,
+          70.912
+        ]
+      ],
+      "exported_heights_mm": [
+        7.184,
+        5.911,
+        7.314
+      ],
+      "deposited_heights_mm": [
+        7.2,
+        6.0,
+        7.2
+      ]
+    },
+    "letter": {
+      "shoulder_well_shoulder_xy_mm": [
+        [
+          12.281,
+          86.619
+        ],
+        [
+          11.63,
+          88.19
+        ],
+        [
+          10.979,
+          89.761
+        ]
+      ],
+      "exported_heights_mm": [
+        7.317,
+        5.831,
+        7.085
+      ],
+      "deposited_heights_mm": [
+        7.4,
+        5.8,
+        7.2
+      ]
+    },
+    "number": {
+      "shoulder_well_shoulder_xy_mm": [
+        [
+          82.589,
+          113.679
+        ],
+        [
+          83.24,
+          115.25
+        ],
+        [
+          83.891,
+          116.821
+        ]
+      ],
+      "exported_heights_mm": [
+        6.918,
+        5.49,
+        6.994
+      ],
+      "deposited_heights_mm": [
+        7.0,
+        5.6,
+        7.0
+      ]
+    }
+  },
+  "metal_finish": {
+    "art_source_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+    "flat_gold_field_z_mm": 4.8,
+    "extra_field_relief_mm": 0.0,
+    "engraving_floor_or_inlay_base_z_mm": 3.2,
+    "mark_area_mm2": 506.607,
+    "visible_metal_mm2": 2184.534,
+    "symmetric_difference_from_clipped_source_mm2": 3e-06,
+    "flat_field_slice": {
+      "expected_z_mm": 4.8,
+      "samples": 31168,
+      "sample_grid_mm": 0.2,
+      "boundary_margin_mm": 0.32,
+      "at_expected_layer_percent": 100.0
+    },
+    "inscription_slice": {
+      "expected_z_mm": 3.2,
+      "samples": 7541,
+      "sample_grid_mm": 0.2,
+      "boundary_margin_mm": 0.19,
+      "at_expected_layer_percent": 100.0
+    },
+    "inscription_by_source_group": {
+      "grid": {
+        "expected_z_mm": 3.2,
+        "samples": 4719,
+        "sample_grid_mm": 0.2,
+        "boundary_margin_mm": 0.14,
+        "at_expected_layer_percent": 100.0
+      },
+      "mark": {
+        "expected_z_mm": 3.2,
+        "samples": 1323,
+        "sample_grid_mm": 0.2,
+        "boundary_margin_mm": 0.14,
+        "at_expected_layer_percent": 100.0
+      },
+      "letter": {
+        "expected_z_mm": 3.2,
+        "samples": 2114,
+        "sample_grid_mm": 0.2,
+        "boundary_margin_mm": 0.14,
+        "at_expected_layer_percent": 100.0
+      },
+      "number": {
+        "expected_z_mm": 3.2,
+        "samples": 681,
+        "sample_grid_mm": 0.2,
+        "boundary_margin_mm": 0.14,
+        "at_expected_layer_percent": 100.0
+      }
+    },
+    "iron_path_outside_visible_metal_at_face_mm": 0.0,
+    "ironed_layers_z_mm": [
+      3.2,
+      4.8
+    ],
+    "top_surface_pattern": "monotonicline",
+    "top_surface_speed_mm_s": 35.0
+  },
+  "xy_origin": "front view, lower left, mm",
+  "surface_measurement": "Highest deposited model bead at each sample. Paths rasterized at 20 samples/mm with commanded widths. Local median over a 0.36 mm diameter disc.",
+  "bed_fit": {
+    "bed_mm": [
+      180,
+      180
+    ],
+    "print_extrusion_bounds_xy_mm": [
+      [
+        19.99,
+        3.99
+      ],
+      [
+        160.12,
+        144.03
+      ]
+    ],
+    "tower_extrusion_bounds_xy_mm": [
+      [
+        36.92,
+        146.92
+      ],
+      [
+        114.08,
+        162.08
+      ]
+    ],
+    "minimum_bed_edge_margin_mm": 3.99,
+    "part_to_tower_gap_mm": 2.89
+  },
+  "physical_print": "Awaiting a bench print."
+}

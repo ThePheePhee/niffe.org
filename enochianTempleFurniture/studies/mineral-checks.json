@@ -1,0 +1,246 @@
+{
+  "size_mm": [
+    140,
+    140,
+    15.2
+  ],
+  "engraving_mm": 1.05,
+  "lip_land_mm": 0.65,
+  "roman_spread_mm": 0.27,
+  "strata": [
+    {
+      "slot": 1,
+      "colour": "Bone",
+      "script": "Roman",
+      "front_view_offset_mm": [
+        0,
+        0
+      ],
+      "floor_z_mm": 0,
+      "face_z_mm": 4.55,
+      "engraving_floor_z_mm": 3.5,
+      "visible_area_mm2": 5029.51,
+      "inscribed_area_mm2": 1115.33,
+      "unsupported_interface_mm2": 0.0,
+      "mesh": {
+        "vertices": 5702,
+        "triangles": 11400,
+        "volume_mm3": 87957.75,
+        "unpaired_edges": 0,
+        "misoriented_edges": 0,
+        "degenerate_triangles": 0,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            140.0,
+            140.0,
+            4.55
+          ]
+        ]
+      }
+    },
+    {
+      "slot": 2,
+      "colour": "Jade",
+      "script": "Roman",
+      "front_view_offset_mm": [
+        -4.2,
+        3.6
+      ],
+      "floor_z_mm": 4.55,
+      "face_z_mm": 8.1,
+      "engraving_floor_z_mm": 7.05,
+      "visible_area_mm2": 4277.7,
+      "inscribed_area_mm2": 1071.93,
+      "unsupported_interface_mm2": 0.0,
+      "mesh": {
+        "vertices": 6156,
+        "triangles": 12308,
+        "volume_mm3": 50559.81,
+        "unpaired_edges": 0,
+        "misoriented_edges": 0,
+        "degenerate_triangles": 0,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            4.55
+          ],
+          [
+            140.0,
+            140.0,
+            8.1
+          ]
+        ]
+      }
+    },
+    {
+      "slot": 3,
+      "colour": "Ochre",
+      "script": "Angelic",
+      "front_view_offset_mm": [
+        -1.6,
+        2.3
+      ],
+      "floor_z_mm": 8.1,
+      "face_z_mm": 11.65,
+      "engraving_floor_z_mm": 10.6,
+      "visible_area_mm2": 3051.45,
+      "inscribed_area_mm2": 675.62,
+      "unsupported_interface_mm2": 0.0,
+      "mesh": {
+        "vertices": 3346,
+        "triangles": 6688,
+        "volume_mm3": 35790.11,
+        "unpaired_edges": 0,
+        "misoriented_edges": 0,
+        "degenerate_triangles": 0,
+        "bounds_mm": [
+          [
+            0.0,
+            0.0,
+            8.1
+          ],
+          [
+            127.884,
+            140.0,
+            11.65
+          ]
+        ]
+      }
+    },
+    {
+      "slot": 4,
+      "colour": "Basalt",
+      "script": "Angelic",
+      "front_view_offset_mm": [
+        0,
+        0
+      ],
+      "floor_z_mm": 11.65,
+      "face_z_mm": 15.2,
+      "engraving_floor_z_mm": 14.15,
+      "visible_area_mm2": 7230.1,
+      "inscribed_area_mm2": 1701.75,
+      "unsupported_interface_mm2": 0.0,
+      "mesh": {
+        "vertices": 7340,
+        "triangles": 14676,
+        "volume_mm3": 23880.02,
+        "unpaired_edges": 0,
+        "misoriented_edges": 0,
+        "degenerate_triangles": 0,
+        "bounds_mm": [
+          [
+            0.0,
+            1.507,
+            11.65
+          ],
+          [
+            103.485,
+            140.0,
+            15.2
+          ]
+        ]
+      }
+    }
+  ],
+  "serialized_meshes_validated": 4,
+  "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+  "bytes": 490658,
+  "sha256": "66068d6d49bbcd4565e6646060714e9a8a74f45783040409ee8a446910a070e7",
+  "slicer": {
+    "printer": "Bambu Lab A1 mini",
+    "material_system": "AMS lite",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "supports": false,
+    "result": 0,
+    "warnings": "",
+    "layers": 76,
+    "slot_sequence": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "colour_changes_on_model": 3,
+    "slot_top_z_mm": {
+      "1": [
+        0.2,
+        4.6
+      ],
+      "2": [
+        4.8,
+        8.2
+      ],
+      "3": [
+        8.4,
+        11.6
+      ],
+      "4": [
+        11.8,
+        15.2
+      ]
+    },
+    "minutes": 204,
+    "filaments": [
+      {
+        "filament_id": "GFL99",
+        "id": 1,
+        "main_used_g": 39.41402816772461,
+        "total_used_g": 40.73818588256836
+      },
+      {
+        "filament_id": "GFL99",
+        "id": 2,
+        "main_used_g": 19.219343185424805,
+        "total_used_g": 20.28195571899414
+      },
+      {
+        "filament_id": "GFL99",
+        "id": 3,
+        "main_used_g": 13.223379135131836,
+        "total_used_g": 14.2453031539917
+      },
+      {
+        "filament_id": "GFL99",
+        "id": 4,
+        "main_used_g": 17.762752532958984,
+        "total_used_g": 18.001811981201172
+      }
+    ],
+    "bed": {
+      "bed_mm": [
+        180,
+        180
+      ],
+      "print_extrusion_bounds_xy_mm": [
+        [
+          19.99,
+          3.99
+        ],
+        [
+          160.01,
+          144.01
+        ]
+      ],
+      "tower_extrusion_bounds_xy_mm": [
+        [
+          36.92,
+          146.92
+        ],
+        [
+          114.08,
+          157.65
+        ]
+      ],
+      "minimum_bed_edge_margin_mm": 3.99,
+      "part_to_tower_gap_mm": 2.91
+    }
+  }
+}

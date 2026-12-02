@@ -1,0 +1,67 @@
+/* The drawings share warm, uncoloured paper with the planetary proofs. */
+.cover-art::before { mask-image: url(furniture/seal-detail.png); width: min(42vw,580px); right: 2%; transform: translateY(-50%) rotate(-10deg); opacity: .53; }
+body:not([data-section="collection"]) .cover { display: none; }
+#catalog { padding-block: clamp(25px,3.3vw,48px) 52px; }
+#catalog h2 { margin: 0 0 17px; font: 500 clamp(2.1rem,3vw,3.2rem)/1.1 var(--serif); letter-spacing: -.035em; }
+.catalog-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(13px,1.7vw,24px); }
+.catalog-card { display: grid; grid-template-rows: auto 1fr; grid-column: span 2; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; color: var(--silver); text-decoration: none; background: #1c1920; }
+.catalog-card:nth-child(-n+2) { grid-column: span 3; }
+.card-drawing { display: grid; place-items: center; height: clamp(134px,13vw,195px); padding: 15px; overflow: hidden; background: #e7e2d7; }
+.catalog-card:nth-child(-n+2) .card-drawing { height: clamp(195px,18vw,276px); padding: 18px; }
+.card-drawing img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; transition: transform .25s ease; }
+.catalog-card:hover { color: var(--champagne); border-color: #9b8b72; }
+.catalog-card:hover img { transform: scale(1.025); }
+.catalog-ring .card-drawing, .portrait .object-field { background: radial-gradient(ellipse at 55% 30%,#443a3e,#201a23 74%); }
+.catalog-ring .card-drawing img, .portrait .object-field img { mix-blend-mode: normal; }
+.card-copy { padding: 13px clamp(14px,1.55vw,23px) 18px; }
+.card-copy h3 { margin: 0; font: 530 clamp(1.55rem,2.05vw,2.05rem)/1.12 var(--serif); }
+.card-copy p { color: var(--secondary); margin: 5px 0 0; font-size: .96rem; }
+.furniture-index { display: grid; margin-bottom: 26px; }
+.furniture-index a { padding: 8px 10px; border-left: 2px solid transparent; color: var(--secondary); text-decoration: none; font: 530 1.17rem/1.2 var(--serif); }
+.furniture-index a[aria-current], .furniture-index a:hover { color: var(--champagne); background: var(--raised); border-left-color: var(--gold); }
+#object-reader { min-width: 0; }
+#object-reader .reader-head { margin-bottom: 8px; }
+#object-summary { max-width: 75ch; color: var(--secondary); font-size: 1.02rem; margin: .7rem 0 1.1rem; }
+#object-views { display: inline-flex; flex-wrap: wrap; margin-bottom: 12px; }
+#object-figure { margin: 0; }
+.object-field { display: grid; place-items: center; padding: clamp(16px,2vw,32px); background: var(--paper); }
+.object-field img { width: 100%; height: clamp(350px,46vw,680px); display: block; object-fit: contain; mix-blend-mode: multiply; }
+:is(#object-drawing, #large-drawing):is([src$="table-set.svg"],[src$="table-arrangement.svg"]) { mix-blend-mode: normal; }
+#object-mount { position: relative; width: 100%; min-width: 0; }
+.mapped #object-mount { width: min(100%,clamp(350px,46vw,680px)); }
+.mapped .object-field img { height: auto; max-height: none; }
+#table-positions { position: absolute; inset: 0; }
+#table-positions a { position: absolute; transform: translate(-50%,-50%); border: 1px solid #7f6891; color: white; background: #33283bee; text-decoration: none; padding: .24rem .48rem; border-radius: 3px; font: 600 .84rem var(--sans); }
+#table-positions a:hover { background: #59435d; }
+.object-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 15px; }
+#position-control { display: inline-flex; align-items: center; gap: 5px; color: var(--secondary); font-size: .9rem; white-space: nowrap; }
+#object-figure figcaption { gap: 15px; justify-content: space-between; align-items: center; }
+#object-figure figcaption p { margin: 3px 0; max-width: 87ch; color: var(--secondary); font-size: .95rem; }
+#object-enlarge { flex-shrink: 0; }
+#object-sources a { display: block; margin: .65rem 0; font-size: .94rem; }
+#object-notes p+h3 { margin-top: 1.4rem; }
+#related-objects { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 0 2px; border-top: 1px solid var(--line); }
+#related-objects::before { content: 'In this collection'; color: var(--secondary); }
+body[data-section="object"] .atlas-layout, body[data-section="planet"] .atlas-layout { min-height: 68vh; }
+body[data-section="collection"] #collection-link { display: none; }
+@media (max-width: 950px) {
+  .furniture-index { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-bottom: 14px; }
+  .furniture-index a { padding: 5px 7px; border-left: 0; border-bottom: 2px solid transparent; font-size: 1.05rem; }
+  .catalog-card { grid-column: span 3; }
+  .catalog-card:last-child { grid-column: span 6; grid-template-columns: 1fr 1fr; align-items: center; }
+}
+@media (max-width: 630px) {
+  .cover-art::before { right: -54%; width: 350px; }
+  .catalog-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .catalog-card,.catalog-card:nth-child(-n+2) { grid-column: span 1; }
+  .catalog-card:last-child { grid-column: span 2; }
+  .card-drawing, .catalog-card:nth-child(-n+2) .card-drawing { height: clamp(123px,36vw,195px); padding: 9px; }
+  .card-copy { padding: 10px; }
+  .card-copy h3 { font-size: 1.43rem; }
+  .card-copy p { font-size: .88rem; }
+  #catalog { padding-top: 21px; }
+  .object-field img { height: auto; max-height: 70svh; min-height: 160px; }
+  #object-figure figcaption { align-items: start; }
+  #object-reader .reader-head h2 { font-size: 2.65rem; }
+}
+@media (prefers-reduced-motion: reduce) { .card-drawing img { transition: none; } }

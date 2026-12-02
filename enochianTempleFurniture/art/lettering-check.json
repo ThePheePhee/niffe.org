@@ -1,0 +1,68 @@
+{
+  "letters": 101,
+  "individual_numerals": 50,
+  "distinct_inked_forms": 151,
+  "grid_and_marks": 62,
+  "minimum_clearance_mm": 0.875,
+  "nearest": [
+    {
+      "cell": "B5",
+      "form": "Pa",
+      "instance": 1,
+      "distance_mm": 0.875
+    },
+    {
+      "cell": "C5",
+      "form": "3",
+      "instance": 1,
+      "distance_mm": 0.875
+    },
+    {
+      "cell": "A5",
+      "form": "1",
+      "instance": 1,
+      "distance_mm": 0.881
+    },
+    {
+      "cell": "F4",
+      "form": "Tal",
+      "instance": 1,
+      "distance_mm": 0.881
+    },
+    {
+      "cell": "E2",
+      "form": "2",
+      "instance": 1,
+      "distance_mm": 0.887
+    },
+    {
+      "cell": "E2",
+      "form": "5",
+      "instance": 1,
+      "distance_mm": 0.887
+    },
+    {
+      "cell": "H4",
+      "form": "5",
+      "instance": 2,
+      "distance_mm": 0.888
+    },
+    {
+      "cell": "H4",
+      "form": "6",
+      "instance": 1,
+      "distance_mm": 0.888
+    }
+  ],
+  "intended_intersections_gap_mm": {
+    "B2-Pa-1": 0.0,
+    "B2-Pa-2": 0.0,
+    "E3-Pa-1": 0.0,
+    "H3-Pa-2": 0.0,
+    "G4-Pa-1": 0.0,
+    "H4-Pa-1": 0.0,
+    "H4-Un-1": 0.0,
+    "B5-Pa-1": 0.0
+  },
+  "maximum_optical_displacement_mm": 1.6
+}

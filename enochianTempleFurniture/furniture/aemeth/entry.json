@@ -1,0 +1,64 @@
+{
+  "title": "Sigillum Dei Aemeth",
+  "subtitle": "The wax seal beneath the shew-stone",
+  "summary": "Start at twelve o’clock, where a small 4 sits above a capital T. Follow the numbered rim clockwise, then turn inward through the seven-sided bands to the pentagram. Dee’s drawing gives each band its own direction of writing.",
+  "views": [
+    {
+      "label": "Clean drawing",
+      "file": "clean.svg",
+      "caption": "A ruled copy of the seal on folio 30r. Follow the forty rim compartments clockwise, then work inward through the seven-sided bands, the compound signs and the central pentagram. Enlarge the face to inspect the small letters and their numbers."
+    },
+    {
+      "label": "Manuscript face",
+      "file": "face.svg",
+      "caption": "Vector tracing of the complete diagram on folio 30r. The narrow cells, crosses, names and tiny numerals follow the manuscript ink. Pale strokes carry the weaker rulings."
+    },
+    {
+      "label": "Reverse cross",
+      "file": "reverse.svg",
+      "caption": "The four letters read A–G–L–A clockwise from the upper left. This drawing follows the reverse motif in the entry for 10 March 1582, including the circle at the crossing and the two bars at the end of each arm."
+    },
+    {
+      "label": "Source facsimile",
+      "file": "sloane-3188.png",
+      "caption": "John Dee’s drawing and heading in British Library Sloane MS 3188, folio 30r. The public-domain Commons reproduction includes the title above the seal."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Reading the perimeter",
+      "text": "In Liber Secundus, Dee divides the outer circle into quarters and gives ten places to each quarter. The record opens with 4 above T and 9 above G. At the thirty-seventh place the s-shaped mark has a double reading. Dee understands it as both the letter s and the number five."
+    },
+    {
+      "title": "A number below the line",
+      "text": "Look for the small y with a number beneath it. The manuscript face on folio 30r reads 14 here. The clean drawing keeps that reading. Holden’s corrected plate gives 15."
+    },
+    {
+      "title": "How to read the pentagram",
+      "text": "Start with the initial inside a point and pick up the rest of the name along the adjacent arm. Z with EDEKIEIL gives Zedekieil. For the tiny continuations, the clean drawing follows the spellings Dee records in his entry for 21 March 1582."
+    },
+    {
+      "title": "From paper to wax",
+      "text": "On 10 March 1582 the diary calls for a principal disc nine inches across, made of purified wax, with four smaller seals beneath the table feet. The British Museum identifies one large engraved disc and two of the smaller ones among the objects associated with Dee."
+    },
+    {
+      "title": "Drawing the two sides",
+      "text": "The manuscript tracing follows the historical ink on folio 30r. The larger facsimile in Stephen Clucas’s plate 14 supplied the contours, checked against the Commons reproduction. Faded and interrupted strokes remain visible, especially at the left rim. The reverse is a separate pen study based on the diagram in Liber Primus. Its scale within the wax is undetermined."
+    }
+  ],
+  "sources": [
+    {"label": "British Library · Sloane MS 3188", "url": "https://searcharchives.bl.uk/catalog/040-002115572"},
+    {"label": "Public-domain facsimile · John Dee, 1582", "url": "https://commons.wikimedia.org/wiki/File:Sloane3188-john_dee.png"},
+    {"label": "Stephen Clucas · plate 14, p. 246", "url": "https://doi.org/10.1007/1-4020-4246-9_12"},
+    {"label": "Liber Primus · wax and reverse, 10 March 1582", "url": "https://www.john-dee.org/Primus.pdf#page=19"},
+    {"label": "Liber Secundus · forty divisions and the first letters", "url": "https://www.john-dee.org/Secundus.pdf#page=6"},
+    {"label": "Liber Secundus · the letter s and the number five", "url": "https://www.john-dee.org/Secundus.pdf#page=11"},
+    {"label": "Liber Secundus · names at the five points, 21 March 1582", "url": "https://www.john-dee.org/Secundus.pdf#page=29"},
+    {"label": "Clay Holden · corrected seal for comparison", "url": "https://www.john-dee.org/SDA.pdf"},
+    {"label": "British Museum · principal disc, 1838,1232.90.a", "url": "https://www.britishmuseum.org/collection/object/H_1838-1232-90-a"},
+    {"label": "British Museum · the three wax discs", "url": "https://artsandculture.google.com/asset/dr-dee-s-magic/jgH1be-D72po1Q?hl=en"}
+  ],
+  "related": [
+    {"label": "The Holy Table", "href": "#table"}
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "title": "The Lamen",
+  "subtitle": "Dee’s Character of Dignification",
+  "summary": "Dee drew the same golden lamen twice, once in Angelic characters and once in Roman letters. Choose one of its 84 signs and find its counterpart in the same place on the other drawing. The name table records where the letters came from.",
+  "views": [
+    {
+      "label": "Angelic face",
+      "file": "angelic-front.svg",
+      "caption": "Sloane MS 3188, folio 97r. The red letters follow Dee’s pen on the small manuscript slip. The black rules have been straightened so both faces share a common grid."
+    },
+    {
+      "label": "Roman key",
+      "file": "roman-front.svg",
+      "caption": "Folio 98r gives the same face in Dee’s Roman hand. At the top of the diamond, g is on the left and b on the right. Each stays in its place when you switch drawings."
+    },
+    {
+      "label": "Name table",
+      "file": "name-table.svg",
+      "caption": "The lower diagram on folio 98r holds seven rows of twelve letters. Read a row from right to left to recover the paired names with their first B omitted. The three colours show where the letters move on the lamen."
+    },
+    {
+      "label": "Reverse study",
+      "file": "reverse-study.svg",
+      "caption": "The instructions of 5 May 1583 place five names around a stone on the reverse. This reading study supplies the spacing, orientation and outline of the stone. The drawings on folios 97r and 98r both show the front."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Which lamen?",
+      "text": "On 29 April 1583 Dee recorded the rejection of the character he had received on 10 March 1582. The replacement was to be four inches square. On 5 May he called it his Character of Dignification and associated the four corners with the shape of delta, his written signature."
+    },
+    {
+      "title": "Skin, flesh and heart",
+      "text": "The two outer columns at either end of the name table supply the 28 letters of the diamond. The 12 letters in its central rectangle supply the four groups of three outside the diamond. The other 44 appear in the open border. The three names for these regions follow Dee’s notes."
+    },
+    {
+      "title": "Reading a faded original",
+      "text": "The drawings trace photographs of the 1583 manuscript. Where staining or faded ink obscures an Angelic character, a clearer example of the same sign on that folio supplies its contour. The western d has been re-inked from its surviving terminals and stem. The SVG identifies each repair."
+    },
+    {
+      "title": "The other side",
+      "text": "Dee’s Heptarchia specifies the five names in the centre of the Sigillum Aemeth and a stone in their midst. The spellings used here follow Joseph Peterson’s identification of those names. Their clockwise order and the stone’s size are editorial choices."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Dee’s Angelic lamen · Sloane MS 3188, folio 97r",
+      "url": "https://phergoph.wordpress.com/wp-content/uploads/2014/02/96v-97r.jpg"
+    },
+    {
+      "label": "Dee’s Roman lamen and name table · folio 98r",
+      "url": "https://phergoph.wordpress.com/wp-content/uploads/2014/02/97v-98r.jpg"
+    },
+    {
+      "label": "British Library · catalogue of Sloane MS 3188",
+      "url": "https://searcharchives.bl.uk/catalog/040-002115572"
+    },
+    {
+      "label": "Dee’s conference of 29 April 1583 · Whitby’s transcription, vol. II, pp. 363–366",
+      "url": "https://etheses.bham.ac.uk/id/eprint/3149/2/Whitby82PhD2.pdf#page=374"
+    },
+    {
+      "label": "De Heptarchia Mystica · ch. III, Sloane MS 3191, folio 37v",
+      "url": "https://www.esotericarchives.com/dee/hm.htm"
+    },
+    {
+      "label": "Joseph H. Peterson · paired drawings and reverse inscription",
+      "url": "https://www.esotericarchives.com/dee/holytab.htm"
+    }
+  ],
+  "related": [
+    {"label":"Holy Table","href":"#table"},
+    {"label":"Sigillum Dei Aemeth","href":"#aemeth"},
+    {"label":"Ring","href":"#ring"}
+  ]
+}

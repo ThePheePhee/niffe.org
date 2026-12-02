@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e14">
+  <meta name="description" content="Explore John Dee’s Holy Table, wax seal, lamen, PELE ring and seven planetary ensigns through historical plates, enlarged inscriptions and downloadable drawings.">
+  <title>The Enochian Temple Workshop</title>
+  <script>
+    function routeVenusBookmark() {
+      if (/^#(?:study-|source$|cleanup$|script$|print$|process$|studies$|digital$|mark-reader$)/.test(location.hash) || new URLSearchParams(location.search).has('mark')) {
+        location.replace('venus.html' + location.search + location.hash);
+      }
+    }
+    routeVenusBookmark();
+    window.addEventListener('hashchange', routeVenusBookmark);
+  </script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/CormorantGaramond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="temple.css">
+  <script type="module" src="collection.js"></script>
+</head>
+<body>
+  <a class="skip" href="#reader">Skip to the drawings</a>
+  <header class="mast"><div class="wrap mast-row">
+    <a class="brand" href="#collection" aria-label="Temple Atelier collection"><img src="icon.svg" alt="">Temple <i>Atelier</i></a>
+    <nav aria-label="Collection tools"><a href="#collection" id="collection-link">Collection</a></nav>
+  </div></header>
+  <main>
+    <section class="cover"><div class="cover-art" aria-hidden="true"></div><div class="wrap cover-inner">
+      <div><p class="volume">John Dee <span>·</span> Drawings &amp; instruments</p>
+        <h1>The Enochian <em>Temple Workshop</em></h1>
+        <p class="intro">Explore the Holy Table, the instruments set upon it, and the ring and lamen worn by the practitioner. Open a drawing to read its inscriptions and examine its sources.</p>
+      </div>
+    </div></section>
+    <div class="wrap">
+      <section id="catalog" aria-labelledby="catalog-title" tabindex="-1"><h2 id="catalog-title">The collection</h2><div class="catalog-grid" id="catalog-objects"></div></section>
+      <div class="atlas-layout" id="atlas-layout" hidden><aside class="atlas-sidebar"><h2>Temple furniture</h2><nav class="furniture-index" aria-label="Choose a piece of temple furniture" id="furniture-index"></nav><h2>Planetary ensigns</h2><nav class="planet-index" aria-label="Choose a planetary ensign" id="planet-index"></nav></aside>
+      <section id="reader" tabindex="-1" aria-labelledby="planet-name" hidden>
+        <div class="reader-head"><div><p class="rubric" id="plate-number"></p><h2 id="planet-name">Venus</h2><a id="studies-jump" href="#venus-studies">Browse Venus studies</a></div>
+        <div class="reader-controls"><nav id="stage-nav" class="stage-nav" aria-label="Choose drawings"></nav></div></div>
+        <fieldset id="hand-picker" class="hand-picker"><legend>Lettering edition</legend>
+          <label><input type="radio" name="hand" value="table">Holy Table hand</label>
+          <label><input type="radio" name="hand" value="fair">Fair hand</label>
+          <label><input type="radio" name="hand" value="previous">Earlier fair hand</label>
+          <label><input type="radio" name="hand" value="manuscript">Manuscript hand</label>
+          <label hidden><input type="radio" name="hand" value="first">First proof</label>
+        </fieldset>
+        <div id="plates" class="plates" aria-live="polite"></div>
+        <details id="pen-specimen" class="pen-specimen" hidden>
+          <summary>Inspect a letter or numeral</summary>
+          <div class="specimen-controls" hidden>
+            <label>Character <select id="specimen-character"></select></label>
+            <label>Position <select id="specimen-position"></select></label>
+          </div>
+          <p class="specimen-status" role="status"></p>
+          <div class="specimen-drawings" hidden>
+            <figure><svg aria-hidden="true"></svg><figcaption></figcaption></figure>
+            <figure><svg aria-hidden="true"></svg><figcaption></figcaption></figure>
+            <figure class="specimen-map"><svg aria-hidden="true"></svg><figcaption>Place on the ensign</figcaption></figure>
+          </div>
+        </details>
+        <div class="details">
+          <article><h3>Reading the drawing</h3><p id="reading"></p><div id="uncertainties"></div></article>
+          <aside><h3>Sources &amp; files</h3><div id="resources"></div></aside>
+        </div>
+        <section id="planet-studies" class="planet-studies" hidden></section>
+      </section>
+      <section id="object-reader" tabindex="-1" aria-labelledby="object-title" hidden>
+        <div class="reader-head"><div><p class="rubric" id="object-type"></p><h2 id="object-title"></h2></div></div>
+        <p id="object-summary"></p><nav id="object-views" class="stage-nav" aria-label="Object views"></nav>
+        <figure id="object-figure" class="plate"><div class="object-field"><div id="object-mount"><img id="object-drawing" alt=""><nav id="table-positions" aria-label="Planetary ensigns on the table" hidden></nav></div></div>
+          <figcaption><p id="object-caption"></p><div class="object-tools"><label id="position-control" hidden><input type="checkbox" id="locate-ensigns">Locate the ensigns</label><button type="button" id="object-enlarge">Enlarge</button></div></figcaption></figure>
+        <div class="details"><article id="object-notes"></article><aside><h3>Sources &amp; files</h3><div id="object-sources"></div><div class="resources-list" id="object-downloads"></div></aside></div>
+        <nav id="related-objects" aria-label="Related objects"></nav>
+      </section></div>
+      <footer><div><b>Temple Atelier</b><span>The Enochian Temple Workshop</span></div><div class="collection-downloads" id="furniture-downloads"><a download href="furniture/temple-furniture.zip">Download the four furniture studies</a></div><div class="collection-downloads" id="ensign-downloads"><a download href="planets/seven-ensigns-all.zip">All ensign lettering editions</a> · <a download href="planets/seven-ensigns-table.zip">Seven ensigns in the Holy Table hand</a> · <a download href="planets/seven-ensigns-fair.zip">Fair copies</a> · <a download href="planets/seven-ensigns-svg.zip">Original ensigns</a></div></footer>
+    </div>
+  </main>
+  <dialog id="enlarge" aria-labelledby="enlarge-title"><div class="dialog-bar"><h2 id="enlarge-title"></h2><form method="dialog"><button aria-label="Close enlarged drawing">Close</button></form></div>
+    <div class="enlarge-controls"><label>Magnification <input type="range" step="5" min="100" max="650" value="100" id="zoom"></label><output id="zoom-value" for="zoom">100%</output></div><div id="loupe"><img id="large-drawing" alt=""></div></dialog>
+  <noscript><p><a href="furniture/temple-furniture.zip">Download the four temple furniture studies</a> or <a href="planets/seven-ensigns-all.zip">download the seven planetary ensigns</a>.</p></noscript>
+</body>
+</html>

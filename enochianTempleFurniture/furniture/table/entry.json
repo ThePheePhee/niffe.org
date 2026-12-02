@@ -1,0 +1,100 @@
+{
+  "title": "The Holy Table",
+  "subtitle": "Mensa Foederis · the Table of the Covenant",
+  "summary": "Follow the two triangles across the bare tabletop, from the twelve letters at the centre to the lettered border. The fitted plan shows where the seven gold ensigns rest. The side view lifts the silk and the seals so you can see how the table is set.",
+  "views": [
+    {
+      "label": "Bare tabletop",
+      "file": "table-clean.svg",
+      "caption": "The wooden face before the seven plates are set down. Straight rules carry the triangles through the places covered in the engraving. The corner signs, four rows of central letters and four lettered borders follow the 1659 impression."
+    },
+    {
+      "label": "Gold ensigns",
+      "file": "table-set.svg",
+      "caption": "Seven gold plates rest on a satin-finished wooden top. The star, ruled cells and Angelic letters are engraved in deep red across the grain. Turn on the planet names to inspect each plate in the Holy Table hand."
+    },
+    {
+      "label": "Table in use",
+      "file": "table-arrangement.svg",
+      "caption": "Dee places the shew-stone on red silk, directly above the principal wax seal. A black obsidian mirror in the British Museum is traditionally associated with him. The seven ensigns rest on the wood, and four smaller seals sit beneath the feet."
+    },
+    {
+      "id": "tabletop-plan",
+      "label": "1659 tracing",
+      "file": "table-plan.svg",
+      "caption": "The full face traced from the engraving in Meric Casaubon’s 1659 edition. Two ink tones retain fine rules and the heavier strokes of the letters. The Venus square at the top and the round solar ensign at upper right establish the orientation."
+    },
+    {
+      "label": "1659 engraving",
+      "file": "casaubon-1659.png",
+      "caption": "Public-domain crop of the plate titled The Holy Table in A True & Faithful Relation, London, 1659, page image 94. The vector tracing follows this impression, including faint strokes and breaks in the printed lines."
+    },
+    {
+      "label": "Earlier arrangement",
+      "file": "table-arrangement-first.svg",
+      "caption": "The first workshop arrangement used the complete engraved face for its tabletop. It is preserved here for comparison with the separate gold plates in the current reconstruction."
+    }
+  ],
+  "notes": [
+    {
+      "title": "Reading the perimeter",
+      "text": "Each side has twenty-one letter spaces between the corner signs. The heads of the letters face the centre. Elias Ashmole, who examined the table in John Cotton’s library, recorded that the letters read from right to left. The two triangles enclose a panel of three columns and four rows."
+    },
+    {
+      "title": "Finding the seven ensigns",
+      "text": "From the top, the sequence runs Venus, Sun, Mars, Jupiter, Mercury, Saturn and Moon. Look for Saturn’s square inside a circle halfway up the left side and the tilted lunar square above it. Ashmole identified the positions of the ensigns and letters on the wooden table with the arrangement published by Casaubon."
+    },
+    {
+      "title": "Wood, paint and wax",
+      "text": "Ashmole measured the top edge at 36¼ inches and the board at seven-tenths of an inch thick. He described blue ruling, reddish perimeter letters, a gold star and gold letters in the centre. The seven ensigns also had painted rules and characters. The large wax seal, silk and stone were separate furnishings placed over the painted face."
+    },
+    {
+      "title": "Setting the table",
+      "text": "The workshop material study gives the tabletop a satin wood finish with deep red engraving. Gold is reserved for the seven removable ensigns. Each plate carries blue figure work and its own inscription in the Holy Table hand."
+    },
+    {
+      "title": "A point in the border",
+      "text": "Joseph H. Peterson compares the left border with Dee’s manuscript and identifies a missing point on its fifth letter down from the upper left. The point distinguishes the intended y from i. The 1659 tracing preserves the printed reading so that the discrepancy can be inspected against the engraving."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Meric Casaubon, A True & Faithful Relation (1659), plate, page image 94",
+      "url": "https://en.wikisource.org/wiki/Page:Deespirits.djvu/94"
+    },
+    {
+      "label": "Public-domain engraving crop and image credit, Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:John_Dee_and_Some_Spirits_-_The_Holy_Table.png"
+    },
+    {
+      "label": "John Dee, De Heptarchia Mystica, chapter 3, Sloane MS 3191, fols. 37v–39v",
+      "url": "https://www.esotericarchives.com/dee/hm.htm"
+    },
+    {
+      "label": "British Museum · Dr Dee’s magical mirror, 1966,1001.1",
+      "url": "https://www.britishmuseum.org/collection/object/H_1966-1001-1"
+    },
+    {
+      "label": "Stuart Campbell and colleagues · the obsidian mirror and its association with Dee",
+      "url": "https://doi.org/10.15184/aqy.2021.132"
+    },
+    {
+      "label": "Elias Ashmole’s measurements and colours, Bodleian MS Ashmole 1790, fols. 55–56, transcribed by Joseph H. Peterson",
+      "url": "https://www.esotericarchives.com/dee/Oxford_Bodleian_Ashmole_1790_55r_dimensions_of_dees_holy_table.pdf"
+    },
+    {
+      "label": "Joseph H. Peterson’s comparison of the manuscript and engraved lettering",
+      "url": "https://www.esotericarchives.com/dee/holytab.htm"
+    },
+    {
+      "label": "History of Science Museum, Oxford, later marble copy, inventory 15449",
+      "url": "https://www.hsm.ox.ac.uk/marble-copy-of-john-dees-holy-table"
+    }
+  ],
+  "related": [
+    {"label": "The Sigillum Dei Aemeth", "href": "#aemeth"},
+    {"label": "The Venus ensign in the Holy Table hand", "href": "#venus-enochian-table"},
+    {"label": "The ring in the hand of the Holy Table", "href": "#ring-enochian-study"},
+    {"label": "The lamen", "href": "#lamen"}
+  ]
+}

@@ -1,0 +1,790 @@
+{
+  "punch": {
+    "printer": "Bambu Lab A1 mini",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "layers": 18,
+    "minutes": 175,
+    "slots": [
+      1
+    ],
+    "warnings": "",
+    "sha256": "155b5ac54368100892bf37a6e10ee8a6b6b60243843542909416b4c16b9972ff",
+    "bed": {
+      "bed_mm": [
+        180,
+        180
+      ],
+      "print_extrusion_bounds_xy_mm": [
+        [
+          20.0,
+          20.0
+        ],
+        [
+          160.0,
+          160.0
+        ]
+      ],
+      "tower_extrusion_bounds_xy_mm": null,
+      "minimum_bed_edge_margin_mm": 20.0
+    },
+    "decoded_characters": 151,
+    "verified_case_keys": 151,
+    "verified_quarter_turns": 3,
+    "decoded_drawing_features": 28,
+    "decoded_drawing_paths": 57,
+    "centerline_samples": 1352,
+    "drawing_level_mm": 2.4,
+    "footprint_symmetric_difference_mm2": 0.01308,
+    "drawing_in_gcode": {
+      "resolved_devices": 28,
+      "checked_levels_mm": [
+        2.4,
+        3.2
+      ],
+      "samples": 1109,
+      "features": [
+        {
+          "id": "a1-cross",
+          "samples": 66,
+          "worst_extrusion_offset_mm": -0.025,
+          "minimum_score_clearance_mm": 0.387
+        },
+        {
+          "id": "c1-fleck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.104,
+          "minimum_score_clearance_mm": 0.558
+        },
+        {
+          "id": "e1-first-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.11,
+          "minimum_score_clearance_mm": 0.558
+        },
+        {
+          "id": "e1-second-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.094,
+          "minimum_score_clearance_mm": 0.558
+        },
+        {
+          "id": "h1-ring",
+          "samples": 59,
+          "worst_extrusion_offset_mm": -0.027,
+          "minimum_score_clearance_mm": 0.401
+        },
+        {
+          "id": "b2-bar",
+          "samples": 22,
+          "worst_extrusion_offset_mm": -0.075,
+          "minimum_score_clearance_mm": 0.392
+        },
+        {
+          "id": "h2-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.12,
+          "minimum_score_clearance_mm": 0.556
+        },
+        {
+          "id": "h2-cross",
+          "samples": 45,
+          "worst_extrusion_offset_mm": -0.023,
+          "minimum_score_clearance_mm": 0.391
+        },
+        {
+          "id": "a3-saltire",
+          "samples": 108,
+          "worst_extrusion_offset_mm": 0.047,
+          "minimum_score_clearance_mm": 0.391
+        },
+        {
+          "id": "a3-crescent",
+          "samples": 29,
+          "worst_extrusion_offset_mm": -0.028,
+          "minimum_score_clearance_mm": 0.367
+        },
+        {
+          "id": "b3-quartering",
+          "samples": 75,
+          "worst_extrusion_offset_mm": -0.022,
+          "minimum_score_clearance_mm": 0.39
+        },
+        {
+          "id": "b3-ne-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.049,
+          "minimum_score_clearance_mm": 0.4
+        },
+        {
+          "id": "b3-sw-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.083,
+          "minimum_score_clearance_mm": 0.399
+        },
+        {
+          "id": "b3-se-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.036,
+          "minimum_score_clearance_mm": 0.399
+        },
+        {
+          "id": "c3-vee",
+          "samples": 97,
+          "worst_extrusion_offset_mm": -0.023,
+          "minimum_score_clearance_mm": 0.391
+        },
+        {
+          "id": "e3-diagonal",
+          "samples": 54,
+          "worst_extrusion_offset_mm": -0.023,
+          "minimum_score_clearance_mm": 0.391
+        },
+        {
+          "id": "h3-bar",
+          "samples": 16,
+          "worst_extrusion_offset_mm": -0.03,
+          "minimum_score_clearance_mm": 0.392
+        },
+        {
+          "id": "a4-upper-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.017,
+          "minimum_score_clearance_mm": 0.461
+        },
+        {
+          "id": "a4-lower-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.059,
+          "minimum_score_clearance_mm": 0.46
+        },
+        {
+          "id": "d4-triangle",
+          "samples": 92,
+          "worst_extrusion_offset_mm": -0.024,
+          "minimum_score_clearance_mm": 0.394
+        },
+        {
+          "id": "e4-ring",
+          "samples": 73,
+          "worst_extrusion_offset_mm": -0.021,
+          "minimum_score_clearance_mm": 0.393
+        },
+        {
+          "id": "e4-speck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.203,
+          "minimum_score_clearance_mm": 0.556
+        },
+        {
+          "id": "f4-cross",
+          "samples": 46,
+          "worst_extrusion_offset_mm": -0.024,
+          "minimum_score_clearance_mm": 0.409
+        },
+        {
+          "id": "g4-h4-link",
+          "samples": 33,
+          "worst_extrusion_offset_mm": 0.004,
+          "minimum_score_clearance_mm": 0.39
+        },
+        {
+          "id": "a5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.099,
+          "minimum_score_clearance_mm": 0.558
+        },
+        {
+          "id": "a5-c5-saltire",
+          "samples": 188,
+          "worst_extrusion_offset_mm": -0.022,
+          "minimum_score_clearance_mm": 0.777
+        },
+        {
+          "id": "g5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.064,
+          "minimum_score_clearance_mm": 0.558
+        },
+        {
+          "id": "h5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.095,
+          "minimum_score_clearance_mm": 0.558
+        }
+      ]
+    }
+  },
+  "core": {
+    "printer": "Bambu Lab A1 mini",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "layers": 22,
+    "minutes": 101,
+    "slots": [
+      1
+    ],
+    "warnings": "",
+    "sha256": "8477f46c533e4dc9e67adb88cf2e9842cad66bc052d944e13f9cfb55810da393",
+    "bed": {
+      "bed_mm": [
+        180,
+        180
+      ],
+      "print_extrusion_bounds_xy_mm": [
+        [
+          20.0,
+          20.0
+        ],
+        [
+          160.0,
+          160.0
+        ]
+      ],
+      "tower_extrusion_bounds_xy_mm": null,
+      "minimum_bed_edge_margin_mm": 20.0
+    },
+    "decoded_characters": 151,
+    "verified_case_keys": 151,
+    "verified_quarter_turns": 3,
+    "decoded_drawing_features": 28,
+    "decoded_drawing_paths": 57,
+    "centerline_samples": 1352,
+    "drawing_level_mm": 4.0,
+    "footprint_symmetric_difference_mm2": 0.01308,
+    "drawing_in_gcode": {
+      "resolved_devices": 28,
+      "checked_levels_mm": [
+        4.0
+      ],
+      "samples": 1109,
+      "features": [
+        {
+          "id": "a1-cross",
+          "samples": 66,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "c1-fleck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "e1-first-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "e1-second-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h1-ring",
+          "samples": 59,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "b2-bar",
+          "samples": 22,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "h2-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h2-cross",
+          "samples": 45,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "a3-saltire",
+          "samples": 108,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "a3-crescent",
+          "samples": 29,
+          "worst_extrusion_offset_mm": -0.0
+        },
+        {
+          "id": "b3-quartering",
+          "samples": 75,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "b3-ne-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.035
+        },
+        {
+          "id": "b3-sw-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.031
+        },
+        {
+          "id": "b3-se-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.034
+        },
+        {
+          "id": "c3-vee",
+          "samples": 97,
+          "worst_extrusion_offset_mm": -0.0
+        },
+        {
+          "id": "e3-diagonal",
+          "samples": 54,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "h3-bar",
+          "samples": 16,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a4-upper-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a4-lower-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "d4-triangle",
+          "samples": 92,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "e4-ring",
+          "samples": 73,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "e4-speck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "f4-cross",
+          "samples": 46,
+          "worst_extrusion_offset_mm": 0.224
+        },
+        {
+          "id": "g4-h4-link",
+          "samples": 33,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "a5-c5-saltire",
+          "samples": 188,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "g5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        }
+      ]
+    }
+  },
+  "strata": {
+    "printer": "Bambu Lab A1 mini",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "layers": 39,
+    "minutes": 121,
+    "slots": [
+      1
+    ],
+    "warnings": "",
+    "sha256": "e868433c1fd385e05e7617551bebda1794973c4c3c90ad3ab54ee14dc1794908",
+    "bed": {
+      "bed_mm": [
+        180,
+        180
+      ],
+      "print_extrusion_bounds_xy_mm": [
+        [
+          20.0,
+          20.0
+        ],
+        [
+          160.0,
+          160.0
+        ]
+      ],
+      "tower_extrusion_bounds_xy_mm": null,
+      "minimum_bed_edge_margin_mm": 20.0
+    },
+    "decoded_characters": 151,
+    "verified_case_keys": 151,
+    "verified_quarter_turns": 3,
+    "decoded_drawing_features": 28,
+    "decoded_drawing_paths": 57,
+    "centerline_samples": 1352,
+    "drawing_level_mm": 4.0,
+    "footprint_symmetric_difference_mm2": 0.01308,
+    "drawing_in_gcode": {
+      "resolved_devices": 28,
+      "checked_levels_mm": [
+        4.0
+      ],
+      "samples": 1109,
+      "features": [
+        {
+          "id": "a1-cross",
+          "samples": 66,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "c1-fleck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "e1-first-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "e1-second-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h1-ring",
+          "samples": 59,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "b2-bar",
+          "samples": 22,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "h2-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h2-cross",
+          "samples": 45,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "a3-saltire",
+          "samples": 108,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "a3-crescent",
+          "samples": 29,
+          "worst_extrusion_offset_mm": -0.0
+        },
+        {
+          "id": "b3-quartering",
+          "samples": 75,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "b3-ne-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.035
+        },
+        {
+          "id": "b3-sw-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.031
+        },
+        {
+          "id": "b3-se-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.034
+        },
+        {
+          "id": "c3-vee",
+          "samples": 97,
+          "worst_extrusion_offset_mm": -0.0
+        },
+        {
+          "id": "e3-diagonal",
+          "samples": 54,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "h3-bar",
+          "samples": 16,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a4-upper-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a4-lower-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "d4-triangle",
+          "samples": 92,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "e4-ring",
+          "samples": 73,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "e4-speck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "f4-cross",
+          "samples": 46,
+          "worst_extrusion_offset_mm": 0.224
+        },
+        {
+          "id": "g4-h4-link",
+          "samples": 33,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "a5-c5-saltire",
+          "samples": 188,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "g5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        }
+      ]
+    }
+  },
+  "core-ams": {
+    "printer": "Bambu Lab A1 mini",
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "layers": 22,
+    "minutes": 111,
+    "slots": [
+      1,
+      2
+    ],
+    "warnings": "",
+    "sha256": "d5d1585b6e3decabafdb857ce2b3bca4e1907f08e2be3d0b674b4347cf6bdbfe",
+    "bed": {
+      "bed_mm": [
+        180,
+        180
+      ],
+      "print_extrusion_bounds_xy_mm": [
+        [
+          20.0,
+          4.0
+        ],
+        [
+          160.0,
+          144.0
+        ]
+      ],
+      "tower_extrusion_bounds_xy_mm": [
+        [
+          36.92,
+          146.92
+        ],
+        [
+          114.08,
+          162.08
+        ]
+      ],
+      "minimum_bed_edge_margin_mm": 4.0,
+      "part_to_tower_gap_mm": 2.92
+    },
+    "decoded_characters": 151,
+    "verified_case_keys": 151,
+    "verified_quarter_turns": 3,
+    "decoded_drawing_features": 28,
+    "decoded_drawing_paths": 57,
+    "centerline_samples": 1352,
+    "drawing_level_mm": 4.0,
+    "footprint_symmetric_difference_mm2": 0.01308,
+    "drawing_in_gcode": {
+      "resolved_devices": 28,
+      "checked_levels_mm": [
+        4.0
+      ],
+      "samples": 1109,
+      "features": [
+        {
+          "id": "a1-cross",
+          "samples": 66,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "c1-fleck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "e1-first-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "e1-second-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h1-ring",
+          "samples": 59,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "b2-bar",
+          "samples": 22,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "h2-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h2-cross",
+          "samples": 45,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "a3-saltire",
+          "samples": 108,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "a3-crescent",
+          "samples": 29,
+          "worst_extrusion_offset_mm": -0.0
+        },
+        {
+          "id": "b3-quartering",
+          "samples": 75,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "b3-ne-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.035
+        },
+        {
+          "id": "b3-sw-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.031
+        },
+        {
+          "id": "b3-se-ring",
+          "samples": 14,
+          "worst_extrusion_offset_mm": -0.034
+        },
+        {
+          "id": "c3-vee",
+          "samples": 97,
+          "worst_extrusion_offset_mm": -0.0
+        },
+        {
+          "id": "e3-diagonal",
+          "samples": 54,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "h3-bar",
+          "samples": 16,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a4-upper-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a4-lower-bar",
+          "samples": 28,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "d4-triangle",
+          "samples": 92,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "e4-ring",
+          "samples": 73,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "e4-speck",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "f4-cross",
+          "samples": 46,
+          "worst_extrusion_offset_mm": 0.224
+        },
+        {
+          "id": "g4-h4-link",
+          "samples": 33,
+          "worst_extrusion_offset_mm": -0.022
+        },
+        {
+          "id": "a5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "a5-c5-saltire",
+          "samples": 188,
+          "worst_extrusion_offset_mm": -0.021
+        },
+        {
+          "id": "g5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        },
+        {
+          "id": "h5-point",
+          "samples": 1,
+          "worst_extrusion_offset_mm": -0.172
+        }
+      ]
+    }
+  }
+}

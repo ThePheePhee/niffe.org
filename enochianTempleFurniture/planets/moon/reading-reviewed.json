@@ -1,0 +1,152 @@
+{
+  "source": "source.gif",
+  "sourceUrl": "https://hermetic.net/_media/norton/eoc_7a.gif",
+  "sourcePage": "https://hermetic.net/norton/seven",
+  "detailSourceUrl": "https://www.john-dee.org/Tertius.pdf#page=12",
+  "note": "The E beside the lower B is written as Graph. Four Pa forms stand for the two capital B and two lowercase b forms. Three Ger forms stand for the descending q signs.",
+  "uncertainties": [
+    "Beside the upper B, the looped g-like sign resembles the upward-tailed b specifically described on Venus. The lunar account gives no corresponding identification, so its contour is carried through.",
+    "The short head, middle bar and long foot of the lower E also occur on Mars in C2 and Mercury in A4. The workshop reads all three as E. This is an editorial reading of the drawn forms. The diary does not name them."
+  ],
+  "readings": [
+    "Above the disk: 7 over 9, B and a looped sign",
+    "Left: dotted 3, b, 9, with q q below",
+    "Right: 8, b, 3, with q below",
+    "Below the disk, E, B and 2 sit above a dotted 8"
+  ],
+  "registration": "The larger illustration in Holden’s Mysteriorum Liber Tertius is registered to the Norton web witness. A 0.38-pixel smoothing pass at twice the web resolution precedes contour tracing.",
+  "size": [
+    960,
+    962
+  ],
+  "letters": [
+    {
+      "letter": "B",
+      "id": "Above the disk, capital B",
+      "box": [
+        456.525,
+        226.599,
+        529.539,
+        314.645
+      ],
+      "sourceBox": [
+        457.599,
+        226.599,
+        528.465,
+        314.645
+      ]
+    },
+    {
+      "letter": "B",
+      "id": "Left group, ascending b",
+      "box": [
+        182.724,
+        402.691,
+        236.41,
+        491.811
+      ],
+      "sourceBox": [
+        193.461,
+        402.691,
+        226.747,
+        491.811
+      ]
+    },
+    {
+      "letter": "Q",
+      "id": "Left group, first descending q",
+      "box": [
+        159.101,
+        519.728,
+        203.124,
+        593.816
+      ],
+      "sourceBox": [
+        166.618,
+        519.728,
+        197.756,
+        593.816
+      ]
+    },
+    {
+      "letter": "Q",
+      "id": "Left group, second descending q",
+      "box": [
+        208.493,
+        518.654,
+        253.59,
+        587.373
+      ],
+      "sourceBox": [
+        218.157,
+        518.654,
+        248.221,
+        587.373
+      ]
+    },
+    {
+      "letter": "B",
+      "id": "Right group, ascending b",
+      "box": [
+        699.189,
+        404.839,
+        747.507,
+        483.221
+      ],
+      "sourceBox": [
+        713.147,
+        404.839,
+        735.696,
+        483.221
+      ]
+    },
+    {
+      "letter": "Q",
+      "id": "Right group, descending q",
+      "box": [
+        698.115,
+        512.212,
+        748.581,
+        591.668
+      ],
+      "sourceBox": [
+        705.631,
+        512.212,
+        737.843,
+        591.668
+      ]
+    },
+    {
+      "letter": "B",
+      "id": "Below the disk, capital B",
+      "box": [
+        445.788,
+        646.429,
+        525.244,
+        738.77
+      ],
+      "sourceBox": [
+        446.862,
+        646.429,
+        524.171,
+        738.77
+      ]
+    },
+    {
+      "letter": "E",
+      "id": "Below the disk, E left of the capital B",
+      "sourceBox": [
+        336.267,
+        642.134,
+        391.028,
+        690.452
+      ],
+      "box": [
+        334.12,
+        639.986,
+        393.175,
+        692.599
+      ]
+    }
+  ]
+}
