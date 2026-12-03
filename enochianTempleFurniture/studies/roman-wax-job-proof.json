@@ -1,6 +1,6 @@
 {
-  "project_sha256": "7db9abc9645830e9dcd6ec90a9016346e256f01a52c42ee7968023579f0bee45",
-  "gcode_sha256": "f5da89e1f72044047c65ec65522f2e166e9295ddc0a8d0f2e176d916918cefdb",
+  "project_sha256": "fac96634350be834fc4118b72e2fc1ca2fa86b44cc4aaff17e325527a0708c6c",
+  "gcode_sha256": "234e724b00aeb4f098ca6c7e93da1b3cdfb8705afe37ca4b8ee37a2e393e53b4",
   "printer": "Bambu Lab A1 mini",
   "nozzle_mm": 0.4,
   "layer_height_mm": 0.2,
@@ -50,9 +50,9 @@
   ],
   "sliced_objects": [
     "Venus | Roman wax over Enochian gold | Engraved metal",
-    "Holy Table tally"
+    "Hac Vita tally"
   ],
-  "flush_into_object": "Holy Table tally",
+  "flush_into_object": "Hac Vita tally",
   "native_prime_tower": true,
   "measured_filament_diverted_to_tally_mm": 620.84,
   "bed_fit": {
@@ -182,10 +182,10 @@
     ]
   },
   "automatic_changes": 18,
-  "estimated_duration_seconds": 21769,
+  "estimated_duration_seconds": 21749,
   "estimated_grams_by_slot": [
     34.93,
-    77.17
+    77.15
   ],
   "slicer_warnings": "It seems object Venus | Roman wax over Enochian gold | Engraved metal has floating cantilever. Please re-orient the object or enable support generation.",
   "physical_proof": "Revised corner has not been bench printed.",

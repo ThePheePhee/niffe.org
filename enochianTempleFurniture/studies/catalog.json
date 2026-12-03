@@ -14,7 +14,7 @@
         "check": "studies/roman-wax-job-proof.json",
         "download": "Download engraved 3MF",
         "detail": "The full Enochian drawing is cut 1.60 mm into smooth gold. Under the Roman wax, red material fills the covered cuts.",
-        "estimate": "6 h 03 min · 18 automatic AMS changes"
+        "estimate": "6 h 02 min · 18 automatic AMS changes"
       },
       "flush": {
         "label": "Flush colour",
@@ -23,7 +23,7 @@
         "check": "studies/roman-wax-flush-job-proof.json",
         "download": "Download flush-colour 3MF",
         "detail": "The full Enochian drawing runs through the upper 0.80 mm of the gold plate in carbon-black PLA. Black and gold meet at the same height.",
-        "estimate": "5 h 09 min · 21 automatic AMS changes"
+        "estimate": "5 h 08 min · 21 automatic AMS changes"
       }
     },
     "process": [

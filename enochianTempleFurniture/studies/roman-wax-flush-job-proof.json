@@ -1,6 +1,6 @@
 {
-  "project_sha256": "c45d252ceb5d28ed014ec6f93548f8d46b975f6a346e712536caf56779e5dee8",
-  "gcode_sha256": "aef96c7fca30a72bddc2fb0af40f38f60f69d7241a94fa525f938688645dfe08",
+  "project_sha256": "45a27041c743940a2f3a69e2013850fc4089b786a082c8c5e5afe4e4f81eb26a",
+  "gcode_sha256": "e98ec978539fc88f79c9c80bd89f26670ead61c6b037539cf3810e2845a5f3e9",
   "printer": "Bambu Lab A1 mini",
   "nozzle_mm": 0.4,
   "layer_height_mm": 0.2,
@@ -54,9 +54,9 @@
   ],
   "sliced_objects": [
     "Venus | Roman wax over Enochian gold | Flush colour",
-    "Holy Table tally"
+    "Hac Vita tally"
   ],
-  "flush_into_object": "Holy Table tally",
+  "flush_into_object": "Hac Vita tally",
   "native_prime_tower": true,
   "measured_filament_diverted_to_tally_mm": 620.84,
   "bed_fit": {
@@ -198,10 +198,10 @@
     ]
   },
   "automatic_changes": 21,
-  "estimated_duration_seconds": 18527,
+  "estimated_duration_seconds": 18507,
   "estimated_grams_by_slot": [
     26.64,
-    69.57,
+    69.55,
     4.9
   ],
   "slicer_warnings": "It seems object Venus | Roman wax over Enochian gold | Flush colour has floating cantilever. Please re-orient the object or enable support generation.",

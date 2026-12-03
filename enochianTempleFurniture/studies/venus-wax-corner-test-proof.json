@@ -1,18 +1,18 @@
 {
-  "project_sha256": "3fd79f1783f27a24c4657fea1ed0621bcca72550eee37c95000d250ddd0778d3",
+  "project_sha256": "f9335de82e90c74be6eed467236db745b6b168e20752eee853eb1b7905edd38f",
   "printer": "Bambu Lab A1 mini",
   "layer_mm": 0.2,
   "slicer_version": "02.08.02.61",
   "layers": 24,
   "minutes": 29,
   "grams_by_slot": [
-    4.81,
+    4.79,
     2.48
   ],
   "filament_changes": 1,
   "objects": [
     "Venus corner test",
-    "Holy Table tally"
+    "Hac Vita tally"
   ],
   "warning": "It seems object Venus corner test has floating cantilever. Please re-orient the object or enable support generation.",
   "bed": {
@@ -74,7 +74,8 @@
     ]
   },
   "source": "Roman wax, engraved Enochian gold",
-  "source_sha256": "7db9abc9645830e9dcd6ec90a9016346e256f01a52c42ee7968023579f0bee45",
+  "tally_inscribed_face_sha256_0_001_mm": "f9366eaadfd276a615c406f5307152f9e026766e4a62b9c4b3800669ee2ec033",
+  "source_sha256": "fac96634350be834fc4118b72e2fc1ca2fa86b44cc4aaff17e325527a0708c6c",
   "source_cut_min_xy_mm": [
     112.837,
     112.837

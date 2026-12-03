@@ -151,8 +151,8 @@
   ],
   "serialized_meshes_validated": 4,
   "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
-  "bytes": 520895,
-  "sha256": "db430e8a875b3739eab6060c30240b9a6350f15c689a7ef4649c802c1aa7c109",
+  "bytes": 517325,
+  "sha256": "683accb4fa8b77256ddab08d4cb7a7f101f3dad8cfd593677a96d7660229bf33",
   "slicer": {
     "printer": "Bambu Lab A1 mini",
     "material_system": "AMS lite",
@@ -205,13 +205,13 @@
         "filament_id": "GFL99",
         "id": 3,
         "main_used_g": 15.075156211853027,
-        "total_used_g": 15.985910415649414
+        "total_used_g": 15.985909461975098
       },
       {
         "filament_id": "GFL99",
         "id": 4,
-        "main_used_g": 20.44631576538086,
-        "total_used_g": 20.574209213256836
+        "main_used_g": 20.429073333740234,
+        "total_used_g": 20.556964874267578
       }
     ],
     "bed": {

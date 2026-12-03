@@ -244,8 +244,8 @@
   "wax_upper_surface_sha256": "a1dff1a110fa375565450de7c9e13081bfa0472ff3f15f39f192192bb7dbf0f9",
   "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
   "roman_art_sha256": "5e2b289ddebb545dd7466e32462f3270cbe93ee4aa12bc45227befee745e7185",
-  "file_bytes": 7337856,
-  "file_sha256": "7db9abc9645830e9dcd6ec90a9016346e256f01a52c42ee7968023579f0bee45",
+  "file_bytes": 7334246,
+  "file_sha256": "fac96634350be834fc4118b72e2fc1ca2fa86b44cc4aaff17e325527a0708c6c",
   "roman_wax_proof": {
     "Roman-only depression": {
       "sampled_vertices": 1170,

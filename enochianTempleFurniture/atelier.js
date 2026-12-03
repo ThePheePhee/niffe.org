@@ -105,6 +105,12 @@ async function startViewer(button){
 }
 function go(hash,scroll=true){
   const id=hash.replace(/^#/,'');
+  if(id==='tally'){
+    current='print';mode='inlay';renderStage();
+    const tally=$('#stage-host .tally-details');
+    tally.open=true;if(scroll)tally.scrollIntoView();
+    return;
+  }
   if(stageNames[id]||id==='process'){
     if(stageNames[id])current=id;else current='source';
     renderStage();if(scroll)$('#process').scrollIntoView();

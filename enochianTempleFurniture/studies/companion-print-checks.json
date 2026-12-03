@@ -2,20 +2,20 @@
   "printer": "Bambu Lab A1 mini, 0.4 mm nozzle",
   "projects": {
     "core-ams.3mf": {
-      "project_sha256": "6c34175b7ec29d61f219255b634b31a8888ed358b9e70fcb3c07e7e2a264d9b0",
+      "project_sha256": "8e4f2f5ca79454e93835cb9fca3572b3e66287dbc88b15584ec191a148476618",
       "printer": "Bambu Lab A1 mini",
       "layer_mm": 0.2,
       "slicer_version": "02.08.02.61",
       "layers": 22,
       "minutes": 118,
       "grams_by_slot": [
-        53.06,
-        2.2
+        53.08,
+        2.18
       ],
       "filament_changes": 3,
       "objects": [
         "Venus | Ferrite register",
-        "Holy Table tally"
+        "Hac Vita tally"
       ],
       "warning": "",
       "bed": {
@@ -72,11 +72,11 @@
         "tally_flush_filament_mm_by_change": [
           {
             "slot": 2,
-            "filament_mm": 56.9
+            "filament_mm": 53.72
           },
           {
             "slot": 1,
-            "filament_mm": 55.02
+            "filament_mm": 51.86
           },
           {
             "slot": 2,
@@ -84,7 +84,8 @@
           }
         ]
       },
-      "filament_routed_into_tally_mm": 111.92
+      "filament_routed_into_tally_mm": 105.58,
+      "tally_inscribed_face_sha256_0_001_mm": "f9366eaadfd276a615c406f5307152f9e026766e4a62b9c4b3800669ee2ec033"
     },
     "core.3mf": {
       "project_sha256": "fbd89267b572ab3597ab02bf4943a1d0ba7741a87fafeaab7a87959b0c34d5d0",
@@ -121,20 +122,20 @@
       }
     },
     "COUPON.3mf": {
-      "project_sha256": "5a8e48bf37cc9d21b06c007d25ce502e2d064e6feb9cdbb5b0da13af65bbb0bd",
+      "project_sha256": "1d124d2ed20165958ff5d184076faa8ff3d6705b3af55f03bdbb40f0bf2644d4",
       "printer": "Bambu Lab A1 mini",
       "layer_mm": 0.2,
       "slicer_version": "02.08.02.61",
       "layers": 52,
       "minutes": 76,
       "grams_by_slot": [
-        14.84,
+        14.82,
         5.73
       ],
       "filament_changes": 22,
       "objects": [
         "Sliding witness coupon",
-        "Holy Table tally"
+        "Hac Vita tally"
       ],
       "warning": "",
       "bed": {
@@ -279,7 +280,8 @@
           }
         ]
       },
-      "filament_routed_into_tally_mm": 908.29
+      "filament_routed_into_tally_mm": 908.29,
+      "tally_inscribed_face_sha256_0_001_mm": "f9366eaadfd276a615c406f5307152f9e026766e4a62b9c4b3800669ee2ec033"
     },
     "HOLDER.3mf": {
       "project_sha256": "0f7a10a6d1106751368126c5ce7f841c77bdddb4684177e7b4319aee9edd7476",
@@ -486,7 +488,7 @@
       }
     },
     "mineral-fault.3mf": {
-      "project_sha256": "db430e8a875b3739eab6060c30240b9a6350f15c689a7ef4649c802c1aa7c109",
+      "project_sha256": "683accb4fa8b77256ddab08d4cb7a7f101f3dad8cfd593677a96d7660229bf33",
       "printer": "Bambu Lab A1 mini",
       "layer_mm": 0.2,
       "slicer_version": "02.08.02.61",
@@ -496,12 +498,12 @@
         43.56,
         22.13,
         15.99,
-        20.57
+        20.56
       ],
       "filament_changes": 3,
       "objects": [
         "Venus mineral section",
-        "Holy Table tally"
+        "Hac Vita tally"
       ],
       "warning": "",
       "bed": {
@@ -570,7 +572,8 @@
           }
         ]
       },
-      "filament_routed_into_tally_mm": 109.56
+      "filament_routed_into_tally_mm": 109.56,
+      "tally_inscribed_face_sha256_0_001_mm": "f9366eaadfd276a615c406f5307152f9e026766e4a62b9c4b3800669ee2ec033"
     },
     "punch.3mf": {
       "project_sha256": "a03850a594e98f9500c70e20a8e1960f42f0abbc20662d6c1a4adf0b3b800200",
@@ -641,20 +644,20 @@
       }
     },
     "venus-colour.3mf": {
-      "project_sha256": "90016066648c7bc698649f3979cf7dd32e414fb610395a8bb1b135a03278ccf3",
+      "project_sha256": "0fe930e30fd17936149ba4621e240a9ae0c0db02ea02a0656bf080ebe1ad7b53",
       "printer": "Bambu Lab A1 mini",
       "layer_mm": 0.2,
       "slicer_version": "02.08.02.61",
       "layers": 24,
       "minutes": 147,
       "grams_by_slot": [
-        53.65,
+        53.68,
         4.89
       ],
       "filament_changes": 4,
       "objects": [
         "Venus | flush inlay",
-        "Holy Table tally"
+        "Hac Vita tally"
       ],
       "warning": "",
       "bed": {
@@ -711,23 +714,24 @@
         "tally_flush_filament_mm_by_change": [
           {
             "slot": 2,
-            "filament_mm": 56.9
+            "filament_mm": 53.72
           },
           {
             "slot": 1,
-            "filament_mm": 55.02
+            "filament_mm": 51.86
           },
           {
             "slot": 2,
-            "filament_mm": 53.18
+            "filament_mm": 50.03
           },
           {
             "slot": 1,
-            "filament_mm": 51.18
+            "filament_mm": 47.86
           }
         ]
       },
-      "filament_routed_into_tally_mm": 216.28
+      "filament_routed_into_tally_mm": 203.47,
+      "tally_inscribed_face_sha256_0_001_mm": "f9366eaadfd276a615c406f5307152f9e026766e4a62b9c4b3800669ee2ec033"
     },
     "venus-engraved.3mf": {
       "project_sha256": "361bb7a463d8d3008e26be0e265a6976ff4f7bea1d3aa1146decb9295f851e39",
@@ -798,5 +802,5 @@
       }
     }
   },
-  "tally": "Positive extrusion on the tally between each Bambu tool-change and PURGING FINISHED marker, in millimetres of 1.75 mm filament."
+  "tally": "Hac Vita, bearing the Angelic HOM and the H and V initials. Purge lengths measure positive XY extrusion on the tally between each Bambu tool-change and PURGING FINISHED marker, in millimetres of 1.75 mm filament."
 }

@@ -267,19 +267,19 @@
         "tally_flush_filament_mm_by_change": [
           {
             "slot": 2,
-            "filament_mm": 56.9
+            "filament_mm": 53.72
           },
           {
             "slot": 1,
-            "filament_mm": 55.02
+            "filament_mm": 51.86
           },
           {
             "slot": 2,
-            "filament_mm": 53.18
+            "filament_mm": 50.03
           },
           {
             "slot": 1,
-            "filament_mm": 51.18
+            "filament_mm": 47.86
           }
         ]
       },
@@ -321,7 +321,7 @@
       },
       "total_estimate_minutes": 147,
       "filament_grams": [
-        53.65,
+        53.68,
         4.89
       ],
       "tool_changes": 4,

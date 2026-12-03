@@ -250,7 +250,7 @@
           "connected_shells": 1
         }
       },
-      "project_sha256": "5a8e48bf37cc9d21b06c007d25ce502e2d064e6feb9cdbb5b0da13af65bbb0bd",
+      "project_sha256": "1d124d2ed20165958ff5d184076faa8ff3d6705b3af55f03bdbb40f0bf2644d4",
       "printer": "Bambu Lab A1 mini",
       "nozzle_mm": 0.4,
       "layer_mm": 0.2,
@@ -258,7 +258,7 @@
       "estimated_minutes": 76,
       "layers": 52,
       "grams_per_project_slot": [
-        14.84,
+        14.82,
         5.73
       ],
       "bed": {

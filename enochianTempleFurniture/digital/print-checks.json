@@ -600,7 +600,7 @@
       2
     ],
     "warnings": "",
-    "sha256": "6c34175b7ec29d61f219255b634b31a8888ed358b9e70fcb3c07e7e2a264d9b0",
+    "sha256": "8e4f2f5ca79454e93835cb9fca3572b3e66287dbc88b15584ec191a148476618",
     "bed": {
       "bed_mm": [
         180,
@@ -655,11 +655,11 @@
       "tally_flush_filament_mm_by_change": [
         {
           "slot": 2,
-          "filament_mm": 56.9
+          "filament_mm": 53.72
         },
         {
           "slot": 1,
-          "filament_mm": 55.02
+          "filament_mm": 51.86
         },
         {
           "slot": 2,

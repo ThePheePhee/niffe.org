@@ -1,0 +1,41 @@
+{
+  "stl_sha256": "97c1a824cf34f9692eded57a044ac4ed5417416dcf71dc74506724ad0a4d2b9a",
+  "slicer": "02.08.02.61",
+  "nozzle_mm": 0.4,
+  "layer_mm": 0.2,
+  "minutes": 17,
+  "sample_pitch_mm": 0.025,
+  "reading_direction": "right to left in each row",
+  "cuts": [
+    {
+      "letter": "H",
+      "engraving_depth_mm": 0.8,
+      "recess_open_percent": 100.0,
+      "field_printed_percent": 97.4
+    },
+    {
+      "letter": "O",
+      "engraving_depth_mm": 0.8,
+      "recess_open_percent": 100.0,
+      "field_printed_percent": 90.7
+    },
+    {
+      "letter": "M",
+      "engraving_depth_mm": 0.8,
+      "recess_open_percent": 100.0,
+      "field_printed_percent": 96.3
+    },
+    {
+      "letter": "H",
+      "engraving_depth_mm": 0.8,
+      "recess_open_percent": 100.0,
+      "field_printed_percent": 96.7
+    },
+    {
+      "letter": "V",
+      "engraving_depth_mm": 0.8,
+      "recess_open_percent": 100.0,
+      "field_printed_percent": 96.4
+    }
+  ]
+}
