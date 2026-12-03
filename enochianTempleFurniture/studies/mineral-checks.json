@@ -151,8 +151,8 @@
   ],
   "serialized_meshes_validated": 4,
   "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
-  "bytes": 490658,
-  "sha256": "66068d6d49bbcd4565e6646060714e9a8a74f45783040409ee8a446910a070e7",
+  "bytes": 520895,
+  "sha256": "db430e8a875b3739eab6060c30240b9a6350f15c689a7ef4649c802c1aa7c109",
   "slicer": {
     "printer": "Bambu Lab A1 mini",
     "material_system": "AMS lite",
@@ -187,31 +187,31 @@
         15.2
       ]
     },
-    "minutes": 204,
+    "minutes": 220,
     "filaments": [
       {
         "filament_id": "GFL99",
         "id": 1,
-        "main_used_g": 39.41402816772461,
-        "total_used_g": 40.73818588256836
+        "main_used_g": 42.232078552246094,
+        "total_used_g": 43.556236267089844
       },
       {
         "filament_id": "GFL99",
         "id": 2,
-        "main_used_g": 19.219343185424805,
-        "total_used_g": 20.28195571899414
+        "main_used_g": 21.1800479888916,
+        "total_used_g": 22.13149070739746
       },
       {
         "filament_id": "GFL99",
         "id": 3,
-        "main_used_g": 13.223379135131836,
-        "total_used_g": 14.2453031539917
+        "main_used_g": 15.075156211853027,
+        "total_used_g": 15.985910415649414
       },
       {
         "filament_id": "GFL99",
         "id": 4,
-        "main_used_g": 17.762752532958984,
-        "total_used_g": 18.001811981201172
+        "main_used_g": 20.44631576538086,
+        "total_used_g": 20.574209213256836
       }
     ],
     "bed": {
@@ -240,7 +240,45 @@
         ]
       ],
       "minimum_bed_edge_margin_mm": 3.99,
-      "part_to_tower_gap_mm": 2.91
+      "part_to_tower_gap_mm": 2.91,
+      "object_extrusion_bounds_xy_mm": {
+        "2": [
+          [
+            127.0,
+            150.0
+          ],
+          [
+            171.0,
+            173.99
+          ]
+        ],
+        "1": [
+          [
+            19.99,
+            3.99
+          ],
+          [
+            160.01,
+            144.01
+          ]
+        ]
+      },
+      "artifact_to_tally_gap_mm": 5.99,
+      "tally_to_tower_gap_mm": 12.92,
+      "tally_flush_filament_mm_by_change": [
+        {
+          "slot": 2,
+          "filament_mm": 36.52
+        },
+        {
+          "slot": 3,
+          "filament_mm": 36.52
+        },
+        {
+          "slot": 4,
+          "filament_mm": 36.52
+        }
+      ]
     }
   }
 }

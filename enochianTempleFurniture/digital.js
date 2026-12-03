@@ -1,3 +1,4 @@
+import {showTally} from './print-companion.js';
 import {renderMarkReader} from './mark-reader.js';
 
 const variants = {
@@ -69,9 +70,10 @@ function render(){
   const img='digital/'+variant+(closeView?'-detail':'')+'.webp';
   const qaText='Bambu Studio sliced '+qa.layers+' layers for the A1 mini with a 0.4 mm nozzle, 0.20 mm layers and supports off. The exported geometry contains '+qa.decoded_characters+' readable characters and '+qa.decoded_drawing_paths+' drawing paths. The toolpath check found all '+qa.drawing_in_gcode.resolved_devices+' drawing features in the slice.';
   const file='<a class="dark-btn" download href="digital/'+variant+'.stl">'+item.name+' STL</a>';
+  const project='<a class="dark-btn" download href="digital/'+variant+'.3mf">Single-colour 3MF</a>';
   const ams=variant==='core'?'<a class="dark-btn" download href="digital/core-ams.3mf">Two-colour AMS 3MF</a>':'';
   const cellOptions=data.cells.map(c=>'<option'+(c.id===cellId?' selected':'')+'>'+c.id+'</option>').join('');
-  $('#binary-panel').innerHTML='<div class="machine-grid"><div><figure class="machine-figure"><img src="'+img+'" alt="'+item.name+(closeView?' enlarged detail':' full-plate geometry render')+'"><figcaption><span>'+part.cells+' cells · '+data.drawing.features.length+' drawing features</span><button type="button" id="binary-zoom">'+(closeView?'View full plate':'Enlarge a detail')+'</button></figcaption></figure><div class="machine-downloads">'+ams+file+'</div></div>'+
+  $('#binary-panel').innerHTML='<div class="machine-grid"><div><figure class="machine-figure"><img src="'+img+'" alt="'+item.name+(closeView?' enlarged detail':' full-plate geometry render')+'"><figcaption><span>'+part.cells+' cells · '+data.drawing.features.length+' drawing features</span><button type="button" id="binary-zoom">'+(closeView?'View full plate':'Enlarge a detail')+'</button></figcaption></figure><div class="machine-downloads">'+ams+project+file+'</div>'+showTally(variant==='core')+'</div>'+
     '<div class="machine-text"><p class="sup">'+item.layer+' · 140 × 140 mm</p><h3>'+item.name+'</h3><p>'+item.description+'</p><a class="mark-jump" href="#mark-reader">Inspect a line in the manuscript and print plan</a>'+
     '<p>'+item.rule+'</p><div class="machine-key"><div><label for="binary-cell">Decode cell</label> <select id="binary-cell">'+cellOptions+'</select> <span id="binary-reading"></span></div><div id="binary-tokens"></div><div id="binary-meaning" aria-live="polite"></div></div>'+
     '<details class="disclosure"><summary>Encoding and print details</summary><p>The 21 letter values occupy 1–21, followed by digits 0–9 at 22–31. Each drawing feature has its own paths, stroke widths and cell addresses. At a crossing, the stroke keeps its route and the character module moves just far enough to read. The key keeps both positions and identifies the source characters touched or enclosed. The three roundels in B3 stay hollow. Their meaning remains open.</p>'+

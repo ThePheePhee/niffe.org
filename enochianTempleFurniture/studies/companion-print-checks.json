@@ -1,0 +1,802 @@
+{
+  "printer": "Bambu Lab A1 mini, 0.4 mm nozzle",
+  "projects": {
+    "core-ams.3mf": {
+      "project_sha256": "6c34175b7ec29d61f219255b634b31a8888ed358b9e70fcb3c07e7e2a264d9b0",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 22,
+      "minutes": 118,
+      "grams_by_slot": [
+        53.06,
+        2.2
+      ],
+      "filament_changes": 3,
+      "objects": [
+        "Venus | Ferrite register",
+        "Holy Table tally"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            20.0,
+            4.0
+          ],
+          [
+            160.0,
+            144.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": [
+          [
+            36.92,
+            146.92
+          ],
+          [
+            114.08,
+            162.08
+          ]
+        ],
+        "minimum_bed_edge_margin_mm": 4.0,
+        "part_to_tower_gap_mm": 2.92,
+        "object_extrusion_bounds_xy_mm": {
+          "2": [
+            [
+              127.0,
+              150.0
+            ],
+            [
+              171.0,
+              173.99
+            ]
+          ],
+          "1": [
+            [
+              20.0,
+              4.0
+            ],
+            [
+              160.0,
+              144.0
+            ]
+          ]
+        },
+        "artifact_to_tally_gap_mm": 6.0,
+        "tally_to_tower_gap_mm": 12.92,
+        "tally_flush_filament_mm_by_change": [
+          {
+            "slot": 2,
+            "filament_mm": 56.9
+          },
+          {
+            "slot": 1,
+            "filament_mm": 55.02
+          },
+          {
+            "slot": 2,
+            "filament_mm": 0.0
+          }
+        ]
+      },
+      "filament_routed_into_tally_mm": 111.92
+    },
+    "core.3mf": {
+      "project_sha256": "fbd89267b572ab3597ab02bf4943a1d0ba7741a87fafeaab7a87959b0c34d5d0",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 22,
+      "minutes": 101,
+      "grams_by_slot": [
+        49.85
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Ferrite register, relief"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            20.0,
+            20.0
+          ],
+          [
+            160.0,
+            160.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 20.0
+      }
+    },
+    "COUPON.3mf": {
+      "project_sha256": "5a8e48bf37cc9d21b06c007d25ce502e2d064e6feb9cdbb5b0da13af65bbb0bd",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 52,
+      "minutes": 76,
+      "grams_by_slot": [
+        14.84,
+        5.73
+      ],
+      "filament_changes": 22,
+      "objects": [
+        "Sliding witness coupon",
+        "Holy Table tally"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            50.65,
+            3.2
+          ],
+          [
+            129.35,
+            36.8
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": [
+          [
+            40.92,
+            157.92
+          ],
+          [
+            118.08,
+            167.83
+          ]
+        ],
+        "minimum_bed_edge_margin_mm": 3.2,
+        "part_to_tower_gap_mm": 8.92,
+        "object_extrusion_bounds_xy_mm": {
+          "1": [
+            [
+              50.65,
+              3.2
+            ],
+            [
+              129.35,
+              36.8
+            ]
+          ],
+          "2": [
+            [
+              127.0,
+              150.0
+            ],
+            [
+              171.0,
+              173.99
+            ]
+          ]
+        },
+        "artifact_to_tally_gap_mm": 113.2,
+        "tally_to_tower_gap_mm": 8.92,
+        "tally_flush_filament_mm_by_change": [
+          {
+            "slot": 2,
+            "filament_mm": 69.9
+          },
+          {
+            "slot": 1,
+            "filament_mm": 71.77
+          },
+          {
+            "slot": 2,
+            "filament_mm": 72.74
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          }
+        ]
+      },
+      "filament_routed_into_tally_mm": 908.29
+    },
+    "HOLDER.3mf": {
+      "project_sha256": "0f7a10a6d1106751368126c5ce7f841c77bdddb4684177e7b4319aee9edd7476",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 52,
+      "minutes": 242,
+      "grams_by_slot": [
+        127.15
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Single-piece engraved housing"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            15.95,
+            14.2
+          ],
+          [
+            164.05,
+            165.8
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 14.2
+      }
+    },
+    "LEAF.3mf": {
+      "project_sha256": "1b93d3f04379748e81b8c76c4a1833f345a1e1db498b23155600bf2568bd1687",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 22,
+      "minutes": 198,
+      "grams_by_slot": [
+        97.61
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Single-piece engraved leaf"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            12.5,
+            20.0
+          ],
+          [
+            167.5,
+            160.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 12.5
+      }
+    },
+    "lightwell-bezel.3mf": {
+      "project_sha256": "640389e0e51a6f64c15c5e1482de673cda1540d64e339eac56aaae2b89cf2ad8",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 22,
+      "minutes": 44,
+      "grams_by_slot": [
+        18.68
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Lightwell bezel"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            12.99,
+            12.99
+          ],
+          [
+            167.01,
+            167.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 12.99
+      }
+    },
+    "lightwell-coupon.3mf": {
+      "project_sha256": "e6de49c16681800adf6b4abcadeec00c78a69e10d8143a8a380063803e5670ef",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 12,
+      "minutes": 9,
+      "grams_by_slot": [
+        1.32
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Lightwell coupon"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            70.0,
+            82.0
+          ],
+          [
+            110.0,
+            98.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 70.0
+      }
+    },
+    "lightwell-keeper.3mf": {
+      "project_sha256": "9b0cc8b442f18a33adace872c595e815fa6bf62dfc456439d0768445a667479a",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 9,
+      "minutes": 33,
+      "grams_by_slot": [
+        12.82
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Lightwell keeper"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            12.99,
+            13.0
+          ],
+          [
+            167.0,
+            167.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 12.99
+      }
+    },
+    "lightwell-panel.3mf": {
+      "project_sha256": "44cba67298c834d3dace05829489b6fb7dbc83ce0c73a7ef77f42d9209aca494",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 12,
+      "minutes": 133,
+      "grams_by_slot": [
+        48.36
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Lightwell panel"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            19.99
+          ],
+          [
+            160.01,
+            160.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 19.99
+      }
+    },
+    "mineral-fault.3mf": {
+      "project_sha256": "db430e8a875b3739eab6060c30240b9a6350f15c689a7ef4649c802c1aa7c109",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 76,
+      "minutes": 220,
+      "grams_by_slot": [
+        43.56,
+        22.13,
+        15.99,
+        20.57
+      ],
+      "filament_changes": 3,
+      "objects": [
+        "Venus mineral section",
+        "Holy Table tally"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            3.99
+          ],
+          [
+            160.01,
+            144.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": [
+          [
+            36.92,
+            146.92
+          ],
+          [
+            114.08,
+            157.65
+          ]
+        ],
+        "minimum_bed_edge_margin_mm": 3.99,
+        "part_to_tower_gap_mm": 2.91,
+        "object_extrusion_bounds_xy_mm": {
+          "2": [
+            [
+              127.0,
+              150.0
+            ],
+            [
+              171.0,
+              173.99
+            ]
+          ],
+          "1": [
+            [
+              19.99,
+              3.99
+            ],
+            [
+              160.01,
+              144.01
+            ]
+          ]
+        },
+        "artifact_to_tally_gap_mm": 5.99,
+        "tally_to_tower_gap_mm": 12.92,
+        "tally_flush_filament_mm_by_change": [
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 3,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 4,
+            "filament_mm": 36.52
+          }
+        ]
+      },
+      "filament_routed_into_tally_mm": 109.56
+    },
+    "punch.3mf": {
+      "project_sha256": "a03850a594e98f9500c70e20a8e1960f42f0abbc20662d6c1a4adf0b3b800200",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 18,
+      "minutes": 175,
+      "grams_by_slot": [
+        53.55
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Punched archive"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            20.0,
+            20.0
+          ],
+          [
+            160.0,
+            160.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 20.0
+      }
+    },
+    "strata.3mf": {
+      "project_sha256": "f2efcd7bf3efb89ac3b918473d870c08548b8d1735b4eee4f3ad09d7e77d35a0",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 39,
+      "minutes": 121,
+      "grams_by_slot": [
+        54.15
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Signal terraces"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            20.0,
+            20.0
+          ],
+          [
+            160.0,
+            160.0
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 20.0
+      }
+    },
+    "venus-colour.3mf": {
+      "project_sha256": "90016066648c7bc698649f3979cf7dd32e414fb610395a8bb1b135a03278ccf3",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 24,
+      "minutes": 147,
+      "grams_by_slot": [
+        53.65,
+        4.89
+      ],
+      "filament_changes": 4,
+      "objects": [
+        "Venus | flush inlay",
+        "Holy Table tally"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            3.99
+          ],
+          [
+            160.01,
+            144.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": [
+          [
+            36.93,
+            146.91
+          ],
+          [
+            65.62,
+            175.17
+          ]
+        ],
+        "minimum_bed_edge_margin_mm": 3.99,
+        "part_to_tower_gap_mm": 2.9,
+        "object_extrusion_bounds_xy_mm": {
+          "2": [
+            [
+              127.0,
+              150.0
+            ],
+            [
+              171.0,
+              173.99
+            ]
+          ],
+          "1": [
+            [
+              19.99,
+              3.99
+            ],
+            [
+              160.01,
+              144.01
+            ]
+          ]
+        },
+        "artifact_to_tally_gap_mm": 5.99,
+        "tally_to_tower_gap_mm": 61.38,
+        "tally_flush_filament_mm_by_change": [
+          {
+            "slot": 2,
+            "filament_mm": 56.9
+          },
+          {
+            "slot": 1,
+            "filament_mm": 55.02
+          },
+          {
+            "slot": 2,
+            "filament_mm": 53.18
+          },
+          {
+            "slot": 1,
+            "filament_mm": 51.18
+          }
+        ]
+      },
+      "filament_routed_into_tally_mm": 216.28
+    },
+    "venus-engraved.3mf": {
+      "project_sha256": "361bb7a463d8d3008e26be0e265a6976ff4f7bea1d3aa1146decb9295f851e39",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 24,
+      "minutes": 173,
+      "grams_by_slot": [
+        68.58
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Ensign of Venus, engraved"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            19.99
+          ],
+          [
+            160.01,
+            160.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 19.99
+      }
+    },
+    "venus-shadow-screen.3mf": {
+      "project_sha256": "0744d070da39c30cbedecdb0a0baf2e94bea5c88fafe6bc551d7a1936c691dea",
+      "printer": "Bambu Lab A1 mini",
+      "layer_mm": 0.2,
+      "slicer_version": "02.08.02.61",
+      "layers": 11,
+      "minutes": 68,
+      "grams_by_slot": [
+        16.09
+      ],
+      "filament_changes": 0,
+      "objects": [
+        "Shadow lectern screen"
+      ],
+      "warning": "",
+      "bed": {
+        "bed_mm": [
+          180,
+          180
+        ],
+        "print_extrusion_bounds_xy_mm": [
+          [
+            19.99,
+            19.99
+          ],
+          [
+            160.01,
+            160.01
+          ]
+        ],
+        "tower_extrusion_bounds_xy_mm": null,
+        "minimum_bed_edge_margin_mm": 19.99
+      }
+    }
+  },
+  "tally": "Positive extrusion on the tally between each Bambu tool-change and PURGING FINISHED marker, in millimetres of 1.75 mm filament."
+}

@@ -119,7 +119,7 @@
         "minimum_bed_edge_margin_mm": 19.99
       },
       "layers": 24,
-      "top_layer_extrusion_moves": 18474,
+      "top_layer_extrusion_moves": 18475,
       "model_extrusion_z_by_tool_mm": {
         "1": [
           0.2,
@@ -239,7 +239,49 @@
           ]
         ],
         "minimum_bed_edge_margin_mm": 3.99,
-        "part_to_tower_gap_mm": 2.9
+        "part_to_tower_gap_mm": 2.9,
+        "object_extrusion_bounds_xy_mm": {
+          "2": [
+            [
+              127.0,
+              150.0
+            ],
+            [
+              171.0,
+              173.99
+            ]
+          ],
+          "1": [
+            [
+              19.99,
+              3.99
+            ],
+            [
+              160.01,
+              144.01
+            ]
+          ]
+        },
+        "artifact_to_tally_gap_mm": 5.99,
+        "tally_to_tower_gap_mm": 61.38,
+        "tally_flush_filament_mm_by_change": [
+          {
+            "slot": 2,
+            "filament_mm": 56.9
+          },
+          {
+            "slot": 1,
+            "filament_mm": 55.02
+          },
+          {
+            "slot": 2,
+            "filament_mm": 53.18
+          },
+          {
+            "slot": 1,
+            "filament_mm": 51.18
+          }
+        ]
       },
       "layers": 24,
       "top_layer_extrusion_moves": 32947,
@@ -277,9 +319,9 @@
           4.8
         ]
       },
-      "total_estimate_minutes": 140,
+      "total_estimate_minutes": 147,
       "filament_grams": [
-        50.67,
+        53.65,
         4.89
       ],
       "tool_changes": 4,

@@ -54,7 +54,7 @@
           "id": "c1-fleck",
           "samples": 1,
           "worst_extrusion_offset_mm": -0.104,
-          "minimum_score_clearance_mm": 0.558
+          "minimum_score_clearance_mm": 0.556
         },
         {
           "id": "e1-first-point",
@@ -132,7 +132,7 @@
           "id": "c3-vee",
           "samples": 97,
           "worst_extrusion_offset_mm": -0.023,
-          "minimum_score_clearance_mm": 0.391
+          "minimum_score_clearance_mm": 0.392
         },
         {
           "id": "e3-diagonal",
@@ -150,7 +150,7 @@
           "id": "a4-upper-bar",
           "samples": 28,
           "worst_extrusion_offset_mm": -0.017,
-          "minimum_score_clearance_mm": 0.461
+          "minimum_score_clearance_mm": 0.476
         },
         {
           "id": "a4-lower-bar",
@@ -167,7 +167,7 @@
         {
           "id": "e4-ring",
           "samples": 73,
-          "worst_extrusion_offset_mm": -0.021,
+          "worst_extrusion_offset_mm": -0.022,
           "minimum_score_clearance_mm": 0.393
         },
         {
@@ -192,7 +192,7 @@
           "id": "a5-point",
           "samples": 1,
           "worst_extrusion_offset_mm": -0.099,
-          "minimum_score_clearance_mm": 0.558
+          "minimum_score_clearance_mm": 0.555
         },
         {
           "id": "a5-c5-saltire",
@@ -210,7 +210,7 @@
           "id": "h5-point",
           "samples": 1,
           "worst_extrusion_offset_mm": -0.095,
-          "minimum_score_clearance_mm": 0.558
+          "minimum_score_clearance_mm": 0.555
         }
       ]
     }
@@ -594,13 +594,13 @@
     "nozzle_mm": 0.4,
     "layer_mm": 0.2,
     "layers": 22,
-    "minutes": 111,
+    "minutes": 118,
     "slots": [
       1,
       2
     ],
     "warnings": "",
-    "sha256": "d5d1585b6e3decabafdb857ce2b3bca4e1907f08e2be3d0b674b4347cf6bdbfe",
+    "sha256": "6c34175b7ec29d61f219255b634b31a8888ed358b9e70fcb3c07e7e2a264d9b0",
     "bed": {
       "bed_mm": [
         180,
@@ -627,7 +627,45 @@
         ]
       ],
       "minimum_bed_edge_margin_mm": 4.0,
-      "part_to_tower_gap_mm": 2.92
+      "part_to_tower_gap_mm": 2.92,
+      "object_extrusion_bounds_xy_mm": {
+        "2": [
+          [
+            127.0,
+            150.0
+          ],
+          [
+            171.0,
+            173.99
+          ]
+        ],
+        "1": [
+          [
+            20.0,
+            4.0
+          ],
+          [
+            160.0,
+            144.0
+          ]
+        ]
+      },
+      "artifact_to_tally_gap_mm": 6.0,
+      "tally_to_tower_gap_mm": 12.92,
+      "tally_flush_filament_mm_by_change": [
+        {
+          "slot": 2,
+          "filament_mm": 56.9
+        },
+        {
+          "slot": 1,
+          "filament_mm": 55.02
+        },
+        {
+          "slot": 2,
+          "filament_mm": 0.0
+        }
+      ]
     },
     "decoded_characters": 151,
     "verified_case_keys": 151,

@@ -4,8 +4,8 @@
     "family": "wax",
     "waxScript": "Roman",
     "title": "Roman wax over gold",
-    "short": "Roman letters in red wax give way to Enochian on a square gold corner.",
-    "description": "The wax carries the Roman reading of the ensign. Where the wax draws back, the same cells appear in Enochian on the gold. Choose Gold core to see the entire Enochian plate in register with the outer face.",
+    "short": "Roman letters in red wax give way to Enochian on an inset gold plate.",
+    "description": "Read the Roman inscription in the wax, then follow the grid onto the Enochian plate beneath. Choose Gold core to see all forty Enochian cells.",
     "editions": {
       "engraved": {
         "label": "Engraved gold",
@@ -13,8 +13,8 @@
         "project": "studies/venus-roman-wax.3mf",
         "check": "studies/roman-wax-job-proof.json",
         "download": "Download engraved 3MF",
-        "estimate": "6 h 05 min · 24 automatic AMS changes",
-        "detail": "The full Enochian drawing is cut 1.60 mm into smooth gold. Under the Roman wax, red material fills the covered cuts."
+        "detail": "The full Enochian drawing is cut 1.60 mm into smooth gold. Under the Roman wax, red material fills the covered cuts.",
+        "estimate": "6 h 03 min · 18 automatic AMS changes"
       },
       "flush": {
         "label": "Flush colour",
@@ -22,14 +22,15 @@
         "project": "studies/venus-roman-wax-flush.3mf",
         "check": "studies/roman-wax-flush-job-proof.json",
         "download": "Download flush-colour 3MF",
-        "estimate": "5 h 13 min · 28 automatic AMS changes",
-        "detail": "The full Enochian drawing runs through the upper 0.80 mm of the gold plate in carbon-black PLA. Black and gold meet at the same height."
+        "detail": "The full Enochian drawing runs through the upper 0.80 mm of the gold plate in carbon-black PLA. Black and gold meet at the same height.",
+        "estimate": "5 h 09 min · 21 automatic AMS changes"
       }
     },
     "process": [
-      "The Roman impressions follow the cleaned source drawing. The Enochian plate uses the workshop’s hand-drawn lettering. Both drawings share the same grid and orientation, including the saltire at the lower left.",
-      "Open either 3MF as a project in Bambu Studio. Load gold in project slot 1 and oxblood in slot 2. The flush edition uses slot 3 for the Enochian drawing. You can map that slot to a contrasting PLA of your choice.",
-      "The supplied A1 mini project prints back-down at 0.20 mm with a 0.4 mm nozzle. The square gold tip starts on the build plate. The rest of the core is held by the red backing and four concealed flared keys."
+      "The 135.2 mm gold plate sits 2.4 mm inside the outline of the 140 mm wax casting. At the exposed corner the backing recedes, leaving 1.4 mm of air beneath the tip. Four flared wax keys anchor the plate farther in.",
+      "Open the 3MF as a project in Bambu Studio. Use gold PLA in slot 1 and wax-coloured PLA in slot 2. The flush edition adds slot 3 for the contrasting inscription. The model sits back-down at 0.20 mm layers with a 0.4 mm nozzle.",
+      "The project includes a wax-coloured support comb under the exposed tip. Leave the comb enabled and automatic supports off. Studio may flag the raised tip as a floating cantilever. In Preview, the comb should stop one layer below the first gold bridge. After the plate cools, lift the casting from the bed, hold the wax body and gently peel the comb away by its projecting rail. The 0.20 mm release gap separates its ribs from the gold.",
+      "For a quick proof, print the 27 mm corner test from the engraved plate. It includes the same complete comb and its pull rail. The A1 mini estimate is 29 minutes and 7.3 g, including the tally."
     ],
     "image": "studies/roman-wax.webp",
     "images": [
@@ -41,11 +42,16 @@
         "flushCaption": "The recessed Roman drawing meets the flush black Enochian drawing at the edge of the wax."
       },
       {
+        "label": "Corner support",
+        "image": "studies/wax-corner-support.webp",
+        "caption": "The removable comb sits beneath the gold point. Its ribs have a 3 mm pitch and a common pull rail."
+      },
+      {
         "image": "studies/roman-wax-corner.webp",
         "label": "Exposed corner",
-        "caption": "The bare gold face reaches the plate edge for 49 mm along the top and 73 mm down the right. Both straight sides meet in the square point.",
+        "caption": "The straight edges of the gold meet at a square point, set 2.4 mm inside the casting’s outer dimensions.",
         "flushImage": "studies/roman-wax-flush-corner.webp",
-        "flushCaption": "The black drawing lies level with the gold. The outermost corner and its side faces are bare gold."
+        "flushCaption": "The black inscription lies level with the gold. The square point of the metal sits above the recessed underside."
       },
       {
         "image": "studies/roman-wax-detail.webp",
@@ -65,32 +71,37 @@
       {
         "image": "studies/roman-wax-section.webp",
         "label": "Cutaway",
-        "caption": "A section across the exposed corner shows the engraved face and the point where the red backing gives way to gold.",
+        "caption": "Section through the finished casting. The gold is 3.4 mm thick, with its lower face 1.4 mm above the bed.",
         "flushImage": "studies/roman-wax-flush-section.webp",
-        "flushCaption": "A section across the same corner shows the flush drawing, the red backing and the solid gold tip."
+        "flushCaption": "The contrasting marks meet the gold on the same plane. Beneath them, the gold plate has a level lower face."
       },
       {
         "image": "studies/roman-wax-reverse.webp",
         "label": "Reverse",
-        "caption": "Red wax covers 99.1% of the underside. The small gold wedge in the corner grows from the first printed layer."
+        "caption": "The finished underside after the comb is removed. Wax backs the plate until the last stretch, where the thin gold corner emerges."
       },
       {
         "image": "studies/roman-wax-toolpaths.webp",
         "label": "AMS toolpaths",
-        "caption": "Nozzle paths from the engraved A1 mini project at the height of the gold face.",
+        "caption": "Three slices through the same corner show the comb, the first gold layer above the release gap, and the engraved face.",
         "flushImage": "studies/roman-wax-flush-toolpaths.webp",
-        "flushCaption": "Nozzle paths from the flush project. Carbon and gold are deposited on the same layer."
+        "flushCaption": "The first gold layer bridges above the comb. Higher up, the dark inscription meets the gold on its face layer."
       }
     ],
-    "downloads": []
+    "downloads": [
+      {
+        "label": "Test the corner · 3MF",
+        "href": "studies/venus-wax-corner-test.3mf"
+      }
+    ]
   },
   {
     "id": "wax",
     "family": "wax",
     "waxScript": "Enochian",
     "title": "Wax over gold",
-    "short": "Engraved wax parts to reveal smooth gold. Compare incised and flush-colour inscriptions.",
-    "description": "This earlier pour carries Enochian in both materials. Follow the drawing out of the rounded red folds onto the smooth gold, where it continues as a cut or as a flush dark line. The wax wraps around the top-right corner.",
+    "short": "Engraved Enochian runs from the red wax onto the inset gold plate.",
+    "description": "The Enochian drawing continues from the wax onto the gold. At the upper right, one wax run draws back from the square metal corner. Choose how the marks meet the gold face.",
     "editions": {
       "engraved": {
         "label": "Engraved gold",
@@ -98,8 +109,8 @@
         "check": "studies/wax-job-proof.json",
         "download": "Download engraved 3MF",
         "filename": "venus-wax-smooth-engraved.3mf",
-        "estimate": "4 h 44 min · 18 automatic AMS changes",
-        "detail": "Letters, numerals, grid lines and free marks are recessed 1.60 mm into the smooth gold."
+        "detail": "Letters, numerals, grid lines and free marks are recessed 1.60 mm into the smooth gold.",
+        "estimate": "6 h 04 min · 18 automatic AMS changes"
       },
       "flush": {
         "label": "Flush colour",
@@ -107,14 +118,15 @@
         "check": "studies/wax-flush-job-proof.json",
         "download": "Download flush-colour 3MF",
         "filename": "venus-wax-flush-colour.3mf",
-        "estimate": "4 h 30 min · 21 automatic AMS changes",
-        "detail": "Carbon-black PLA carries the drawing through the upper 0.80 mm of the plate. Its top is level with the surrounding gold."
+        "detail": "Carbon-black PLA carries the drawing through the upper 0.80 mm of the plate. Its top is level with the surrounding gold.",
+        "estimate": "5 h 10 min · 21 automatic AMS changes"
       }
     },
     "process": [
-      "Open either 3MF as a project in Bambu Studio. Map project colour 1 to gold PLA and colour 2 to oxblood PLA. The flush edition adds colour 3 for the drawing. You can assign any contrasting PLA from your AMS lite to that slot.",
-      "Print back-down with the supplied A1 mini profile, 0.4 mm nozzle and 0.20 mm layers. The red underside prints first. Four flared wax keys form inside the gold as the casing grows around the plate.",
-      "Both profiles lay down the top surface at 35 mm/s in parallel passes. The engraved edition adds a gold-only ironing pass over the face and floors of the recesses. The flush edition finishes the carbon and gold in separate passes on the same layer. The sheen depends on the filament."
+      "The 135.2 mm gold plate sits 2.4 mm inside the outline of the 140 mm wax casting. At the exposed corner the backing recedes, leaving 1.4 mm of air beneath the tip. Four flared wax keys anchor the plate farther in.",
+      "Open the 3MF as a project in Bambu Studio. Use gold PLA in slot 1 and wax-coloured PLA in slot 2. The flush edition adds slot 3 for the contrasting inscription. The model sits back-down at 0.20 mm layers with a 0.4 mm nozzle.",
+      "The project includes a wax-coloured support comb under the exposed tip. Leave the comb enabled and automatic supports off. Studio may flag the raised tip as a floating cantilever. In Preview, the comb should stop one layer below the first gold bridge. After the plate cools, lift the casting from the bed, hold the wax body and gently peel the comb away by its projecting rail. The 0.20 mm release gap separates its ribs from the gold.",
+      "For a quick proof, print the 27 mm corner test from the engraved plate. It includes the same complete comb and its pull rail. The A1 mini estimate is 29 minutes and 7.3 g, including the tally."
     ],
     "image": "studies/wax.webp",
     "images": [
@@ -126,33 +138,47 @@
         "flushCaption": "The ink-coloured letters and grid lie flush with the gold. Their colour follows the drawing right up to the wax."
       },
       {
+        "label": "Corner support",
+        "image": "studies/wax-corner-support.webp",
+        "caption": "The removable comb sits beneath the gold point. Its ribs have a 3 mm pitch and a common pull rail."
+      },
+      {
         "image": "studies/wax-detail.webp",
         "label": "Seam detail",
-        "caption": "A 55 mm close-up of the middle wax tongue and the cuts in the metal underneath.",
+        "caption": "The long wax run curls across the incised Enochian drawing.",
         "flushImage": "studies/wax-flush-detail.webp",
-        "flushCaption": "The same 55 mm window. The middle tongue casts a shadow over the flat, two-colour drawing."
+        "flushCaption": "The same raised edge of wax casts a shadow over the flush black lettering."
       },
       {
         "image": "studies/wax-section.webp",
         "label": "Cutaway",
-        "caption": "A section through the casing, the gold plate and the engraved face.",
+        "caption": "Section through the finished casting. The gold is 3.4 mm thick, with its lower face 1.4 mm above the bed.",
         "flushImage": "studies/wax-flush-section.webp",
-        "flushCaption": "A section through the dark marking material and gold plate shows where their upper faces meet."
+        "flushCaption": "The contrasting marks meet the gold on the same plane. Beneath them, the gold plate has a level lower face."
       },
       {
         "image": "studies/wax-reverse.webp",
         "label": "Reverse",
-        "caption": "The broad back and enclosing perimeter are printed in wax-coloured PLA."
+        "caption": "The finished underside after the comb is removed. Wax backs the plate until the last stretch, where the thin gold corner emerges."
       },
       {
         "image": "studies/wax-toolpaths.webp",
         "label": "AMS toolpaths",
-        "caption": "Each fine line is one nozzle pass at Z 4.80 mm. The open shapes are the engraved letters and grid.",
+        "caption": "Three slices through the same corner show the comb, the first gold layer above the release gap, and the engraved face.",
         "flushImage": "studies/wax-flush-toolpaths.webp",
-        "flushCaption": "Each fine line is one nozzle pass. Carbon and gold both print at Z 4.80 mm. The 0.4 mm nozzle resolves every complete character. Two flecks at the wax edge, together 0.05 mm², drop out of the slice."
+        "flushCaption": "The first gold layer bridges above the comb. Higher up, the dark inscription meets the gold on its face layer."
       }
     ],
-    "downloads": []
+    "downloads": [
+      {
+        "label": "Test the corner · 3MF",
+        "href": "studies/venus-wax-corner-test.3mf"
+      },
+      {
+        "label": "Engraved Enochian parts · STL kit",
+        "href": "studies/wax-parts.zip"
+      }
+    ]
   },
   {
     "id": "lightwell",

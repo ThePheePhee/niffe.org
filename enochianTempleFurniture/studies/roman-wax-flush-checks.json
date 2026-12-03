@@ -8,7 +8,6 @@
     "metal_face_z_mm": 4.8,
     "field_relief_mm": 0.0,
     "field_upward_triangle_slope_max": 0.0,
-    "exposed_area_mm2": 2335.229,
     "drawing_area_mm2": 4482.882,
     "source_floor_symmetric_difference_mm2": 0.0,
     "visible_field_symmetric_difference_mm2": 0.0,
@@ -18,12 +17,13 @@
     "colour_footprint_symmetric_difference_mm2": 0.0,
     "face_material_overlap_mm2": 0.0,
     "unfilled_face_area_mm2": 0.0,
-    "full_gold_core_area_mm2": 18723.815
+    "full_gold_core_area_mm2": 18279.04,
+    "exposed_area_mm2": 2051.317
   },
   "wax": {
-    "vertices": 298815,
-    "triangles": 597650,
-    "volume_mm3": 67472.94,
+    "vertices": 260113,
+    "triangles": 520246,
+    "volume_mm3": 67872.24,
     "unpaired_edges": 0,
     "misoriented_edges": 0,
     "degenerate_triangles": 0,
@@ -41,9 +41,9 @@
     ]
   },
   "gold": {
-    "vertices": 20270,
-    "triangles": 40536,
-    "volume_mm3": 60288.35,
+    "vertices": 18986,
+    "triangles": 37968,
+    "volume_mm3": 58454.57,
     "unpaired_edges": 0,
     "misoriented_edges": 0,
     "degenerate_triangles": 0,
@@ -51,11 +51,11 @@
       [
         2.4,
         2.4,
-        0.0
+        1.4
       ],
       [
-        140.0,
-        140.0,
+        137.6,
+        137.6,
         4.8
       ]
     ]
@@ -64,41 +64,46 @@
     "sections": [
       {
         "z_mm": 0.71,
-        "material_overlap_mm2": 6.9e-05,
-        "unexpected_void_or_addition_mm2": 9.1e-05
+        "material_overlap_mm2": 0.0,
+        "unexpected_void_or_addition_mm2": 8.8e-05
+      },
+      {
+        "z_mm": 1.31,
+        "material_overlap_mm2": 0.0,
+        "unexpected_void_or_addition_mm2": 0.000105
       },
       {
         "z_mm": 1.83,
-        "material_overlap_mm2": 0.001134,
-        "unexpected_void_or_addition_mm2": 3.9e-05
+        "material_overlap_mm2": 0.0,
+        "unexpected_void_or_addition_mm2": 3.6e-05
       },
       {
         "z_mm": 2.91,
-        "material_overlap_mm2": 0.000147,
-        "unexpected_void_or_addition_mm2": 0.001123
+        "material_overlap_mm2": -0.0,
+        "unexpected_void_or_addition_mm2": 3.4e-05
       },
       {
         "z_mm": 3.517,
-        "material_overlap_mm2": 0.000104,
-        "unexpected_void_or_addition_mm2": 0.000746
+        "material_overlap_mm2": 0.0,
+        "unexpected_void_or_addition_mm2": 3.9e-05
       },
       {
         "z_mm": 4.117,
-        "material_overlap_mm2": 0.000263,
-        "unexpected_void_or_addition_mm2": 7.2e-05
+        "material_overlap_mm2": -0.0,
+        "unexpected_void_or_addition_mm2": 3.8e-05
       }
     ],
     "wax_components": 1,
     "gold_components": 1,
     "covered_gold_trench_filled_by_wax_mm2": 0,
     "covered_gold_trench_fill_depth_mm": 0,
-    "visible_gold_art_mm2": 439.957,
+    "visible_gold_art_mm2": 439.956,
     "covered_gold_art_mm2": 4042.923
   },
   "back_wax_mm": 1.4,
   "side_wax_nominal_mm": 2.4,
   "gold_z_mm": [
-    0.0,
+    1.4,
     4.8
   ],
   "bulk_gold_z_mm": [
@@ -107,28 +112,50 @@
   ],
   "gold_art_to_wax_border_mm": 0.0,
   "wax_engraving_nominal_mm": 1.55,
-  "wax_back_coverage_percent": 99.13,
-  "wax_perimeter_coverage_percent": 65.33,
-  "wax_face_coverage_percent": 88.08,
+  "wax_back_coverage_percent": 99.02,
+  "wax_perimeter_coverage_percent": 78.86,
+  "wax_face_coverage_percent": 89.37,
   "open_windows_and_fissures": 6,
   "wax_plan_area_mm2": 17249.911,
-  "exposed_metal_area_mm2": 2335.229,
-  "core_plan_area_mm2": 18723.815,
+  "exposed_metal_area_mm2": 2051.317,
+  "core_plan_area_mm2": 18279.04,
   "square_gold_corner_xy": [
-    140.0,
-    140.0
+    137.6,
+    137.6
   ],
-  "corner_from_bed_to_face_mm": 4.8,
-  "exposed_gold_underside_mm2": 170.335,
-  "corner_underside_intercepts_mm": {
-    "north_x": 118.0,
-    "east_y": 118.7
-  },
-  "side_wax_feather": {
-    "north_run_mm": 7.0,
-    "east_run_mm": 6.777,
-    "rise_mm": 1.4,
-    "loft_sections": 15
+  "corner_bottom_clearance_mm": 1.4,
+  "gold_plate_xy_inset_mm": 2.4,
+  "gold_plate_thickness_mm": 3.4,
+  "exposed_gold_underside_mm2": 179.101,
+  "removable_corner_comb": {
+    "mesh": {
+      "vertices": 292,
+      "triangles": 580,
+      "volume_mm3": 168.14,
+      "unpaired_edges": 0,
+      "misoriented_edges": 0,
+      "degenerate_triangles": 0,
+      "bounds_mm": [
+        [
+          116.456,
+          113.012,
+          0.0
+        ],
+        [
+          139.8,
+          139.0,
+          1.2
+        ]
+      ]
+    },
+    "connected_pieces": 1,
+    "filament_slot": 2,
+    "release_gap_mm": 0.2,
+    "side_clearance_mm": 0.65,
+    "rib_pitch_mm": 3.0,
+    "rib_width_mm": 1.0,
+    "sole_mm": 0.4,
+    "top_z_mm": 1.2
   },
   "surface_probes": {
     "coordinates": "millimetres in model XY; origin lower left, lettering upright",
@@ -217,6 +244,12 @@
     "key_neck_diameter_mm": 4.0,
     "key_head_diameter_mm": 5.6
   },
+  "wax_script": "Roman",
+  "wax_upper_surface_sha256": "a1dff1a110fa375565450de7c9e13081bfa0472ff3f15f39f192192bb7dbf0f9",
+  "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
+  "roman_art_sha256": "5e2b289ddebb545dd7466e32462f3270cbe93ee4aa12bc45227befee745e7185",
+  "file_bytes": 7283619,
+  "file_sha256": "c45d252ceb5d28ed014ec6f93548f8d46b975f6a346e712536caf56779e5dee8",
   "roman_wax_proof": {
     "Roman-only depression": {
       "sampled_vertices": 1170,
@@ -233,11 +266,6 @@
       ]
     }
   },
-  "wax_upper_surface_sha256": "a1dff1a110fa375565450de7c9e13081bfa0472ff3f15f39f192192bb7dbf0f9",
-  "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
-  "roman_art_sha256": "5e2b289ddebb545dd7466e32462f3270cbe93ee4aa12bc45227befee745e7185",
-  "file_bytes": 7933762,
-  "file_sha256": "c567ad288dd2eb7421ed2c179d50a0dd30a785dfca47f05a54f241171617e2bc",
   "ink": {
     "vertices": 18338,
     "triangles": 36356,

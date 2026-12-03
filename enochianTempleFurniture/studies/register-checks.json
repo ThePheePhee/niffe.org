@@ -250,16 +250,16 @@
           "connected_shells": 1
         }
       },
-      "project_sha256": "5d5229cce06cd0ae46b9d21eadd5b7068ed707d73709c8ac17f411571043b283",
+      "project_sha256": "5a8e48bf37cc9d21b06c007d25ce502e2d064e6feb9cdbb5b0da13af65bbb0bd",
       "printer": "Bambu Lab A1 mini",
       "nozzle_mm": 0.4,
       "layer_mm": 0.2,
       "supports": false,
-      "estimated_minutes": 69,
+      "estimated_minutes": 76,
       "layers": 52,
       "grams_per_project_slot": [
-        10.83,
-        5.67
+        14.84,
+        5.73
       ],
       "bed": {
         "bed_mm": [
@@ -287,7 +287,121 @@
           ]
         ],
         "minimum_bed_edge_margin_mm": 3.2,
-        "part_to_tower_gap_mm": 121.12
+        "part_to_tower_gap_mm": 8.92,
+        "object_extrusion_bounds_xy_mm": {
+          "1": [
+            [
+              50.65,
+              3.2
+            ],
+            [
+              129.35,
+              36.8
+            ]
+          ],
+          "2": [
+            [
+              127.0,
+              150.0
+            ],
+            [
+              171.0,
+              173.99
+            ]
+          ]
+        },
+        "artifact_to_tally_gap_mm": 113.2,
+        "tally_to_tower_gap_mm": 8.92,
+        "tally_flush_filament_mm_by_change": [
+          {
+            "slot": 2,
+            "filament_mm": 69.9
+          },
+          {
+            "slot": 1,
+            "filament_mm": 71.77
+          },
+          {
+            "slot": 2,
+            "filament_mm": 72.74
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 2,
+            "filament_mm": 36.52
+          },
+          {
+            "slot": 1,
+            "filament_mm": 36.52
+          }
+        ]
       },
       "warnings": "",
       "material_volumes": 2,

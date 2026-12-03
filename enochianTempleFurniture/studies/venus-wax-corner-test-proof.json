@@ -1,0 +1,152 @@
+{
+  "project_sha256": "3fd79f1783f27a24c4657fea1ed0621bcca72550eee37c95000d250ddd0778d3",
+  "printer": "Bambu Lab A1 mini",
+  "layer_mm": 0.2,
+  "slicer_version": "02.08.02.61",
+  "layers": 24,
+  "minutes": 29,
+  "grams_by_slot": [
+    4.81,
+    2.48
+  ],
+  "filament_changes": 1,
+  "objects": [
+    "Venus corner test",
+    "Holy Table tally"
+  ],
+  "warning": "It seems object Venus corner test has floating cantilever. Please re-orient the object or enable support generation.",
+  "bed": {
+    "bed_mm": [
+      180,
+      180
+    ],
+    "print_extrusion_bounds_xy_mm": [
+      [
+        132.83,
+        116.84
+      ],
+      [
+        159.8,
+        143.32
+      ]
+    ],
+    "tower_extrusion_bounds_xy_mm": [
+      [
+        36.92,
+        146.92
+      ],
+      [
+        114.08,
+        156.83
+      ]
+    ],
+    "minimum_bed_edge_margin_mm": 6.01,
+    "part_to_tower_gap_mm": 12.92,
+    "object_extrusion_bounds_xy_mm": {
+      "2": [
+        [
+          127.0,
+          150.0
+        ],
+        [
+          171.0,
+          173.99
+        ]
+      ],
+      "1": [
+        [
+          132.83,
+          116.84
+        ],
+        [
+          159.8,
+          143.32
+        ]
+      ]
+    },
+    "artifact_to_tally_gap_mm": 6.68,
+    "tally_to_tower_gap_mm": 12.92,
+    "tally_flush_filament_mm_by_change": [
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      }
+    ]
+  },
+  "source": "Roman wax, engraved Enochian gold",
+  "source_sha256": "7db9abc9645830e9dcd6ec90a9016346e256f01a52c42ee7968023579f0bee45",
+  "source_cut_min_xy_mm": [
+    112.837,
+    112.837
+  ],
+  "parts": {
+    "gold": {
+      "vertices": 517,
+      "triangles": 1030,
+      "volume_mm3": 1888.8,
+      "unpaired_edges": 0,
+      "misoriented_edges": 0,
+      "degenerate_triangles": 0,
+      "bounds_mm": [
+        [
+          112.837,
+          112.837,
+          1.4
+        ],
+        [
+          137.6,
+          137.6,
+          4.8
+        ]
+      ]
+    },
+    "wax": {
+      "vertices": 308,
+      "triangles": 612,
+      "volume_mm3": 615.45,
+      "unpaired_edges": 0,
+      "misoriented_edges": 0,
+      "degenerate_triangles": 0,
+      "bounds_mm": [
+        [
+          112.837,
+          112.837,
+          0.0
+        ],
+        [
+          139.174,
+          139.373,
+          1.4
+        ]
+      ]
+    },
+    "removable_comb": {
+      "vertices": 292,
+      "triangles": 580,
+      "volume_mm3": 168.14,
+      "unpaired_edges": 0,
+      "misoriented_edges": 0,
+      "degenerate_triangles": 0,
+      "bounds_mm": [
+        [
+          116.456,
+          113.012,
+          0.0
+        ],
+        [
+          139.8,
+          139.0,
+          1.2
+        ]
+      ]
+    }
+  },
+  "complete_source_comb": true,
+  "tip_last_support_layer_mm": 1.2,
+  "tip_empty_layer_mm": 1.4,
+  "tip_first_gold_layer_mm": 1.6,
+  "tip_bridge_or_overhang_moves": 21,
+  "whole_underface_within_mm_of_permanent_wax_or_comb_tooth": 2,
+  "minimum_comb_lateral_clearance_mm": 0.9,
+  "unsupported_face_area_mm2_after_comb_removed": 179.1
+}

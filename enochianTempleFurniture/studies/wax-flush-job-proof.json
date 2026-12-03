@@ -1,432 +1,64 @@
 {
-  "project_sha256": "8d08c3adee6162a567ed9e37657ef127ba43a0bb281841dc57e83098b0f80d19",
-  "sliced_gcode_sha256": "e68ed7ff786fb3abc6327b69eccfc2dc827b124522b677e972c7cf371ed764f1",
-  "slicer": "BambuStudio 02.08.02.61",
+  "project_sha256": "537bd7a597d0d1a8b4cb4007e9a139367e310efd07a19b4805e4ae2680d7c873",
+  "gcode_sha256": "0644befb6655f73187151499dbf2bac63573b1c671fbf0c40788b7c1c0f269e0",
   "printer": "Bambu Lab A1 mini",
   "nozzle_mm": 0.4,
   "layer_height_mm": 0.2,
-  "bed_type": "Textured PEI Plate",
-  "tool_change_system": "AMS lite",
-  "build_items": 1,
-  "plates": 1,
-  "placed_assemblies": 1,
-  "parts": [
+  "material_parts": [
     {
-      "slot": 1,
-      "name": "Smooth gold plate",
-      "colour": "#BE883F",
-      "triangles": 10168
+      "name": "Enochian smooth gold plate",
+      "extruder": "1"
     },
     {
-      "slot": 2,
-      "name": "Engraved oxblood wax casing",
-      "colour": "#912937",
-      "triangles": 530944
+      "name": "Engraved Enochian oxblood wax",
+      "extruder": "2"
     },
     {
-      "slot": 3,
-      "name": "Flush carbon-black drawing",
-      "colour": "#262427",
-      "triangles": 8524
+      "name": "Flush Enochian carbon drawing",
+      "extruder": "3"
+    },
+    {
+      "name": "Removable corner comb (wax filament)",
+      "extruder": "2"
     }
   ],
-  "supports_enabled": false,
-  "slicer_warnings": [],
-  "single_job": {
-    "model_ids_in_gcode": 1,
-    "manual_pause_commands": 0,
-    "ams_selections_including_initial_load": 22,
-    "ironing_by_ams_slot": {},
-    "material_wall_samples": 18,
-    "largest_bead_edge_gap_at_sampled_walls_mm": 0.0,
-    "wall_section_heights_mm": [
-      2.2,
-      3.2,
-      4.2
-    ],
-    "wall_section_y_mm": [
-      28.0,
-      70.0,
-      112.0
-    ],
-    "buried_keys_from_extrusions": [
-      {
-        "xy_mm": [
-          25.0,
-          25.0
-        ],
-        "width_at_1.8_mm": 4.0,
-        "width_at_3.0_mm": 5.57
-      },
-      {
-        "xy_mm": [
-          36.0,
-          95.0
-        ],
-        "width_at_1.8_mm": 4.0,
-        "width_at_3.0_mm": 5.57
-      },
-      {
-        "xy_mm": [
-          74.0,
-          60.0
-        ],
-        "width_at_1.8_mm": 4.0,
-        "width_at_3.0_mm": 5.57
-      },
-      {
-        "xy_mm": [
-          112.0,
-          39.0
-        ],
-        "width_at_1.8_mm": 4.0,
-        "width_at_3.0_mm": 5.57
-      }
-    ],
-    "automatic_changes_between_slots": 21,
-    "deposited_layers": 43,
-    "multicolour_layers": 17,
-    "layers_using_all_three_slots": 4,
-    "base_layers_entirely_wax": 7
-  },
-  "estimated_duration_seconds": 16225,
-  "estimated_filament_grams_including_purge": [
-    24.38,
-    67.4,
-    1.17
+  "wax_envelope_mm": [
+    140,
+    140
   ],
-  "wax_drape_probes": [
-    {
-      "toe_xy": [
-        95.686,
-        105.69
-      ],
-      "crest_xy": [
-        92.937,
-        105.781
-      ],
-      "model_heights_mm": [
-        5.214,
-        6.999
-      ],
-      "deposited_heights_mm": [
-        5.2,
-        7.0
-      ],
-      "deposited_difference_mm": 1.8
-    },
-    {
-      "toe_xy": [
-        103.25,
-        111.629
-      ],
-      "crest_xy": [
-        102.475,
-        114.267
-      ],
-      "model_heights_mm": [
-        5.32,
-        7.616
-      ],
-      "deposited_heights_mm": [
-        5.4,
-        7.6
-      ],
-      "deposited_difference_mm": 2.2
-    },
-    {
-      "toe_xy": [
-        115.636,
-        106.591
-      ],
-      "crest_xy": [
-        118.329,
-        107.147
-      ],
-      "model_heights_mm": [
-        5.34,
-        7.617
-      ],
-      "deposited_heights_mm": [
-        5.4,
-        7.4
-      ],
-      "deposited_difference_mm": 2.0
-    },
-    {
-      "toe_xy": [
-        98.64,
-        124.576
-      ],
-      "crest_xy": [
-        95.898,
-        124.364
-      ],
-      "model_heights_mm": [
-        5.246,
-        7.454
-      ],
-      "deposited_heights_mm": [
-        5.2,
-        7.4
-      ],
-      "deposited_difference_mm": 2.2
-    },
-    {
-      "toe_xy": [
-        110.209,
-        121.838
-      ],
-      "crest_xy": [
-        109.139,
-        124.372
-      ],
-      "model_heights_mm": [
-        5.316,
-        6.848
-      ],
-      "deposited_heights_mm": [
-        5.4,
-        6.8
-      ],
-      "deposited_difference_mm": 1.4
-    },
-    {
-      "toe_xy": [
-        101.33,
-        136.599
-      ],
-      "crest_xy": [
-        100.504,
-        139.222
-      ],
-      "model_heights_mm": [
-        5.118,
-        7.067
-      ],
-      "deposited_heights_mm": [
-        5.2,
-        7.0
-      ],
-      "deposited_difference_mm": 1.8
-    }
-  ],
-  "wax_engraving_sections": {
-    "grid": {
-      "shoulder_well_shoulder_xy_mm": [
-        [
-          55.199,
-          80.679
-        ],
-        [
-          55.85,
-          82.25
-        ],
-        [
-          56.501,
-          83.821
-        ]
-      ],
-      "exported_heights_mm": [
-        7.235,
-        5.763,
-        7.283
-      ],
-      "deposited_heights_mm": [
-        7.2,
-        5.8,
-        7.2
-      ]
-    },
-    "mark": {
-      "shoulder_well_shoulder_xy_mm": [
-        [
-          28.908,
-          68.508
-        ],
-        [
-          30.11,
-          69.71
-        ],
-        [
-          31.312,
-          70.912
-        ]
-      ],
-      "exported_heights_mm": [
-        7.184,
-        5.911,
-        7.314
-      ],
-      "deposited_heights_mm": [
-        7.2,
-        6.0,
-        7.2
-      ]
-    },
-    "letter": {
-      "shoulder_well_shoulder_xy_mm": [
-        [
-          12.281,
-          86.619
-        ],
-        [
-          11.63,
-          88.19
-        ],
-        [
-          10.979,
-          89.761
-        ]
-      ],
-      "exported_heights_mm": [
-        7.317,
-        5.831,
-        7.085
-      ],
-      "deposited_heights_mm": [
-        7.4,
-        5.8,
-        7.2
-      ]
-    },
-    "number": {
-      "shoulder_well_shoulder_xy_mm": [
-        [
-          82.589,
-          113.679
-        ],
-        [
-          83.24,
-          115.25
-        ],
-        [
-          83.891,
-          116.821
-        ]
-      ],
-      "exported_heights_mm": [
-        6.918,
-        5.49,
-        6.994
-      ],
-      "deposited_heights_mm": [
-        7.0,
-        5.6,
-        7.0
-      ]
-    }
-  },
-  "metal_finish": {
-    "art_source_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
-    "flat_gold_field_z_mm": 4.8,
-    "extra_field_relief_mm": 0.0,
-    "engraving_floor_or_inlay_base_z_mm": 4.0,
-    "mark_area_mm2": 506.607,
-    "visible_metal_mm2": 2184.534,
-    "symmetric_difference_from_clipped_source_mm2": 3e-06,
-    "flat_field_slice": {
-      "expected_z_mm": 4.8,
-      "samples": 31168,
-      "sample_grid_mm": 0.2,
-      "boundary_margin_mm": 0.32,
-      "at_expected_layer_percent": 99.66
-    },
-    "inscription_slice": {
-      "expected_z_mm": 4.8,
-      "samples": 7541,
-      "sample_grid_mm": 0.2,
-      "boundary_margin_mm": 0.19,
-      "at_expected_layer_percent": 98.24
-    },
-    "inscription_by_source_group": {
-      "grid": {
-        "expected_z_mm": 4.8,
-        "samples": 4719,
-        "sample_grid_mm": 0.2,
-        "boundary_margin_mm": 0.14,
-        "at_expected_layer_percent": 99.55
-      },
-      "mark": {
-        "expected_z_mm": 4.8,
-        "samples": 1323,
-        "sample_grid_mm": 0.2,
-        "boundary_margin_mm": 0.14,
-        "at_expected_layer_percent": 99.55
-      },
-      "letter": {
-        "expected_z_mm": 4.8,
-        "samples": 2114,
-        "sample_grid_mm": 0.2,
-        "boundary_margin_mm": 0.14,
-        "at_expected_layer_percent": 94.89
-      },
-      "number": {
-        "expected_z_mm": 4.8,
-        "samples": 681,
-        "sample_grid_mm": 0.2,
-        "boundary_margin_mm": 0.14,
-        "at_expected_layer_percent": 97.65
-      }
-    },
-    "inlay_top_z_mm": 4.8,
-    "resolved_0.4mm_wide_artwork_islands": 55,
-    "tested_0.4mm_wide_artwork_islands": 55,
-    "sub_nozzle_edge_fragments": [
-      {
-        "source_group": "letter",
-        "area_mm2": 0.04733,
-        "bounds_xy_mm": [
-          18.1757,
-          71.8861,
-          18.6474,
-          72.119
-        ],
-        "distance_from_wax_edge_mm": 0.0,
-        "top_bead_coverage_percent": 0.0
-      },
-      {
-        "source_group": "grid",
-        "area_mm2": 0.003,
-        "bounds_xy_mm": [
-          23.0,
-          110.88,
-          23.022,
-          111.1473
-        ],
-        "distance_from_wax_edge_mm": 0.0,
-        "top_bead_coverage_percent": 0.0
-      },
-      {
-        "source_group": "grid",
-        "area_mm2": 0.58232,
-        "bounds_xy_mm": [
-          43.7162,
-          81.887,
-          47.17,
-          82.1372
-        ],
-        "distance_from_wax_edge_mm": 0.0,
-        "top_bead_coverage_percent": 89.03
-      },
-      {
-        "source_group": "letter",
-        "area_mm2": 0.14757,
-        "bounds_xy_mm": [
-          114.9944,
-          114.1687,
-          115.59,
-          114.834
-        ],
-        "distance_from_wax_edge_mm": 0.0,
-        "top_bead_coverage_percent": 62.23
-      }
+  "core_bounds_mm": [
+    [
+      2.4,
+      2.4,
+      1.4
     ],
-    "top_surface_pattern": "monotonicline",
-    "top_surface_speed_mm_s": 35.0
+    [
+      137.6,
+      137.6,
+      4.8
+    ]
+  ],
+  "corner": {
+    "plan_setback_mm": 2.4,
+    "underside_clearance_mm": 1.4,
+    "comb_last_layer_z_mm": 1.2,
+    "empty_layer_at_tip_z_mm": 1.4,
+    "first_gold_layer_z_mm": 1.6,
+    "bridge_or_overhang_moves_at_tip": 21,
+    "check_area": "5 mm square immediately inside the exposed gold point"
   },
-  "xy_origin": "front view, lower left, mm",
-  "surface_measurement": "Highest deposited model bead at each sample. Paths rasterized at 20 samples/mm with commanded widths. Local median over a 0.36 mm diameter disc.",
+  "colour_slots": [
+    "#BE883F",
+    "#912937",
+    "#262427"
+  ],
+  "sliced_objects": [
+    "Venus | Enochian wax over Enochian gold | Flush colour",
+    "Holy Table tally"
+  ],
+  "flush_into_object": "Holy Table tally",
+  "native_prime_tower": true,
+  "measured_filament_diverted_to_tally_mm": 620.84,
   "bed_fit": {
     "bed_mm": [
       180,
@@ -438,8 +70,8 @@
         3.99
       ],
       [
-        160.12,
-        144.03
+        160.0,
+        144.01
       ]
     ],
     "tower_extrusion_bounds_xy_mm": [
@@ -453,7 +85,126 @@
       ]
     ],
     "minimum_bed_edge_margin_mm": 3.99,
-    "part_to_tower_gap_mm": 2.89
+    "part_to_tower_gap_mm": 2.91,
+    "object_extrusion_bounds_xy_mm": {
+      "2": [
+        [
+          127.0,
+          150.0
+        ],
+        [
+          171.0,
+          173.99
+        ]
+      ],
+      "1": [
+        [
+          19.99,
+          3.99
+        ],
+        [
+          160.0,
+          144.01
+        ]
+      ]
+    },
+    "artifact_to_tally_gap_mm": 5.99,
+    "tally_to_tower_gap_mm": 12.92,
+    "tally_flush_filament_mm_by_change": [
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 3,
+        "filament_mm": 0.0
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 0.0
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 3,
+        "filament_mm": 0.0
+      },
+      {
+        "slot": 1,
+        "filament_mm": 36.52
+      },
+      {
+        "slot": 2,
+        "filament_mm": 0.0
+      }
+    ]
   },
-  "physical_print": "Awaiting a bench print."
+  "automatic_changes": 21,
+  "estimated_duration_seconds": 18597,
+  "estimated_grams_by_slot": [
+    26.58,
+    70.36,
+    4.9
+  ],
+  "slicer_warnings": "It seems object Venus | Enochian wax over Enochian gold | Flush colour has floating cantilever. Please re-orient the object or enable support generation.",
+  "physical_proof": "Revised corner has not been bench printed.",
+  "slicer": "BambuStudio 02.08.02.61"
 }
