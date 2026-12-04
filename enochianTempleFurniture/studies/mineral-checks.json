@@ -151,8 +151,8 @@
   ],
   "serialized_meshes_validated": 4,
   "art_sha256": "87573a8178b03fb9fdb243d5b7f8fe468ec4111788259ed3b023c1915cbd9866",
-  "bytes": 517325,
-  "sha256": "683accb4fa8b77256ddab08d4cb7a7f101f3dad8cfd593677a96d7660229bf33",
+  "bytes": 517842,
+  "sha256": "0c2da97c6e1ebcb6435468fb7b0c33f12c9aa03a5d67f5e6a446157dc59bc4f7",
   "slicer": {
     "printer": "Bambu Lab A1 mini",
     "material_system": "AMS lite",
@@ -187,31 +187,31 @@
         15.2
       ]
     },
-    "minutes": 220,
+    "minutes": 223,
     "filaments": [
       {
         "filament_id": "GFL99",
         "id": 1,
-        "main_used_g": 42.232078552246094,
-        "total_used_g": 43.556236267089844
+        "main_used_g": 42.233890533447266,
+        "total_used_g": 44.40055465698242
       },
       {
         "filament_id": "GFL99",
         "id": 2,
         "main_used_g": 21.1800479888916,
-        "total_used_g": 22.13149070739746
+        "total_used_g": 22.928190231323242
       },
       {
         "filament_id": "GFL99",
         "id": 3,
-        "main_used_g": 15.075156211853027,
-        "total_used_g": 15.985909461975098
+        "main_used_g": 15.758179664611816,
+        "total_used_g": 17.42606544494629
       },
       {
         "filament_id": "GFL99",
         "id": 4,
-        "main_used_g": 20.429073333740234,
-        "total_used_g": 20.556964874267578
+        "main_used_g": 17.907516479492188,
+        "total_used_g": 18.26028060913086
       }
     ],
     "bed": {
@@ -231,25 +231,25 @@
       ],
       "tower_extrusion_bounds_xy_mm": [
         [
-          36.92,
-          146.92
+          1.61,
+          148.15
         ],
         [
-          114.08,
-          157.65
+          127.11,
+          161.65
         ]
       ],
-      "minimum_bed_edge_margin_mm": 3.99,
-      "part_to_tower_gap_mm": 2.91,
+      "minimum_bed_edge_margin_mm": 1.61,
+      "part_to_tower_gap_mm": 4.14,
       "object_extrusion_bounds_xy_mm": {
         "2": [
           [
             127.0,
-            150.0
+            149.5
           ],
           [
             171.0,
-            173.99
+            173.49
           ]
         ],
         "1": [
@@ -263,22 +263,362 @@
           ]
         ]
       },
-      "artifact_to_tally_gap_mm": 5.99,
-      "tally_to_tower_gap_mm": 12.92,
-      "tally_flush_filament_mm_by_change": [
-        {
-          "slot": 2,
-          "filament_mm": 36.52
-        },
-        {
-          "slot": 3,
-          "filament_mm": 36.52
-        },
-        {
-          "slot": 4,
-          "filament_mm": 36.52
-        }
-      ]
+      "artifact_to_tally_gap_mm": 5.49,
+      "tally_to_tower_gap_mm": 0.0,
+      "native_stem_to_head_joint": {
+        "layers": [
+          {
+            "z_mm": 0.2,
+            "seam_length_mm": 6.62,
+            "smallest_bead_overlap_mm": 0.105,
+            "largest_bead_overlap_mm": 0.105
+          },
+          {
+            "z_mm": 0.4,
+            "seam_length_mm": 6.24,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 0.6,
+            "seam_length_mm": 6.4,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 0.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 1.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 1.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 1.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 1.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 1.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 2.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 2.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 2.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 2.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 2.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 3.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 3.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 3.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 3.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 3.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 4.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 4.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 4.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 4.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 4.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 5.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 5.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 5.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 5.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 5.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 6.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 6.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 6.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 6.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 6.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 7.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 7.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 7.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 7.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 7.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 8.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 8.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 8.4,
+            "seam_length_mm": 5.04,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 8.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 8.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 9.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 9.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 9.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 9.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 9.8,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 10.0,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 10.2,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 10.4,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 10.6,
+            "seam_length_mm": 6.79,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 10.8,
+            "seam_length_mm": 6.73,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 11.0,
+            "seam_length_mm": 6.63,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 11.2,
+            "seam_length_mm": 6.53,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 11.4,
+            "seam_length_mm": 6.42,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          },
+          {
+            "z_mm": 11.6,
+            "seam_length_mm": 6.32,
+            "smallest_bead_overlap_mm": 0.106,
+            "largest_bead_overlap_mm": 0.106
+          }
+        ],
+        "layers_above_first": 57,
+        "joined_area_mm2": 77.93
+      }
     }
   }
 }

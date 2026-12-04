@@ -136,6 +136,20 @@ function renderStudies(){
   const shelf=studies.filter((study,index)=>!study.family||studies.findIndex(item=>item.family===study.family)===index);
   $('#study-cards').innerHTML=shelf.map(s=>'<button class="study-card" type="button" data-study="'+escape(s.id)+'"><span class="study-media"><img loading="lazy" src="'+escape(s.image)+'" alt="'+escape(s.title)+' concept rendering"></span><h3>'+escape(s.title)+'<span aria-hidden="true">↗</span></h3><p>'+escape(s.short)+'</p></button>').join('');
 }
+async function showWaxEstimate(element, proofPath){
+  element.dataset.proof=proofPath;
+  element.textContent='';
+  try{
+    const response=await fetch(proofPath);
+    if(!response.ok)return;
+    const proof=await response.json();
+    if(element.dataset.proof!==proofPath||!Number.isFinite(proof.estimated_duration_seconds)||!Number.isInteger(proof.automatic_changes))return;
+    const minutes=Math.round(proof.estimated_duration_seconds/60);
+    element.textContent='A1 mini estimate · '+Math.floor(minutes/60)+' h '+String(minutes%60).padStart(2,'0')+' min · '+proof.automatic_changes+' automatic AMS changes';
+  }catch{
+    // The project download is still available if the separate slice report cannot load.
+  }
+}
 function showStudy(id,initialView='Face'){
   let edition=id.endsWith('-flush')?'flush':'engraved';
   if(edition==='flush')id=id.slice(0,-6);
@@ -151,7 +165,7 @@ function showStudy(id,initialView='Face'){
   const lightButton=wax?'<button type="button" data-light-view aria-pressed="false">Move the light</button>':'';
   const gallery=shots.length?'<div class="study-views">'+shots.map((shot,i)=>'<button type="button" data-shot="'+i+'" aria-pressed="'+String(shot===first)+'">'+escape(shot.label)+'</button>').join('')+travelButton+lightButton+'</div><div class="shot-caption" role="status">'+escape(first.caption)+'</div>':'';
   const surface=wax?'<div class="wax-light" hidden><canvas width="648" height="480" aria-label="Simulated raking light across the actual wax and gold surfaces"></canvas><div class="travel-control"><label for="wax-azimuth">Light direction</label><output for="wax-azimuth">Loading surface…</output><input id="wax-azimuth" type="range" min="0" max="360" step="3" value="225"></div></div>':'';
-  const coreComparison=shots.some(shot=>shot.compareFace)?'<div class="core-compare" hidden><div class="core-images"><img class="covered-face" alt="Roman wax over the Enochian metal"><img class="bare-core" alt="The complete Enochian core with the wax hidden"><span aria-hidden="true"></span></div><div class="travel-control"><label for="core-reveal">Reveal the gold core</label><output for="core-reveal">100%</output><input type="range" id="core-reveal" min="0" max="100" value="100"></div></div>':'';
+  const coreComparison=shots.some(shot=>shot.compareFace)?'<div class="core-compare" hidden><div class="core-images"><img class="covered-face" alt="Finished casting with the wax visible"><img class="bare-core" alt="Gold surfaces and exposed lettering with the wax body hidden"><span aria-hidden="true"></span></div><div class="travel-control"><label for="core-reveal">Show the gold surfaces</label><output for="core-reveal">100%</output><input type="range" id="core-reveal" min="0" max="100" value="100"></div></div>':'';
   const printProject=wax?'<section class="wax-project" aria-label="Selected print project"><div><strong class="edition-description"></strong><div class="project-spools"><span><i class="spool gold"></i>1 · Gold</span><span><i class="spool wine"></i>2 · Oxblood</span><span class="ink-slot" hidden><i class="spool ink"></i>3 · Carbon black</span></div><small class="wax-estimate"></small></div><a download class="dark-btn" id="wax-download"></a></section>':'';
   const travel=moving?'<div class="travel" id="travel" hidden><div class="slide-bed" role="img" aria-label="Copper Enochian leaf uncovering the corresponding Roman reading on the fixed jade panel"><img src="studies/register-plan-frame.webp" alt=""><img id="moving-leaf" src="studies/register-plan-leaf.webp" alt=""><img src="studies/register-plan-rails.webp" alt=""></div><div class="travel-control"><label for="leaf-travel">Slide the Enochian leaf</label><output for="leaf-travel" id="travel-value"></output><input id="leaf-travel" type="range" min="0" max="142" value="0" step="1"><div class="study-drill"><button type="button" id="reveal-column">Reveal one column</button><button type="button" id="cover-key">Cover the Roman key</button></div></div></div>':'';
   const galleryImage=wax&&edition==='flush'?first.flushImage:s.image;
@@ -164,7 +178,7 @@ function showStudy(id,initialView='Face'){
       comparison.style.setProperty('--uncovered',input.value+'%');
       $('.core-images span',comparison).hidden=input.value==='0'||input.value==='100';
       $('output',comparison).textContent=input.value+'%';
-      input.setAttribute('aria-valuetext',input.value+' percent of the image showing the gold core');
+      input.setAttribute('aria-valuetext',input.value+' percent of the image showing the gold surfaces');
     };
     input.oninput();
   }
@@ -214,7 +228,7 @@ function showStudy(id,initialView='Face'){
       $$('[data-edition]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.edition===key)));
       $('.edition-description').textContent=chosen.detail;
       $('.ink-slot').hidden=key!=='flush';
-      $('.wax-estimate').textContent=chosen.estimate??'';
+      showWaxEstimate($('.wax-estimate'),chosen.check);
       $('#wax-download').href=chosen.project;
       $('#wax-download').download=chosen.filename??chosen.project.split('/').pop();
       $('#wax-download').textContent=chosen.download;

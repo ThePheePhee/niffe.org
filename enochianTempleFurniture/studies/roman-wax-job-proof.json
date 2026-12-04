@@ -1,21 +1,17 @@
 {
-  "project_sha256": "fac96634350be834fc4118b72e2fc1ca2fa86b44cc4aaff17e325527a0708c6c",
-  "gcode_sha256": "234e724b00aeb4f098ca6c7e93da1b3cdfb8705afe37ca4b8ee37a2e393e53b4",
+  "project_sha256": "853948ed766c47ff3767bd5edefb8d0dc58ec111ccd44a663ad2e78502bb799f",
+  "gcode_sha256": "c82229a2b351fe6a25b04f4ba3a00b7f6c041fe9b020964e1f653887d6e4b0c7",
   "printer": "Bambu Lab A1 mini",
   "nozzle_mm": 0.4,
   "layer_height_mm": 0.2,
   "material_parts": [
     {
-      "name": "Enochian smooth gold plate",
+      "name": "Exposed Enochian gold surfaces",
       "extruder": "1",
       "ironing_type": "top"
     },
     {
-      "name": "Engraved Roman oxblood wax",
-      "extruder": "2"
-    },
-    {
-      "name": "Removable corner comb (wax filament)",
+      "name": "Continuous Roman wax body",
       "extruder": "2"
     }
   ],
@@ -25,8 +21,8 @@
   ],
   "core_bounds_mm": [
     [
-      2.4,
-      2.4,
+      10.219,
+      22.418,
       1.4
     ],
     [
@@ -38,12 +34,64 @@
   "corner": {
     "plan_setback_mm": 2.4,
     "underside_clearance_mm": 1.4,
-    "comb_last_layer_z_mm": 1.2,
+    "support_interface_last_z_mm": 1.2,
+    "support_contact_air_gap_mm": 0.2,
     "empty_layer_at_tip_z_mm": 1.4,
     "first_gold_layer_z_mm": 1.6,
-    "bridge_or_overhang_moves_at_tip": 21,
-    "check_area": "5 mm square immediately inside the exposed gold point"
+    "bridge_or_overhang_moves_at_tip": 25,
+    "native_support_layers_mm": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0,
+      1.2
+    ],
+    "native_interface_trace_coverage_percent": 60.7,
+    "unsupported_face_area_after_removal_mm2": 179.101,
+    "max_distance_to_support_bead_or_wax_mm": 0.53,
+    "check_area": "Complete exposed underside, plus a 5 mm square at the metal point."
   },
+  "covered_face": {
+    "opaque_wax_over_plate_mm2": 16227.723,
+    "sections": [
+      {
+        "z_mm": 2.117,
+        "missing_wax_mm2": 0.0,
+        "gold_or_ink_below_opaque_wax_mm2": 0.0
+      },
+      {
+        "z_mm": 2.917,
+        "missing_wax_mm2": 0.00025,
+        "gold_or_ink_below_opaque_wax_mm2": 0.00025
+      },
+      {
+        "z_mm": 3.517,
+        "missing_wax_mm2": 0.00024,
+        "gold_or_ink_below_opaque_wax_mm2": 0.00015
+      },
+      {
+        "z_mm": 4.117,
+        "missing_wax_mm2": 0.00025,
+        "gold_or_ink_below_opaque_wax_mm2": 0.00014
+      },
+      {
+        "z_mm": 4.517,
+        "missing_wax_mm2": 0.00038,
+        "gold_or_ink_below_opaque_wax_mm2": 0.00025
+      }
+    ],
+    "description": "Sections through the exported 3MF, bounded by the wax footprint at Z 4.801 mm.",
+    "checked_metal_and_ink_segments": 44402,
+    "toolpath_depth_range_mm": [
+      2.2,
+      4.8
+    ],
+    "border_tolerance_mm": 0.5,
+    "metal_or_ink_toolpaths_inside_opaque_field": 0
+  },
+  "visible_gold_art_mm2": 439.957,
+  "covered_gold_art_mm2": 6.4e-05,
   "colour_slots": [
     "#BE883F",
     "#912937"
@@ -52,9 +100,143 @@
     "Venus | Roman wax over Enochian gold | Engraved metal",
     "Hac Vita tally"
   ],
-  "flush_into_object": "Hac Vita tally",
   "native_prime_tower": true,
-  "measured_filament_diverted_to_tally_mm": 620.84,
+  "sliced_prime_volume_per_slot_mm3": [
+    280.0,
+    280.0
+  ],
+  "native_purge_transitions": {
+    "requested_mm3_per_change": 280,
+    "rear_bulk_flush_events": 0,
+    "changes": [
+      {
+        "z_mm": 1.6,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 1.8,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 2.0,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 2.2,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 2.4,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 2.6,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 2.8,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 3.0,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 3.2,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 3.4,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 3.6,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 3.8,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 4.0,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 4.2,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 4.4,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 4.6,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 4.8,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 1,
+        "native_tower_mm3": 284.49
+      },
+      {
+        "z_mm": 4.8,
+        "rear_flush_length_mm": 0.0,
+        "native_tower_filament_mm": 118.276,
+        "to_slot": 2,
+        "native_tower_mm3": 284.49
+      }
+    ]
+  },
   "bed_fit": {
     "bed_mm": [
       180,
@@ -72,25 +254,25 @@
     ],
     "tower_extrusion_bounds_xy_mm": [
       [
-        36.92,
-        146.92
+        1.61,
+        148.15
       ],
       [
-        114.08,
-        162.08
+        127.11,
+        174.15
       ]
     ],
-    "minimum_bed_edge_margin_mm": 3.99,
-    "part_to_tower_gap_mm": 2.91,
+    "minimum_bed_edge_margin_mm": 1.61,
+    "part_to_tower_gap_mm": 4.14,
     "object_extrusion_bounds_xy_mm": {
       "2": [
         [
           127.0,
-          150.0
+          149.5
         ],
         [
           171.0,
-          173.99
+          173.49
         ]
       ],
       "1": [
@@ -104,90 +286,160 @@
         ]
       ]
     },
-    "artifact_to_tally_gap_mm": 5.99,
-    "tally_to_tower_gap_mm": 12.92,
-    "tally_flush_filament_mm_by_change": [
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 1,
-        "filament_mm": 36.52
-      },
-      {
-        "slot": 2,
-        "filament_mm": 0.0
-      }
-    ]
+    "artifact_to_tally_gap_mm": 5.49,
+    "tally_to_tower_gap_mm": 0.0,
+    "native_stem_to_head_joint": {
+      "layers": [
+        {
+          "z_mm": 0.2,
+          "seam_length_mm": 12.24,
+          "smallest_bead_overlap_mm": 0.105,
+          "largest_bead_overlap_mm": 0.105
+        },
+        {
+          "z_mm": 0.4,
+          "seam_length_mm": 10.32,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 0.6,
+          "seam_length_mm": 10.73,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 0.8,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 1.0,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 1.2,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 1.4,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 1.6,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 1.8,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 2.0,
+          "seam_length_mm": 10.17,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 2.2,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 2.4,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 2.6,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 2.8,
+          "seam_length_mm": 10.17,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 3.0,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 3.2,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 3.4,
+          "seam_length_mm": 12.67,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 3.6,
+          "seam_length_mm": 10.17,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 3.8,
+          "seam_length_mm": 12.53,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 4.0,
+          "seam_length_mm": 12.28,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 4.2,
+          "seam_length_mm": 12.02,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 4.4,
+          "seam_length_mm": 9.27,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        },
+        {
+          "z_mm": 4.6,
+          "seam_length_mm": 11.51,
+          "smallest_bead_overlap_mm": 0.106,
+          "largest_bead_overlap_mm": 0.106
+        }
+      ],
+      "layers_above_first": 22,
+      "joined_area_mm2": 54.69
+    }
   },
   "automatic_changes": 18,
-  "estimated_duration_seconds": 21749,
+  "estimated_duration_seconds": 17296,
   "estimated_grams_by_slot": [
-    34.93,
-    77.15
+    8.09,
+    86.06
   ],
-  "slicer_warnings": "It seems object Venus | Roman wax over Enochian gold | Engraved metal has floating cantilever. Please re-orient the object or enable support generation.",
+  "slicer_warnings": "",
   "physical_proof": "Revised corner has not been bench printed.",
   "slicer": "BambuStudio 02.08.02.61"
 }
