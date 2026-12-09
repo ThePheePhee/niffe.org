@@ -1,0 +1,744 @@
+import { aucklandEpoch } from './time.js';
+import { dutyAlert } from './duty-alert.js';
+
+const escapeText = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (ch) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[ch],
+  );
+
+const paths = {
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/>',
+  meal: '<path d="M5 3v6c0 3 5 3 5 0V3M7.5 3v18M18 21V3c-3 2-4 6-4 10h4"/>',
+  house: '<path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-7h4v7"/>',
+  bell: '<path d="M4 17h16c-2-2-2-4-2-7a6 6 0 0 0-12 0c0 3 0 5-2 7Zm6 3a2.5 2.5 0 0 0 4 0"/>',
+  people:
+    '<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M15 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/>',
+  paw: '<path d="M6.5 15.5c1.5-1 2.2-4 5.5-4s4 3 5.5 4c2.5 2 .8 5-1.6 4.4-2.9-.9-4.9-.9-7.8 0-2.4.6-4.1-2.4-1.6-4.4Z"/><ellipse cx="5" cy="10" rx="1.5" ry="2"/><ellipse cx="10" cy="6" rx="1.4" ry="2"/><ellipse cx="15" cy="6" rx="1.4" ry="2"/><ellipse cx="20" cy="10" rx="1.5" ry="2"/>',
+  basket: '<path d="M3 10h18l-2 10H5L3 10Zm4 0 4-7m6 7-4-7M9 13v4m6-4v4"/>',
+  alert: '<path d="m12 3 10 17H2L12 3Zm0 6v5m0 3v.1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  edit: '<path d="m14 5 5 5M4 20l5-1L21 7l-4-4L5 15l-1 5Z"/>',
+  trash: '<path d="M4 6h16M9 6V3h6v3M7 6l1 15h8l1-15M10 9v8m4-8v8"/>',
+  settings:
+    '<path d="M3 6h11m4 0h3M3 12h3m4 0h11M3 18h9m4 0h5"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>',
+};
+function icon(name) {
+  return `<svg aria-hidden="true" class="rt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths[name] || ''}</svg>`;
+}
+const h = escapeText;
+const data = (key, value) => ` data-${key}="${h(value)}"`;
+function action(label, name, options = {}) {
+  return `<button type="button" class="btn ${options.cls || ''}" data-action="${name}"${options.id == null ? '' : data('id', options.id)}${options.extra || ''}>${options.icon ? icon(options.icon) : ''}${h(label)}</button>`;
+}
+function iconAction(label, name, id, symbol) {
+  return `<button type="button" class="rt-icon-btn" aria-label="${h(label)}" title="${h(label)}" data-action="${name}"${data('id', id)}>${icon(symbol)}</button>`;
+}
+const dateFmt = (local, options) => {
+  if (!local) return '';
+  // Civil values from the server already use Pacific/Auckland. Do not shift them to the device zone.
+  const date = new Date(`${local.length === 10 ? local + 'T12:00' : local.slice(0, 16)}:00Z`);
+  return Number.isNaN(+date)
+    ? ''
+    : new Intl.DateTimeFormat('en-NZ', { timeZone: 'UTC', ...options }).format(date);
+};
+const dayLabel = (value) => dateFmt(value, { weekday: 'short', day: 'numeric', month: 'short' });
+const fullDay = (value) => dateFmt(value, { weekday: 'long', day: 'numeric', month: 'long' });
+function clock(value) {
+  return value?.includes('T') ? value.slice(11, 16) : value || '';
+}
+const when = (value) => (value ? `${dayLabel(value)} · ${clock(value)}` : '—');
+function elapsed(at, now) {
+  if (!at || !now) return '';
+  const min = Math.max(0, Math.round((aucklandEpoch(now) - aucklandEpoch(at)) / 60000));
+  if (min < 1) return 'Just now';
+  if (min < 60) return `${min} min ago`;
+  const hour = Math.floor(min / 60),
+    rem = min % 60;
+  if (hour < 24) return `${hour} h${rem ? ' ' + rem + ' min' : ''} ago`;
+  const days = Math.floor(hour / 24);
+  return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+}
+const heading = (title, kicker, actions = '') =>
+  `<header class="rt-header"><div><p class="eyebrow rt-kicker">${h(kicker)}</p><h1>${h(title)}</h1></div>${actions ? `<div class="rt-actions">${actions}</div>` : ''}</header>`;
+const section = (title, content, extra = '', cls = '') =>
+  `<section class="rt-section ${cls}"><div class="rt-section-head"><h2>${h(title)}</h2>${extra}</div>${content}</section>`;
+const empty = (text) => `<p class="rt-empty">${h(text)}</p>`;
+const field = (label, content) => `<label class="field"><span>${h(label)}</span>${content}</label>`;
+function input(name, type, value, extra = '') {
+  return `<input name="${name}" type="${type}" value="${h(value)}" ${extra}>`;
+}
+function textarea(name, value, max = 2000) {
+  return `<textarea rows="3" maxlength="${max}" name="${name}">${h(value)}</textarea>`;
+}
+const select = (name, choices, value) =>
+  `<select name="${name}">${choices.map(([k, v]) => `<option value="${h(k)}" ${k === value ? 'selected' : ''}>${h(v)}</option>`).join('')}</select>`;
+const save = (label = 'Save', second = '') =>
+  `<div class="rt-form-footer">${second}<button class="btn primary" type="submit">${h(label)}</button></div>`;
+function value(form, name) {
+  return form.elements.namedItem(name)?.value?.trim() || '';
+}
+const stateLabel = (status) => ({ in: 'In', out: 'Out', unknown: 'Unknown' })[status] || 'Unknown';
+const isUpcomingDuty = (d, state) =>
+  d.date > state.today || (d.date === state.today && (!d.time || d.time >= clock(state.now)));
+function safeLocation(location) {
+  if (!location) return '';
+  try {
+    const url = new URL(location);
+    if (['https:', 'http:'].includes(url.protocol))
+      return `<a href="${h(url.href)}" target="_blank" rel="noopener noreferrer">${h(location)}</a>`;
+  } catch {}
+  return h(location);
+}
+
+let calendarFilter = 'upcoming',
+  noticeFilter = 'current',
+  currentUser;
+function gapsBox(gaps, editable) {
+  if (!gaps?.length) return '';
+  const count = gaps.reduce((count, d) => count + d.missing.length, 0),
+    first = gaps[0];
+  const details = (d) =>
+    [dayLabel(d.date), d.time, d.name, d.missing.join(', ')].filter(Boolean).map(h).join(' · ');
+  const more =
+    !editable && gaps.length > 1
+      ? `<details class="rt-gap-list"><summary>More open duties</summary><ul>${gaps
+          .slice(1)
+          .map((d) => `<li>${details(d)}</li>`)
+          .join('')}</ul></details>`
+      : '';
+  const controls = editable
+    ? `<div class="rt-gap-controls">${action('View gaps', 'gaps', { cls: 'rt-quiet' })}${action('Preview alert', 'gap-preview', { icon: 'bell' })}</div>`
+    : '';
+  return `<div class="rt-gap"><span class="rt-gap-symbol">${icon('alert')}</span><div><strong>${count} open ${count === 1 ? 'duty' : 'duties'}</strong><p>${details(first)}</p>${more}</div>${controls}</div>`;
+}
+
+function gapPreview(ctx) {
+  const gaps = ctx.state.gaps;
+  if (!gaps.length) return ctx.toast('All upcoming duties are assigned.');
+  const list = gaps.length > 1
+    ? field('Open duty', select('gap', gaps.map((gap) => [
+        gap.id, [dayLabel(gap.date), gap.time, gap.name].filter(Boolean).join(' · '),
+      ]), gaps[0].id))
+    : '';
+  const form = modal(
+    ctx, 'Duty alert preview',
+    list + `<div class="rt-alert-preview"><span class="rt-alert-source">${icon('bell')} Fire Kasina</span>
+      <span class="rt-alert-type">Test notification</span><p data-alert-headline></p><small data-alert-when></small></div>
+      <p class="rt-form-help" data-delivery-status role="status">${ctx.state.sample ? 'Test retreat · In-app preview only.' : 'In-app preview'}</p>
+      <div class="rt-form-footer"><button type="button" class="btn" data-device-test hidden>Send to this device</button>
+      <button class="btn primary" type="submit">View duty gaps</button></div>`,
+    () => {
+      calendarFilter = 'gaps';
+      location.hash = 'calendar/gaps';
+    },
+  );
+  let gap = gaps[0];
+  const status = form.querySelector('[data-delivery-status]');
+  const send = form.querySelector('[data-device-test]');
+  const update = () => {
+    gap = gaps.find((entry) => entry.id === form.elements.gap?.value) || gaps[0];
+    const msg = dutyAlert(gap);
+    form.querySelector('[data-alert-headline]').textContent = msg.headline;
+    form.querySelector('[data-alert-when]').textContent = msg.when;
+  };
+  form.elements.gap?.addEventListener('change', update);
+  update();
+  if (ctx.state.sample) return;
+  ctx.api('/api/push')
+    .then((device) => {
+      if (!form.isConnected) return;
+      if (!device.configured) status.textContent = 'In-app preview · Device delivery needs configuration.';
+      else if (!device.binding) status.textContent = 'Enable this device in Settings to send a test.';
+      else {
+        status.textContent = 'Send a test only to this device.';
+        send.hidden = false;
+      }
+    })
+    .catch(() => { status.textContent = 'In-app preview · Reconnect to check device delivery.'; });
+  send.addEventListener('click', async () => {
+    send.disabled = true;
+    try {
+      await ctx.api('/api/push/test', { method: 'POST', body: { duty: gap.id } });
+      status.textContent = 'Test notification queued for this device.';
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      send.disabled = false;
+    }
+  });
+}
+function mealPanel(meal, state, editable, admin) {
+  if (!meal)
+    return `<div class="rt-meal rt-meal-empty"><div class="rt-meal-label">${icon('meal')}<span>Next meal</span></div><h2>No meal scheduled</h2>${editable && admin && !state.settings?.startDate ? action('Set retreat dates', 'settings', { cls: 'rt-inset-btn' }) : ''}</div>`;
+  return `<div class="rt-meal"><div class="rt-meal-label">${icon('meal')}<span>Next meal</span></div><div class="rt-meal-main"><div><h2>${h(meal.name)}</h2><p>${h(dayLabel(meal.date))}</p></div><div class="rt-meal-time">${h(meal.time)}</div></div><div class="rt-meal-foot"><span>Cook<strong>${h(meal.cook || 'Unassigned')}</strong></span><span>Meal cleaner<strong>${h(meal.cleaner || 'Unassigned')}</strong></span>${editable ? iconAction('Edit ' + meal.name, 'duty', meal.id, 'edit') : ''}</div></div>`;
+}
+function ownPresence(state, user) {
+  const me = state.people.find((person) => person.name === user);
+  return me
+    ? `<div class="rt-your-status"><div><strong>Your status</strong><small>${h(stateLabel(me.status))}${me.note ? ' · ' + h(me.note) : ''}</small></div><div class="rt-segments" aria-label="Your presence">${['in', 'out'].map((s) => action(s === 'in' ? 'I’m in' : 'I’m out', 'self-status', { id: s, cls: me.status === s ? 'is-active' : '', extra: ` aria-pressed="${me.status === s}"` })).join('')}</div>${me.status === 'out' ? action(me.note ? 'Edit note' : 'Add note', 'presence', { id: me.name, cls: 'rt-quiet' }) : ''}</div>`
+    : '';
+}
+function presencePanel(state, user) {
+  const rows = state.people
+    .map(
+      (person) =>
+        `<li><span class="rt-initial" aria-hidden="true">${h(person.name.slice(0, 1))}</span><div class="rt-person"><strong>${h(person.name)}</strong><small>${h(person.note || (person.changedAt ? when(person.changedAt) : 'No check-in'))}${person.note && person.changedAt ? ' · ' + h(when(person.changedAt)) : ''}</small></div><span class="rt-status status-${['in', 'out'].includes(person.status) ? person.status : 'unknown'}">${h(stateLabel(person.status))}</span>${user === 'Niffe' && person.name !== user ? iconAction('Correct presence for ' + person.name, 'presence', person.name, 'edit') : ''}</li>`,
+    )
+    .join('');
+  return section('House presence', `<ul class="rt-presence">${rows}</ul>`);
+}
+function walkSummary(walk, state, editable) {
+  return `<div class="rt-walk-summary"><div class="rt-medallion">${icon('paw')}</div><div><strong>${walk ? h(elapsed(walk.at, state.now)) : 'No walk recorded'}</strong>${walk ? `<p>${h(when(walk.at))} · ${h(walk.by)}</p>` : ''}</div>${editable ? action('Log walk', 'walk-new', { cls: 'rt-inset-btn' }) : ''}</div>`;
+}
+function noticeLists(state) {
+  const current = state.notices.filter(
+    (n) => n.kind === 'announcement' && n.start <= state.now && (!n.end || n.end > state.now),
+  );
+  const scheduled = state.notices.filter((n) => n.kind === 'announcement' && n.start > state.now);
+  const history = state.notices.filter((n) => n.kind === 'announcement' && n.end && n.end <= state.now);
+  const events = state.notices
+    .filter((n) => n.kind === 'event' && (n.end || n.start) >= state.now)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  return { current, scheduled, history, events };
+}
+function noticeRow(n, editable) {
+  const isEvent = n.kind === 'event';
+  const time =
+    isEvent && n.end
+      ? `${when(n.start)} – ${n.start.slice(0, 10) === n.end.slice(0, 10) ? clock(n.end) : when(n.end)}`
+      : when(n.start);
+  return `<article class="rt-notice"><div><small>${h(time)}</small><h3>${h(n.title)}</h3>${n.details ? `<p class="rt-preserve">${h(n.details)}</p>` : ''}${n.location ? `<p>${safeLocation(n.location)}</p>` : ''}</div>${editable ? iconAction('Edit ' + n.title, 'notice', n.id, 'edit') : ''}</article>`;
+}
+function renderHouse(state, user, publicView) {
+  const edit = !publicView;
+  const next = publicView
+    ? state.nextMeal
+    : state.duties
+        .filter((d) => d.kind === 'meal' && !d.cancelled && isUpcomingDuty(d, state))
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
+  const house = publicView
+    ? state.houseCleaning
+    : state.duties.filter((d) => d.kind === 'house' && !d.cancelled && d.date === state.today);
+  const cleaners = Array.isArray(house) ? house : house ? [house] : [];
+  const ns = publicView ? { current: state.announcements, events: state.events } : noticeLists(state);
+  const selected = ns[edit ? noticeFilter : 'current'] || [];
+  const noticeTabs = edit
+    ? `<div class="rt-tabs rt-tabs-small">${[
+        ['current', 'Current'],
+        ['scheduled', 'Scheduled'],
+        ['history', 'History'],
+      ]
+        .map(([k, v]) =>
+          action(v, 'notice-filter', {
+            id: k,
+            cls: k === noticeFilter ? 'is-active' : '',
+            extra: ` aria-pressed="${k === noticeFilter}"`,
+          }),
+        )
+        .join('')}</div>`
+    : '';
+  const lastWalk = publicView ? state.lastWalk : [...state.walks].sort((a, b) => b.at.localeCompare(a.at))[0];
+  return (
+    heading(
+      publicView ? 'House display' : 'House overview',
+      fullDay(state.today),
+      edit ? action('Post announcement', 'notice-new', { icon: 'plus' }) : '',
+    ) +
+    (edit ? ownPresence(state, user) : '') +
+    `<div class="rt-house-grid"><div class="rt-stack">${mealPanel(next, state, edit, user === 'Niffe')}${gapsBox(state.gaps, edit)}${cleaners.map((d) => section('Today’s house cleaning', `<div class="rt-simple-row">${icon('house')}<strong>${h(d.cleaner || 'Unassigned')}</strong>${edit ? iconAction('Edit house cleaning', 'duty', d.id, 'edit') : ''}</div>`)).join('')}
+    ${section('Announcements', noticeTabs + (selected.length ? selected.map((n) => noticeRow(n, edit && (user === 'Niffe' || user === n.author))).join('') : empty(noticeFilter === 'history' && edit ? 'No expired announcements.' : noticeFilter === 'scheduled' && edit ? 'No scheduled announcements.' : 'No current announcements.')))}
+    ${section('Upcoming events', (ns.events || []).length ? ns.events.map((n) => noticeRow({ ...n, kind: 'event' }, edit && (user === 'Niffe' || user === n.author))).join('') : empty('No upcoming events.'), edit ? action('Add event', 'event-new', { cls: 'rt-quiet', icon: 'plus' }) : '')}</div><div class="rt-stack">${presencePanel(state, publicView ? null : user)}${section('Raboon’s last walk', walkSummary(lastWalk, state, edit))}</div></div>`
+  );
+}
+
+function dutyRow(d, ctx) {
+  const assignees =
+    d.kind === 'meal'
+      ? [
+          ['Cook', d.cook],
+          ['Meal cleaner', d.cleaner],
+        ]
+      : [['House cleaner', d.cleaner]];
+  return `<article class="rt-agenda-row${d.cancelled ? ' is-cancelled' : ''}"><div class="rt-time">${d.time ? h(d.time) : icon('house')}</div><div class="rt-agenda-detail"><h3>${h(d.name)}${d.cancelled ? ' <span class="rt-tag">Cancelled</span>' : ''}</h3>${!d.cancelled ? `<div class="rt-assignees">${assignees.map(([label, name]) => `<span>${h(label)} <strong class="${!name ? 'rt-open' : ''}">${h(name || 'Unassigned')}</strong></span>`).join('')}</div>` : ''}${d.notes ? `<p>${h(d.notes)}</p>` : ''}
+    ${!d.cancelled && d.kind === 'meal' && d.cook === ctx.user ? action('Cooking reminder', 'cook-reminder', { id: d.id, cls: 'rt-quiet', icon: 'bell' }) : ''}</div>${iconAction('Edit ' + d.name, 'duty', d.id, 'edit')}</article>`;
+}
+function agendaRow(entry, ctx) {
+  if (entry.d) return dutyRow(entry.d, ctx);
+  const event = entry.n;
+  const edit = ctx.user === 'Niffe' || event.author === ctx.user;
+  return `<article class="rt-agenda-row"><div class="rt-time">${h(entry.time)}</div><div class="rt-agenda-detail"><h3>${h(event.title)}</h3>${event.end ? `<small>Until ${h(when(event.end))}</small>` : ''}${event.details ? `<p class="rt-preserve">${h(event.details)}</p>` : ''}${event.location ? `<p>${safeLocation(event.location)}</p>` : ''}</div>${edit ? iconAction('Edit ' + event.title, 'notice', event.id, 'edit') : ''}</article>`;
+}
+function calendar(state, ctx) {
+  let duties = state.duties,
+    events = state.notices.filter((n) => n.kind === 'event');
+  if (calendarFilter === 'gaps') {
+    const ids = new Set(state.gaps.map((d) => d.id));
+    duties = duties.filter((d) => ids.has(d.id));
+    events = [];
+  }
+  if (calendarFilter === 'upcoming') {
+    duties = duties.filter((d) => d.date >= state.today);
+    events = events.filter((n) => (n.end || n.start).slice(0, 10) >= state.today);
+  }
+  const entries = [
+    ...duties.map((d) => ({ date: d.date, time: d.time || '', d })),
+    ...events.map((n) => ({ date: n.start.slice(0, 10), time: clock(n.start), n })),
+  ].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const days = new Map();
+  for (const e of entries) {
+    if (!days.has(e.date)) days.set(e.date, []);
+    days.get(e.date).push(e);
+  }
+  const filters = [
+    ['upcoming', 'From today'],
+    ['gaps', 'Duty gaps'],
+    ['all', 'All dates'],
+  ];
+  const tabs = filters
+    .map(([k, v]) =>
+      action(v, 'calendar-filter', {
+        id: k,
+        cls: k === calendarFilter ? 'is-active' : '',
+        extra: ` aria-pressed="${k === calendarFilter}"`,
+      }),
+    )
+    .join('');
+  const agenda = [...days]
+    .map(([date, rows]) => section(fullDay(date), rows.map((e) => agendaRow(e, ctx)).join(''), '', 'rt-day'))
+    .join('');
+  const setup =
+    ctx.user === 'Niffe' && !state.settings.startDate
+      ? action('Set retreat dates', 'settings', { cls: 'rt-quiet' })
+      : '';
+  return (
+    heading(
+      'Calendar',
+      'Retreat agenda',
+      action('Add event', 'event-new', { icon: 'plus', cls: 'primary' }),
+    ) +
+    `<nav class="rt-tabs" aria-label="Calendar filter">${tabs}</nav>` +
+    (agenda ||
+      section(
+        'Agenda',
+        empty(calendarFilter === 'gaps' ? 'No upcoming duty gaps.' : 'No scheduled entries.') + setup,
+      ))
+  );
+}
+function shopping(state) {
+  const { items } = state.shopping;
+  const rows = items
+    .map(
+      (x) =>
+        `<li class="rt-list-row"><button type="button" class="rt-check-btn" data-action="item-toggle"${data('id', x.id)} aria-label="${h((x.acquired ? 'Mark as needed: ' : 'Mark acquired: ') + x.name)}" aria-pressed="${!!x.acquired}"><span class="rt-check ${x.acquired ? 'checked' : ''}">${x.acquired ? icon('check') : ''}</span></button><div class="rt-list-copy ${x.acquired ? 'is-done' : ''}"><strong>${h(x.name)}</strong>${x.quantity ? `<small>${h(x.quantity)}</small>` : ''}</div>${iconAction('Edit ' + x.name, 'item', x.id, 'edit')}</li>`,
+    )
+    .join('');
+  const orders = state.orders
+    .map(
+      (order) =>
+        `<details class="rt-order"><summary><span>${h(when(order.orderedAt))}<small>${h(order.orderedBy)}</small></span><span>${order.items.length} ${order.items.length === 1 ? 'item' : 'items'}</span></summary><ul>${order.items.map((x) => `<li><span>${h(x.name)} ${h(x.quantity)}</span><small>${x.acquired ? 'Acquired' : 'Unacquired'}</small></li>`).join('')}</ul></details>`,
+    )
+    .join('');
+  return (
+    heading(
+      'Shopping list',
+      'House supplies',
+      action('Add item', 'item-new', { icon: 'plus', cls: 'primary' }),
+    ) +
+    section(
+      'Current list',
+      rows
+        ? `<ul class="rt-list">${rows}</ul><div class="rt-panel-footer">${action('Order placed', 'order')}</div>`
+        : empty('The list is empty.'),
+      `<span class="rt-count">${items.filter((x) => x.acquired).length} / ${items.length} acquired</span>`,
+    ) +
+    section('Previous orders', orders || empty('No orders placed.'))
+  );
+}
+function walks(state) {
+  const sorted = [...state.walks].sort((a, b) => b.at.localeCompare(a.at));
+  return (
+    heading('Raboon’s walks', 'House log', action('Log walk', 'walk-new', { icon: 'plus', cls: 'primary' })) +
+    section('Last walk', walkSummary(sorted[0], state, false)) +
+    section(
+      'Walk history',
+      sorted.length
+        ? sorted
+            .map(
+              (w) =>
+                `<article class="rt-history-row"><div><h3>${h(when(w.at))}</h3><small>${h(w.by)}</small>${w.note ? `<p class="rt-preserve">${h(w.note)}</p>` : ''}</div>${iconAction('Correct walk on ' + when(w.at), 'walk', w.id, 'edit')}</article>`,
+            )
+            .join('')
+        : empty('No walks recorded.'),
+    )
+  );
+}
+function settings(state, user) {
+  const s = state.settings;
+  return (
+    heading('Settings', 'Retreat and account') +
+    section(
+      'Retreat',
+      `<dl class="rt-facts"><div><dt>Timezone</dt><dd>Pacific/Auckland</dd></div><div><dt>Retreat dates</dt><dd>${s.startDate && s.endDate ? h(dayLabel(s.startDate) + ' – ' + dayLabel(s.endDate)) : 'Not configured'}</dd></div><div><dt>First house cleaning</dt><dd>${s.firstCleaningDate ? h(dayLabel(s.firstCleaningDate)) : 'Not configured'}</dd></div><div><dt>Meal defaults</dt><dd>${s.meals.map((m) => h(m.name) + ' · ' + h(m.time)).join('<br>') || 'None'}</dd></div></dl>${user === 'Niffe' ? `<div class="rt-panel-footer">${action('Edit retreat settings', 'retreat-settings')}${action('Notification defaults', 'push-defaults', { cls: 'rt-quiet' })}</div>` : ''}`,
+    ) +
+    '<div data-settings-extras></div>'
+  );
+}
+
+function modal(ctx, title, markup, submit) {
+  const el = ctx.openDialog(title, markup, submit);
+  return el?.matches?.('form') ? el : document.querySelector('dialog[open] form');
+}
+function confirmDelete(ctx, title, object, actionName, extra) {
+  return modal(ctx, title, `<p>Delete this entry?</p>${save('Delete')}`, () =>
+    ctx.mutate(actionName, { id: object.id, version: object.version, ...extra }),
+  );
+}
+const deleteButton = '<button type="button" class="btn rt-danger" data-remove>Delete</button>';
+function bindDelete(form, fn) {
+  form?.querySelector('[data-remove]')?.addEventListener('click', fn);
+}
+
+function dutyDialog(ctx, d) {
+  const people = [['', 'Unassigned'], ...ctx.state.people.map((p) => [p.name, p.name])];
+  const meal = d.kind === 'meal';
+  const timeControls = meal
+    ? `<div class="rt-fields">${field('Meal time', input('time', 'time', d.time, 'required'))}<div class="rt-delays"><button type="button" class="btn" data-delay="15">+15 min</button><button type="button" class="btn" data-delay="30">+30 min</button></div></div>`
+    : '';
+  const defaults = d.date !== d.defaultDate || (meal && d.time !== d.defaultTime);
+  let restored = false;
+  const form = modal(
+    ctx,
+    d.name,
+    `<p class="rt-form-help">This occurrence only</p>${field('Date', input('date', 'date', d.date, 'required'))}${timeControls}
+    ${defaults ? '<button class="btn rt-quiet" type="button" data-restore>Use default date and time</button>' : ''}
+    <div class="rt-fields">${meal ? field('Cook', select('cook', people, d.cook || '')) : ''}${field(meal ? 'Meal cleaner' : 'House cleaner', select('cleaner', people, d.cleaner || ''))}</div>
+    ${field('Notes (optional)', textarea('notes', d.notes, 500))}
+    <label class="rt-checkbox-label"><input type="checkbox" name="cancelled" ${d.cancelled ? 'checked' : ''}>Cancel this occurrence</label>${save()}`,
+    (f) => {
+      const fields = {
+        id: d.id,
+        version: d.version,
+        cleaner: value(f, 'cleaner') || null,
+        notes: value(f, 'notes'),
+        cancelled: f.elements.cancelled.checked,
+      };
+      // Leave inherited fields alone when only another part of the occurrence changes.
+      if (value(f, 'date') !== d.date || restored)
+        fields.date = value(f, 'date') === d.defaultDate ? null : value(f, 'date');
+      if (meal) {
+        fields.cook = value(f, 'cook') || null;
+        if (value(f, 'time') !== d.time || restored)
+          fields.time = value(f, 'time') === d.defaultTime ? null : value(f, 'time');
+      }
+      return ctx.mutate('duty.save', fields);
+    },
+  );
+  form?.querySelector('[data-restore]')?.addEventListener('click', () => {
+    form.elements.date.value = d.defaultDate;
+    if (meal) form.elements.time.value = d.defaultTime;
+    restored = true;
+  });
+  for (const delay of form?.querySelectorAll('[data-delay]') || []) {
+    delay.addEventListener('click', () => {
+      if (!form.elements.date.value || !form.elements.time.value) return;
+      const shifted = new Date(form.elements.date.value + 'T' + form.elements.time.value + ':00Z');
+      shifted.setUTCMinutes(shifted.getUTCMinutes() + Number(delay.dataset.delay));
+      form.elements.date.value = shifted.toISOString().slice(0, 10);
+      form.elements.time.value = shifted.toISOString().slice(11, 16);
+    });
+  }
+}
+function presenceDialog(ctx, person) {
+  const own = person.name === ctx.user;
+  const form = modal(
+    ctx,
+    own ? 'Outing note' : person.name + '’s presence',
+    (own
+      ? ''
+      : field(
+          'Status',
+          select(
+            'status',
+            [
+              ['in', 'In'],
+              ['out', 'Out'],
+            ],
+            person.status,
+          ),
+        )) +
+      field('Outing note (optional)', input('note', 'text', person.note, 'maxlength="160"')) +
+      save(),
+    (f) =>
+      ctx.mutate('presence.set', {
+        name: person.name,
+        status: own ? 'out' : value(f, 'status'),
+        note: own || value(f, 'status') === 'out' ? value(f, 'note') : '',
+      }),
+  );
+  if (!own && form) {
+    const update = () => {
+      form.elements.note.closest('label').hidden = value(form, 'status') !== 'out';
+    };
+    form.elements.status.addEventListener('change', update);
+    update();
+  }
+}
+function noticeDialog(ctx, kind, n) {
+  const event = kind === 'event',
+    names = ctx.state.people.map((p) => p.name);
+  const title = n ? (event ? 'Edit event' : 'Edit announcement') : event ? 'Add event' : 'Post announcement';
+  const form = modal(
+    ctx,
+    title,
+    `
+    ${field('Title', input('title', 'text', n?.title, 'maxlength="120" required'))}
+    ${field(event ? 'Starts' : 'Publish at', input('start', 'datetime-local', n?.start || ctx.state.now, 'required'))}
+    ${field(event ? 'Ends (optional)' : 'Expires (optional)', input('end', 'datetime-local', n?.end))}
+    ${field('Details (optional)', textarea('details', n?.details))}
+    ${field('Location or joining link (optional)', input('location', 'text', n?.location, 'maxlength="500"'))}
+    ${event ? field('Reminder before start (minutes, optional)', input('minutes', 'number', n?.reminderMinutes, 'min="0" max="10080" step="1"')) : ''}
+    ${field(
+      'Notify',
+      select(
+        'audience',
+        [
+          ['all', 'Everyone'],
+          ['selected', 'Selected people'],
+        ],
+        Array.isArray(n?.recipients) ? 'selected' : 'all',
+      ),
+    )}
+    <fieldset class="rt-recipients" data-recipients><legend>Recipients</legend>${names.map((name) => `<label class="rt-checkbox-label"><input type="checkbox" name="recipient" value="${h(name)}" ${n?.recipients?.includes(name) ? 'checked' : ''}>${h(name)}</label>`).join('')}</fieldset>
+    ${save(n ? 'Save' : event ? 'Add event' : 'Post', n ? deleteButton : '')}`,
+    (f) => {
+      const recipients =
+        value(f, 'audience') === 'all'
+          ? null
+          : [...f.querySelectorAll('[name="recipient"]:checked')].map((el) => el.value);
+      if (recipients?.length === 0) throw new Error('Select at least one recipient.');
+      const end = value(f, 'end'),
+        start = value(f, 'start');
+      if (end && end <= start)
+        throw new Error(event ? 'End time must be after the start.' : 'Expiry must be after publication.');
+      return ctx.mutate('notice.save', {
+        ...(n ? { id: n.id, version: n.version } : {}),
+        kind,
+        title: value(f, 'title'),
+        start,
+        end: end || null,
+        details: value(f, 'details'),
+        location: value(f, 'location'),
+        recipients,
+        reminderMinutes: event && value(f, 'minutes') !== '' ? Number(value(f, 'minutes')) : null,
+      });
+    },
+  );
+  if (form) {
+    const update = () => {
+      form.querySelector('[data-recipients]').hidden = value(form, 'audience') === 'all';
+    };
+    form.elements.audience.addEventListener('change', update);
+    update();
+    if (n) bindDelete(form, () => confirmDelete(ctx, 'Delete ' + kind, n, 'notice.delete'));
+  }
+}
+function itemDialog(ctx, item) {
+  const listId = ctx.state.shopping.id;
+  const form = modal(
+    ctx,
+    item ? 'Edit item' : 'Add item',
+    field('Item', input('name', 'text', item?.name, 'maxlength="160" required')) +
+      field('Quantity or note (optional)', input('quantity', 'text', item?.quantity, 'maxlength="250"')) +
+      save(item ? 'Save' : 'Add item', item ? deleteButton : ''),
+    (f) =>
+      ctx.mutate('item.save', {
+        listId,
+        ...(item ? { id: item.id, version: item.version } : {}),
+        name: value(f, 'name'),
+        quantity: value(f, 'quantity'),
+      }),
+  );
+  if (item) bindDelete(form, () => confirmDelete(ctx, 'Remove item', item, 'item.delete', { listId }));
+}
+function orderDialog(ctx) {
+  const list = ctx.state.shopping,
+    remaining = list.items.filter((i) => !i.acquired).length;
+  const markup = `<p>Archive this list and start a new one.</p>${remaining ? `<fieldset class="rt-order-choices"><legend>${remaining} unacquired ${remaining === 1 ? 'item' : 'items'}</legend><label class="rt-checkbox-label"><input type="radio" name="carry" value="yes" checked>Carry forward to new list</label><label class="rt-checkbox-label"><input type="radio" name="carry" value="no">Keep only in archived list</label></fieldset>` : ''}${save('Order placed')}`;
+  modal(ctx, 'Order placed', markup, (f) =>
+    ctx.mutate('shopping.order', {
+      listId: list.id,
+      listVersion: list.version,
+      carry: value(f, 'carry') === 'yes',
+    }),
+  );
+}
+function walkDialog(ctx, w) {
+  const form = modal(
+    ctx,
+    w ? 'Correct walk' : 'Log walk',
+    field(
+      'Walk time',
+      input('at', 'datetime-local', w?.at || ctx.state.now, 'required max="' + h(ctx.state.now) + '"'),
+    ) +
+      field('Note (optional)', textarea('note', w?.note, 500)) +
+      save(w ? 'Save' : 'Log walk', w ? deleteButton : ''),
+    (f) =>
+      ctx.mutate('walk.save', {
+        ...(w ? { id: w.id, version: w.version } : {}),
+        at: value(f, 'at'),
+        note: value(f, 'note'),
+      }),
+  );
+  if (w) bindDelete(form, () => confirmDelete(ctx, 'Delete walk', w, 'walk.delete'));
+}
+function settingsDialog(ctx) {
+  const s = ctx.state.settings;
+  const mealRow = (m) =>
+    `<div class="rt-meal-form" data-meal${data('id', m?.id || '')}>${field('Meal', input('mealName', 'text', m?.name, 'required maxlength="60"'))}${field('Time', input('mealTime', 'time', m?.time, 'required'))}<button type="button" class="rt-icon-btn" aria-label="Remove meal default" data-minus>${icon('trash')}</button></div>`;
+  const form = modal(
+    ctx,
+    'Retreat settings',
+    `<div class="rt-fields">${field('Start date', input('startDate', 'date', s.startDate))}${field('End date', input('endDate', 'date', s.endDate))}</div>
+    ${field('First house cleaning', input('firstCleaningDate', 'date', s.firstCleaningDate))}
+    <fieldset class="rt-meal-defaults"><legend>Recurring meal defaults</legend><div data-meals>${s.meals.map(mealRow).join('')}</div><button type="button" class="btn rt-quiet" data-plus>${icon('plus')}Add meal type</button></fieldset>${save()}`,
+    (f) => {
+      const meals = [...f.querySelectorAll('[data-meal]')].map((row) => ({
+        ...(row.dataset.id ? { id: row.dataset.id } : {}),
+        name: row.querySelector('[name="mealName"]').value.trim(),
+        time: row.querySelector('[name="mealTime"]').value,
+      }));
+      const startDate = value(f, 'startDate') || null,
+        endDate = value(f, 'endDate') || null;
+      if (!!startDate !== !!endDate) throw new Error('Set both retreat dates.');
+      if (startDate && endDate < startDate) throw new Error('The retreat ends before it starts.');
+      return ctx.mutate('settings.save', {
+        version: s.version,
+        startDate,
+        endDate,
+        firstCleaningDate: value(f, 'firstCleaningDate') || null,
+        meals,
+      });
+    },
+  );
+  const rows = form?.querySelector('[data-meals]');
+  form?.querySelector('[data-plus]').addEventListener('click', () => {
+    rows.insertAdjacentHTML('beforeend', mealRow(null));
+    rows.lastElementChild.querySelector('input').focus();
+  });
+  rows?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-minus]')) e.target.closest('[data-meal]').remove();
+  });
+}
+export function renderShared(root, view, ctx) {
+  const { state, user } = ctx;
+  if (currentUser !== user) {
+    calendarFilter = 'upcoming';
+    noticeFilter = 'current';
+    currentUser = user;
+  }
+  if (view === 'calendar' && location.hash === '#calendar/gaps') calendarFilter = 'gaps';
+  root.classList.add('rt-root');
+  const content =
+    view === 'calendar'
+      ? calendar(state, ctx)
+      : view === 'shopping'
+        ? shopping(state)
+        : view === 'walks'
+          ? walks(state)
+          : view === 'settings'
+            ? settings(state, user)
+            : renderHouse(state, user, view === 'display');
+  root.innerHTML = `<div class="rt-view">${content}</div>`;
+  if (view === 'settings') ctx.onSettingsExtras?.(root.querySelector('[data-settings-extras]'));
+  // Bind to this render only. Replacing the view removes its event delegation.
+  const container = root.querySelector('.rt-view');
+  container.addEventListener('click', async (e) => {
+    const button = e.target.closest('button[data-action]');
+    if (!button || !container.contains(button) || view === 'display') return;
+    const { action: name, id } = button.dataset;
+    const find = (records) => records.find((row) => row.id === id);
+    try {
+      switch (name) {
+        case 'settings':
+          return ctx.navigate('settings');
+        case 'gaps':
+          calendarFilter = 'gaps';
+          location.hash = 'calendar/gaps';
+          return;
+        case 'gap-preview':
+          return gapPreview(ctx);
+        case 'calendar-filter':
+          calendarFilter = id;
+          history.replaceState(history.state, '', id === 'gaps' ? '#calendar/gaps' : '#calendar');
+          return renderShared(root, view, ctx);
+        case 'notice-filter':
+          noticeFilter = id;
+          return renderShared(root, view, ctx);
+        case 'self-status': {
+          const me = state.people.find((p) => p.name === user);
+          if (me?.status === id) return;
+          button.disabled = true;
+          await ctx.mutate('presence.set', { status: id });
+          break;
+        }
+        case 'presence':
+          return presenceDialog(
+            ctx,
+            state.people.find((p) => p.name === id),
+          );
+        case 'duty':
+          return dutyDialog(ctx, find(state.duties));
+        case 'cook-reminder':
+          return await (await import('./notifications.js')).editCookReminder(ctx, id);
+        case 'notice-new':
+          return noticeDialog(ctx, 'announcement');
+        case 'event-new':
+          return noticeDialog(ctx, 'event');
+        case 'notice': {
+          const n = find(state.notices);
+          return noticeDialog(ctx, n.kind, n);
+        }
+        case 'item-new':
+          return itemDialog(ctx);
+        case 'item':
+          return itemDialog(ctx, find(state.shopping.items));
+        case 'item-toggle': {
+          const item = find(state.shopping.items);
+          button.disabled = true;
+          await ctx.mutate('item.save', {
+            listId: state.shopping.id,
+            id,
+            version: item.version,
+            name: item.name,
+            quantity: item.quantity,
+            acquired: !item.acquired,
+          });
+          break;
+        }
+        case 'order':
+          return orderDialog(ctx);
+        case 'walk-new':
+          return walkDialog(ctx);
+        case 'walk':
+          return walkDialog(ctx, find(state.walks));
+        case 'retreat-settings':
+          return settingsDialog(ctx);
+        case 'push-defaults':
+          return await (await import('./notifications.js')).editRetreatPushDefaults(ctx);
+      }
+    } catch (err) {
+      button.disabled = false;
+      ctx.toast(err.message || 'Unable to save this change.');
+    }
+  });
+}

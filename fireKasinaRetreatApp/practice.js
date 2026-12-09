@@ -1,0 +1,205 @@
+import { icon } from './icons.js';
+import { wallMinute, aucklandEpoch } from './time.js';
+import { duration, shiftDay, dayLabel, summarize, types } from './practice-stats.js';
+let tab = 'dashboard',
+  length = 7,
+  end = null,
+  selected = null,
+  historyDate = '',
+  historyLimit = 25;
+export function resetPracticeView() {
+  tab = 'dashboard';
+  length = 7;
+  end = null;
+  selected = null;
+  historyDate = '';
+  historyLimit = 25;
+}
+const dShort = (date) => dayLabel(date, { day: 'numeric', month: 'short' });
+const dLong = (date) => dayLabel(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const clock = (instant) => wallMinute(instant).slice(11, 16);
+function editSession(ctx, entry) {
+  // A retrospective entry can be the last one logged without being the most recent session.
+  const previous = ctx.entries.reduce((last, row) => (!last || row.id > last.id ? row : last), null);
+  const minutes = entry?.minutes ?? previous?.minutes ?? 30;
+  const now = ctx.state.sample ? aucklandEpoch(ctx.state.now) : Date.now();
+  const start = entry?.start || wallMinute(now - minutes * 60000);
+  const type = entry?.type || previous?.type || 'Seated';
+  const form = ctx.openDialog(
+    entry ? 'Edit session' : 'Log a session',
+    `<div class="practice-form-pair">
+    <label class="field">Date<input name="date" type="date" required value="${start.slice(0, 10)}" max="${ctx.state.today}"></label>
+    <label class="field">Start time · Auckland<input name="time" type="time" required value="${start.slice(11, 16)}"></label></div>
+    <label class="field">Duration in minutes<input type="number" name="minutes" min="1" max="1440" required inputmode="numeric" value="${minutes}"></label>
+    <fieldset class="type-picker"><legend>Practice type</legend>${types.map((t) => `<label><input type="radio" name="type" value="${t}" ${t === type ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
+    <label class="field">Notes <span class="optional">Optional</span><textarea name="notes" rows="3" maxlength="2000">${ctx.escape(entry?.notes || '')}</textarea></label>
+    <div class="actions practice-form-actions">${entry ? '<button type="button" class="btn" data-remove>Delete</button>' : ''}<button class="btn primary" type="submit">Save session</button></div>`,
+    async (f) => {
+      const v = f.elements;
+      await ctx.api('/api/practice/save', {
+        method: 'POST',
+        body: {
+          ...(entry ? { id: entry.id, version: entry.version } : {}),
+          start: v.date.value + 'T' + v.time.value,
+          minutes: Number(v.minutes.value),
+          type: v.type.value,
+          notes: v.notes.value,
+        },
+      });
+      end = v.date.value > ctx.state.today ? ctx.state.today : end || ctx.state.today;
+      if (v.date.value > end || v.date.value < shiftDay(end, 1 - length)) end = v.date.value;
+      selected = v.date.value;
+      historyDate = '';
+      await ctx.refresh(true);
+      ctx.toast('Session saved');
+    },
+  );
+  form.querySelector('[data-remove]')?.addEventListener('click', () => {
+    ctx.openDialog(
+      'Delete session?',
+      `<p>${ctx.escape(entry.type)} · ${dShort(entry.start.slice(0, 10))} · ${entry.start.slice(11, 16)} · ${duration(entry.minutes)}</p><button class="btn primary">Delete session</button>`,
+      async () => {
+        await ctx.api('/api/practice/delete', {
+          method: 'POST',
+          body: { id: entry.id, version: entry.version },
+        });
+        await ctx.refresh(true);
+        ctx.toast('Session deleted');
+      },
+    );
+  });
+}
+function sessionRow(entry, ctx, segment, day) {
+  const finish = wallMinute(entry.instant + entry.minutes * 60000);
+  const from = segment ? clock(segment.startInstant) : entry.start.slice(11, 16);
+  const until = segment
+    ? segment.endInstant === day.until
+      ? '24:00'
+      : clock(segment.endInstant)
+    : finish.slice(11, 16);
+  const overnight = !segment && finish.slice(0, 10) !== entry.start.slice(0, 10);
+  const minutes =
+    segment && segment.minutes !== entry.minutes
+      ? duration(segment.minutes) + ' of ' + duration(entry.minutes)
+      : duration(entry.minutes);
+  return `<li class="session-row"><div><span class="session-time">${from} – ${until}${overnight ? ' (+1 day)' : ''}</span><span class="session-meta">${ctx.escape(entry.type)} · ${minutes}</span>${entry.notes ? `<p class="session-note">${ctx.escape(entry.notes)}</p>` : ''}</div><button class="icon-btn" data-edit="${entry.id}" aria-label="Edit ${entry.type} session at ${entry.start.slice(11, 16)}">${icon('edit')}</button></li>`;
+}
+function dayTimeline(day) {
+  const percent = (instant) => (100 * (instant - day.from)) / (day.until - day.from);
+  const blocks = day.sessions
+    .map(
+      (s) =>
+        `<i style="left:${percent(s.startInstant)}%;width:${percent(s.endInstant) - percent(s.startInstant)}%"></i>`,
+    )
+    .join('');
+  const ticks = [0, 6, 12, 18, 24]
+    .map((h) => {
+      const label = String(h).padStart(2, '0') + ':00';
+      const at = h === 24 ? day.until : aucklandEpoch(day.date + 'T' + label);
+      return `<span style="left:${percent(at)}%">${label}</span>`;
+    })
+    .join('');
+  return `<div aria-hidden="true" class="day-timeline"><div>${blocks}</div><div>${ticks}</div></div>`;
+}
+function history(ctx) {
+  const entries = historyDate ? ctx.entries.filter((s) => s.start.startsWith(historyDate)) : ctx.entries;
+  let last = '',
+    html = '';
+  for (const entry of entries.slice(0, historyLimit)) {
+    const day = entry.start.slice(0, 10);
+    if (day !== last) {
+      if (last) html += '</ul></section>';
+      html += `<section class="panel history-day"><h3>${dLong(day)}</h3><ul class="session-list">`;
+      last = day;
+    }
+    html += sessionRow(entry, ctx);
+  }
+  if (last) html += '</ul></section>';
+  return `<div class="practice-section-head"><h2>Session history</h2><label class="date-filter">Date <input aria-label="Filter history by date" type="date" value="${historyDate}">${historyDate ? '<button data-act="clear" class="btn">Clear</button>' : ''}</label></div>
+    ${html || '<p class="panel muted">No sessions recorded' + (historyDate ? ' on this date' : '') + '.</p>'}${entries.length > historyLimit ? '<button class="btn more-sessions" data-act="more">Show more</button>' : ''}`;
+}
+function dashboard(ctx) {
+  const today = ctx.state.today;
+  const endDate = end || today,
+    s = summarize(ctx.entries, endDate, length);
+  const days = s.days,
+    first = days[0].date;
+  const day = days.find((d) => d.date === selected) || days.filter((d) => d.minutes).at(-1) || days.at(-1);
+  selected = day.date;
+  const rawMax = Math.max(...days.map((d) => d.minutes), 30),
+    scale = rawMax <= 60 ? 15 : rawMax <= 180 ? 30 : 60;
+  const max = Math.ceil(rawMax / scale) * scale;
+  return `<div class="practice-section-head"><h2>Practice dashboard</h2>
+    <div class="period-controls"><div class="segmented">${[7, 30].map((n) => `<button aria-pressed="${n === length}" data-range="${n}">${n} days</button>`).join('')}</div>
+    <div class="arrows"><button class="icon-btn" aria-label="Previous period" data-act="prev">${icon('previous')}</button><button class="icon-btn" aria-label="Next period" data-act="next" ${endDate >= today ? 'disabled' : ''}>${icon('next')}</button></div></div></div>
+    <section class="panel practice-summary"><div class="summary-stats"><div><span>Total practice</span><strong>${duration(s.total)}</strong></div><div><span>Sessions</span><strong>${s.count}</strong></div><div><span>Days practised</span><strong>${s.active}</strong></div></div>
+      <div class="chart-head"><h3>Daily practice</h3><span>${dShort(first)} – ${dayLabel(endDate, { day: 'numeric', month: 'short', year: 'numeric' })}</span></div>
+      <div class="chart-scroll"><div class="daily-chart ${length === 30 ? 'long-chart' : ''}"><div aria-hidden="true" class="axis"><span>${max}m</span><span>${max / 2}m</span><span>0</span></div>
+      <div class="bars" style="--days:${length}">${days
+        .map(
+          (
+            d,
+            i,
+          ) => `<button data-day="${d.date}" class="day-bar" aria-pressed="${d.date === selected}" aria-label="${dLong(d.date)}, ${duration(d.minutes)}" title="${dShort(d.date)} · ${duration(d.minutes)}">
+        <span class="bar-area"><span class="bar-stick" style="height:${Math.min(100, (100 * d.minutes) / max)}%">${length === 7 && d.minutes ? `<span>${d.minutes}m</span>` : ''}</span></span>
+        <span class="day-label">${length === 7 ? dayLabel(d.date, { weekday: 'short' }) : Number(d.date.slice(-2))}</span></button>`,
+        )
+        .join('')}</div></div></div></section>
+    <div class="practice-detail-grid"><section class="panel day-detail"><div class="chart-head"><div><p class="eyebrow">Session times</p><h3>${dayLabel(day.date, { weekday: 'long', day: 'numeric', month: 'short' })}</h3></div><span>${duration(day.minutes)}</span></div>
+    ${day.sessions.length ? dayTimeline(day) + `<ul class="session-list">${day.sessions.map((v) => sessionRow(v.session, ctx, v, day)).join('')}</ul>` : '<p class="quiet-empty">No sessions recorded on this day.</p>'}</section>
+    <section class="panel type-summary"><p class="eyebrow">Selected period</p><h3>Practice by type</h3>${types.map((t) => `<div class="type-line"><div><span>${t}</span><span>${duration(s.byType[t])}</span></div><div class="type-track"><i style="width:${s.total ? (100 * s.byType[t]) / s.total : 0}%"></i></div></div>`).join('')}</section></div>`;
+}
+export function renderPractice(root, ctx) {
+  root.className = 'app-page practice-view';
+  root.innerHTML = `<header class="practice-hero"><div><p class="eyebrow">${icon('lock')} Private · ${ctx.escape(ctx.user)}</p><h1>Practice log</h1></div><button class="btn primary" data-act="add">${icon('plus')} Log session</button></header>
+    <div class="practice-tabs" role="group" aria-label="Practice view"><button data-tab="dashboard" aria-pressed="${tab === 'dashboard'}">${icon('chart')}Dashboard</button><button data-tab="history" aria-pressed="${tab === 'history'}">${icon('history')}History</button></div>
+    ${tab === 'dashboard' ? dashboard(ctx) : history(ctx)}`;
+  // Bind to current controls so another screen cannot retain private entries through a root listener.
+  for (const b of root.querySelectorAll('button'))
+    b.addEventListener('click', () => {
+      if (b.dataset.act === 'add') {
+        editSession(ctx);
+        return;
+      }
+      if (b.dataset.edit) {
+        editSession(
+          ctx,
+          ctx.entries.find((e) => e.id === Number(b.dataset.edit)),
+        );
+        return;
+      }
+      if (b.dataset.tab) tab = b.dataset.tab;
+      if (b.dataset.range) {
+        length = Number(b.dataset.range);
+        selected = null;
+      }
+      if (b.dataset.day) selected = b.dataset.day;
+      if (b.dataset.act === 'prev' || b.dataset.act === 'next') {
+        end = shiftDay(end || ctx.state.today, (b.dataset.act === 'prev' ? -1 : 1) * length);
+        if (end > ctx.state.today) end = ctx.state.today;
+        selected = null;
+      }
+      if (b.dataset.act === 'clear') historyDate = '';
+      if (b.dataset.act === 'more') historyLimit += 25;
+      renderPractice(root, ctx);
+      const selector = b.dataset.day
+        ? '[data-day="' + b.dataset.day + '"]'
+        : b.dataset.tab
+          ? '[data-tab="' + b.dataset.tab + '"]'
+          : b.dataset.range
+            ? '[data-range="' + b.dataset.range + '"]'
+            : null;
+      if (selector) root.querySelector(selector)?.focus({ preventScroll: true });
+    });
+  root.querySelector('.date-filter input')?.addEventListener('change', (e) => {
+    historyDate = e.target.value;
+    historyLimit = 25;
+    renderPractice(root, ctx);
+  });
+  const scroller = root.querySelector('.chart-scroll'),
+    active = root.querySelector('.day-bar[aria-pressed=true]');
+  if (scroller && active && scroller.scrollWidth > scroller.clientWidth) {
+    const gap = active.getBoundingClientRect().right - scroller.getBoundingClientRect().right;
+    if (gap > 0) scroller.scrollLeft += gap + 12;
+  }
+}

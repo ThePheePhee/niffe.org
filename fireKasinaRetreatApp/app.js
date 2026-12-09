@@ -1,0 +1,462 @@
+import { icon } from './icons.js';
+import { appRoot, appURL } from './app-path.js';
+import { renderShared } from './shared.js';
+import { renderPractice, resetPracticeView } from './practice.js';
+import { renderNotifications, syncPushBinding, clearPushBinding } from './notifications.js';
+
+const main = document.querySelector('#main'),
+  nav = document.querySelector('#navigation'),
+  dialog = document.querySelector('#dialog');
+const notice = document.querySelector('#connection'),
+  identity = document.querySelector('#identity');
+const views = {
+  house: 'House',
+  calendar: 'Calendar',
+  shopping: 'Shopping',
+  walks: 'Raboon’s walks',
+  practice: 'Practice log',
+  settings: 'Settings',
+};
+const display = ['display', 'display.html'].some((path) => location.pathname === appURL(path).pathname);
+const displayKey = display ? location.hash.slice(1) : null;
+const browserSample = document.querySelector('meta[name="retreat-sample"]')?.content === 'local';
+let sample = null;
+const selectView = () => {
+  const route = location.hash.slice(1);
+  if (route === 'calendar/gaps') return 'calendar';
+  return Object.hasOwn(views, route) ? route : 'house';
+};
+let user = null,
+  state = null,
+  entries = [],
+  practiceLoaded = false,
+  view = display ? 'display' : selectView(),
+  epoch = 0,
+  requestNumber = 0,
+  lastSync = 0,
+  toastTimer;
+let loadingAuth = true,
+  offline = false,
+  rendered = '';
+const bus = 'BroadcastChannel' in window ? new BroadcastChannel('fire-kasina-identity:' + appRoot.pathname) : null;
+const esc = (v) =>
+  String(v ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+export function toast(message) {
+  const el = document.querySelector('#toast');
+  el.textContent = message;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.hidden = true), 4000);
+}
+function clock() {
+  const value = sample?.now?.slice(11,16) || new Intl.DateTimeFormat('en-NZ', {
+    timeZone: 'Pacific/Auckland',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date());
+  document.querySelector('#clock').textContent = 'Auckland · ' + value;
+}
+clock();
+setInterval(clock, 15000);
+function showSample(metadata) {
+  sample = metadata || null;
+  const info = document.querySelector('#sample-info');
+  info.hidden = !sample;
+  if (sample) {
+    const date = new Date(sample.now.slice(0,10) + 'T12:00:00Z');
+    const day = new Intl.DateTimeFormat('en-NZ', {timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(date);
+    info.textContent = [sample.label, day, ...(sample.localOnly ? ['Changes stay in this browser.'] : [])].join(' · ');
+  } else info.textContent = '';
+  clock();
+}
+function connection(message = '') {
+  notice.hidden = !message;
+  notice.textContent = message;
+}
+function stale() {
+  offline = true;
+  connection(
+    lastSync
+      ? 'Offline · Showing the last update at ' +
+          new Intl.DateTimeFormat('en-NZ', {
+            timeZone: 'Pacific/Auckland',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(lastSync) +
+          ' Auckland time.'
+      : 'Connection unavailable. Reconnect to load the retreat.',
+  );
+}
+async function api(path, options = {}) {
+  if (browserSample) {
+    const { sampleApi } = await import('./sample-api.js');
+    try {
+      return await sampleApi(path, options);
+    } catch (error) {
+      if (error.status === 401 && !['/api/login', '/api/session'].includes(path) && user) clearIdentity();
+      throw error;
+    }
+  }
+  let response;
+  try {
+    response = await fetch(appURL(path), {
+      method: options.method || 'GET',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15000),
+      headers: {
+        ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...(user && options.method === 'POST' ? { 'X-Retreat-Account': encodeURIComponent(user) } : {}),
+        ...options.headers,
+      },
+      ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+    });
+  } catch {
+    stale();
+    throw new Error('Connection unavailable. Reconnect and check the latest entries before retrying.');
+  }
+  if (!response.ok) {
+    if (response.status === 401 && !['/api/login', '/api/session'].includes(path) && user) clearIdentity();
+    const data = await response.json().catch(() => ({}));
+    throw Object.assign(new Error(data.error || 'Could not load the retreat.'), { status: response.status });
+  }
+  return response.json();
+}
+function clearIdentity() {
+  epoch++;
+  requestNumber++;
+  user = null;
+  state = null;
+  entries = [];
+  practiceLoaded = false;
+  lastSync = 0;
+  rendered = '';
+  resetPracticeView();
+  closeDialog();
+  connection();
+  loadingAuth = false;
+  render();
+  clearPushBinding().catch(() => {});
+}
+function closeDialog() {
+  if (dialog.open) dialog.close();
+  dialog.replaceChildren(document.createElement('form'));
+}
+function openDialog(title, html, onSubmit) {
+  closeDialog();
+  const form = dialog.firstElementChild;
+  form.innerHTML = `<div class="dialog-title"><h2 id="dialog-heading">${esc(title)}</h2><button type="button" class="icon-btn" aria-label="Close">${icon('close')}</button></div>${html}<p class="form-error" role="alert" hidden></p>`;
+  dialog.setAttribute('aria-labelledby', 'dialog-heading');
+  form.querySelector('.dialog-title button').onclick = closeDialog;
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    if (form.dataset.saving === 'yes') return;
+    const errorEl = form.querySelector('.form-error');
+    errorEl.hidden = true;
+    const btn = event.submitter;
+    form.dataset.saving = 'yes';
+    if (btn) btn.disabled = true;
+    try {
+      await onSubmit(form, btn);
+      if (dialog.firstElementChild === form) closeDialog();
+    } catch (e) {
+      errorEl.textContent = e.message;
+      errorEl.hidden = false;
+    } finally {
+      delete form.dataset.saving;
+      if (btn) btn.disabled = false;
+    }
+  };
+  dialog.showModal();
+  return form;
+}
+function navigate(newView) {
+  if (!Object.hasOwn(views, newView)) return;
+  if (location.hash === '#' + newView) {
+    view = newView;
+    render(true);
+    return;
+  }
+  location.hash = newView;
+}
+async function mutate(action, data) {
+  await api('/api/shared', { method: 'POST', body: { action, data } });
+  await refresh(true);
+}
+const ctx = () => ({
+  user,
+  state,
+  entries,
+  api,
+  mutate,
+  refresh,
+  navigate,
+  openDialog,
+  closeDialog,
+  escape: esc,
+  toast,
+  onSettingsExtras,
+});
+function onSettingsExtras(container) {
+  const options = document.createElement('div');
+  container.append(options);
+  renderNotifications(options, ctx());
+  const account = document.createElement('section');
+  account.className = 'panel settings-access';
+  const displayControls = state.sample?.localOnly
+    ? '<button class="btn" data-display>Show test display link</button>'
+    : '<button class="btn" data-make>Create or replace link</button><button class="btn" data-revoke>Revoke link</button>';
+  account.innerHTML = `${user === 'Niffe' ? '<h2>House display link</h2><p>Anyone with the link can view the house display.</p><div class="actions">'+displayControls+'</div>' : ''}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><button class="btn" data-logout>Sign out</button></div>`;
+  container.append(account);
+  account.querySelector('[data-logout]').onclick = () =>
+    openDialog(
+      'Sign out?',
+      `<p>Sign out of this device as ${esc(user)}.</p><button class="btn primary">Sign out</button>`,
+      async () => {
+        await api('/api/logout', { method: 'POST', body: {} });
+        bus?.postMessage('identity');
+        clearIdentity();
+      },
+    );
+  const readLink = async (action) => {
+    const { key } = await api('/api/display-link', { method: 'POST', body: { action } });
+    if (!key) {
+      toast('House display link revoked');
+      return;
+    }
+    const url = appURL('display.html#' + key).href;
+    const f = openDialog(
+      'House display link',
+      `<p>Anyone with this link can open the display. Save a copy now.</p><label class="field">Display link<input readonly value="${esc(url)}"></label><div class="actions"><button class="btn primary">Copy link</button><a class="btn" href="${esc(url)}" target="_blank" rel="noreferrer">Open display</a></div>`,
+      async () => {
+        await navigator.clipboard.writeText(url);
+        toast('Link copied');
+      },
+    );
+    f.querySelector('input').select();
+  };
+  const linkAction = (action) => {
+    openDialog(
+      action === 'create' ? 'Create house display link?' : 'Revoke house display link?',
+      `<p>Existing display links will stop working.</p><button class="btn primary">${action === 'create' ? 'Create link' : 'Revoke link'}</button>`,
+      () => readLink(action),
+    );
+  };
+  if (user === 'Niffe') {
+    if (state.sample?.localOnly)
+      account.querySelector('[data-display]').onclick = () => readLink('read-sample').catch(error => toast(error.message));
+    else {
+      account.querySelector('[data-make]').onclick = () => linkAction('create');
+      account.querySelector('[data-revoke]').onclick = () => linkAction('revoke');
+    }
+  }
+}
+function signIn() {
+  main.className = 'entry-frame';
+  main.innerHTML = `<div class="entry-art"><div class="entry-copy"><p class="eyebrow"><span class="ember-rule"></span>Christmas 2026</p><h1>Fire Kasina<br><em>Retreat</em></h1><p class="place">${icon('pin')} Whangaparāoa, Auckland</p></div></div>
+  <section class="entry-form"><div class="entry-form-inner"><div class="access-mark">${icon('lock')}</div><h2>Sign in</h2><p class="signin-intro">Enter your retreat account details.</p>
+  <form id="signin"><label class="field">Name<input name="name" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="64" placeholder="Your name"></label>
+  <label class="field">Password<span class="password-wrap"><input name="password" type="password" required autocomplete="current-password" placeholder="Your password" maxlength="512"><button type="button" class="icon-btn" id="reveal" aria-label="Show password">${icon('eye')}</button></span></label>
+  <p class="form-error" role="alert" hidden></p><button class="btn primary sign-submit">Sign in</button></form><div class="signin-foot">${icon('key')} <span>Need access? Contact Niffe.</span></div></div></section>`;
+  const form = main.querySelector('form');
+  form.querySelector('#reveal').onclick = (event) => {
+    const input = form.elements.password;
+    input.type = input.type === 'password' ? 'text' : 'password';
+    event.currentTarget.setAttribute(
+      'aria-label',
+      input.type === 'password' ? 'Show password' : 'Hide password',
+    );
+  };
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    const submit = form.querySelector('.sign-submit'),
+      error = form.querySelector('.form-error');
+    submit.disabled = true;
+    error.hidden = true;
+    try {
+      const result = await api('/api/login', {
+        method: 'POST',
+        body: { name: form.elements.name.value, password: form.elements.password.value },
+      });
+      epoch++;
+      user = result.user;
+      bus?.postMessage('identity');
+      await refresh(true);
+      syncPushBinding(ctx()).catch(() => {});
+    } catch (e) {
+      error.textContent = e.message;
+      error.hidden = false;
+      if (user && !state) render(true);
+    } finally {
+      submit.disabled = false;
+    }
+  };
+}
+function render(force = false) {
+  const navKey = (user || '') + '|' + view;
+  if (nav.dataset.key !== navKey) {
+    nav.dataset.key = navKey;
+    nav.hidden = !user || display;
+    nav.innerHTML =
+      user && !display
+        ? `<div class="nav-inner">${Object.entries(views)
+            .map(
+              ([id, label]) =>
+                `<a href="#${id}" aria-label="${label}" ${view === id ? 'aria-current="page"' : ''}>${icon(id)}<span class="nav-full">${label}</span><span class="nav-short">${id === 'walks' ? 'Walks' : label}</span></a>`,
+            )
+            .join('')}</div>`
+        : '';
+    identity.innerHTML =
+      user && !display ? `<span class="person-chip">${icon('user')} ${esc(user)}</span>` : '';
+  }
+  if (!user && !display) {
+    if (rendered !== 'signin' || force) signIn();
+    rendered = 'signin';
+    return;
+  }
+  main.className = 'app-page';
+  if (!state) {
+    main.innerHTML = '<p class="loading">Loading retreat…</p>';
+    rendered = '';
+    return;
+  }
+  if (view === 'practice' && !practiceLoaded) {
+    main.innerHTML = offline
+      ? '<p class="loading">Reconnect to load your practice log.</p>'
+      : '<p class="loading">Loading practice log…</p>';
+    rendered = '';
+    return;
+  }
+  if (view === 'practice') renderPractice(main, ctx());
+  else renderShared(main, view, ctx());
+  rendered = view;
+}
+async function refresh(force = false) {
+  if (!display && !user) return;
+  const stamp = epoch,
+    seq = ++requestNumber,
+    current = view;
+  try {
+    let changed = false;
+    const result = display
+      ? await api('/api/display', { headers: { Authorization: 'Bearer ' + displayKey } })
+      : await api('/api/state');
+    if (stamp !== epoch || seq !== requestNumber || current !== view) return;
+    if (!display && result.user !== user) {
+      clearIdentity();
+      await restore();
+      return;
+    }
+    let privateRows = entries;
+    if (!display && current === 'practice') {
+      const privateResult = await api('/api/practice');
+      if (stamp !== epoch || seq !== requestNumber || current !== view) return;
+      if (privateResult.user !== user) {
+        clearIdentity();
+        await restore();
+        return;
+      }
+      privateRows = privateResult.entries;
+    }
+    const next = display ? result : result.state;
+    showSample(next.sample);
+    const signature = (s) => (s ? JSON.stringify({ ...s, now: s.now?.slice(0, 16) }) : '');
+    changed = signature(next) !== signature(state) || JSON.stringify(privateRows) !== JSON.stringify(entries);
+    if (!force && dialog.open) return;
+    state = next;
+    entries = privateRows;
+    if (!display && current === 'practice') practiceLoaded = true;
+    offline = false;
+    lastSync = Date.now();
+    connection();
+    if (force || changed || rendered !== view) render();
+  } catch (e) {
+    if (stamp !== epoch || seq !== requestNumber) return;
+    if (display && [401, 403].includes(e.status)) {
+      state = null;
+      main.className = 'app-page';
+      main.innerHTML = '<h1>House display</h1><p>This link is inactive. Ask Niffe for a current link.</p>';
+      connection();
+      return;
+    }
+    if (!e.status || e.status >= 500) stale();
+    if (force && !state) {
+      main.className = 'app-page';
+      main.innerHTML = '<h1>Retreat unavailable</h1><button class="btn" id="retry">Try again</button>';
+      main.querySelector('#retry').onclick = () => refresh(true);
+    }
+    if (force && state) {
+      if (current === 'practice' && !practiceLoaded) render();
+      throw e;
+    }
+  }
+}
+async function restore() {
+  if (display) {
+    loadingAuth = false;
+    await refresh(true);
+    return;
+  }
+  const stamp = epoch;
+  try {
+    const result = await api('/api/session');
+    if (stamp !== epoch) return;
+    showSample(result.sample);
+    loadingAuth = false;
+    user = result.user;
+    connection();
+    offline = false;
+    if (user) {
+      await refresh(true);
+      syncPushBinding(ctx()).catch(() => {});
+    } else {
+      render();
+      clearPushBinding().catch(() => {});
+    }
+  } catch {
+    if (stamp === epoch) {
+      loadingAuth = false;
+      stale();
+      render();
+    }
+  }
+}
+bus?.addEventListener('message', () => {
+  if (!display) {
+    clearIdentity();
+    restore();
+  }
+});
+window.addEventListener('hashchange', () => {
+  if (display) {
+    location.reload();
+    return;
+  }
+  view = selectView();
+  if (user) {
+    closeDialog();
+    render(true);
+    refresh(true).catch((e) => toast(e.message));
+  }
+});
+window.addEventListener('online', () => {
+  (user || display ? refresh(true) : restore()).catch((e) => toast(e.message));
+});
+window.addEventListener('offline', stale);
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted && !display) {
+    clearIdentity();
+    restore();
+  }
+});
+function poll() {
+  if (!document.hidden && !dialog.open && !loadingAuth && (user || display)) refresh().catch(() => {});
+}
+document.addEventListener('visibilitychange', poll);
+setInterval(poll, 12000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register(appURL('sw.js'), {scope: appRoot.href}).catch(() => {});
+restore();
