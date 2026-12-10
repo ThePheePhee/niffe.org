@@ -1,4 +1,5 @@
 import { aucklandEpoch } from './time.js';
+import { openOutingNote, outingName } from './outing-note.js';
 
 const weekdays = new Intl.DateTimeFormat('en-NZ', {
   timeZone: 'UTC',
@@ -73,6 +74,7 @@ export function renderHouseDisplay(root, ctx) {
   }
   const focusKey = root.contains(document.activeElement) && document.activeElement.dataset.boardDetail;
   const focusPerson = root.contains(document.activeElement) && document.activeElement.dataset.presenceName;
+  const focusOuting = root.contains(document.activeElement) && document.activeElement.dataset.outingPerson;
   root.classList.add('house-display');
   const mealDate = nextMeal ? (nextMeal.date === today ? 'Today' : briefDate(nextMeal.date)) : '';
   const firstGap = gaps[0];
@@ -91,7 +93,7 @@ export function renderHouseDisplay(root, ctx) {
       </section>
       <section class="hd-people">${panelHead('people', title.people, 'Check-in times')}
         ${state.presenceUnavailable ? '<p class="hd-sub" role="status">Shared presence unavailable. Showing saved statuses.</p>' : ''}
-        <ul>${roster.map((p) => `<li><span>${h(p.name)}</span>${presenceControl(p)}</li>`).join('')}</ul>
+        <ul>${roster.map((p) => `<li>${outingName(p.name,h)}${presenceControl(p)}</li>`).join('')}</ul>
       </section>
     </div>
     <div class="hd-house-facts${firstGap ? '' : ' hd-no-gaps'}">
@@ -133,6 +135,8 @@ export function renderHouseDisplay(root, ctx) {
     return rows.map((n) => detailRow(n.title, timeRange(n.start, n.end))).join('');
   }
   root.querySelector('.hd-board').addEventListener('click', async (event) => {
+    const name = event.target.closest('button[data-outing-person]')?.dataset.outingPerson;
+    if (name) return openOutingNote(ctx, name);
     const button = event.target.closest('button[data-presence-name]');
     if (button) {
       const person = roster.find(p => p.name === button.dataset.presenceName);
@@ -153,4 +157,5 @@ export function renderHouseDisplay(root, ctx) {
   });
   if (focusKey) root.querySelector(`[data-board-detail="${focusKey}"]`)?.focus({ preventScroll: true });
   if (focusPerson) root.querySelector(`[data-presence-name="${CSS.escape(focusPerson)}"]`)?.focus({ preventScroll: true });
+  if (focusOuting) root.querySelector(`[data-outing-person="${CSS.escape(focusOuting)}"]`)?.focus({ preventScroll: true });
 }

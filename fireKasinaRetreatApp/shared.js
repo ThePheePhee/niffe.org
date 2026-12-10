@@ -1,5 +1,6 @@
 import { aucklandEpoch } from './time.js';
 import { renderHouseDisplay } from './house-display.js';
+import { openOutingNote, outingName } from './outing-note.js';
 import { dutyAlert } from './duty-alert.js';
 import { choreBalance } from './chore-balance.js';
 
@@ -175,16 +176,17 @@ function mealPanel(meal, state, admin) {
 }
 function ownPresence(state, user) {
   const me = state.people.find((person) => person.name === user);
+  const note = me?.status === 'out' && !state.presenceUnavailable ? me.note : '';
   return me
-    ? `<div class="rt-your-status"><div><strong>Your status</strong><small>${h(stateLabel(me.status))}${me.note ? ' · ' + h(me.note) : ''}</small></div><div class="rt-segments" aria-label="Your presence">${['in', 'out'].map((s) => action(s === 'in' ? 'I’m in' : 'I’m out', 'self-status', { id: s, cls: me.status === s ? 'is-active' : '', extra: ` aria-pressed="${me.status === s}"` })).join('')}</div>${me.status === 'out' ? action(me.note ? 'Edit note' : 'Add note', 'presence', { id: me.name, cls: 'rt-quiet' }) : ''}</div>`
+    ? `<div class="rt-your-status"><div><strong>Your status</strong><small>${h(stateLabel(me.status))}${note ? ' · ' + h(note) : ''}</small></div><div class="rt-segments" aria-label="Your presence">${['in', 'out'].map((s) => action(s === 'in' ? 'I’m in' : 'I’m out', 'self-status', { id: s, cls: me.status === s ? 'is-active' : '', extra: ` aria-pressed="${me.status === s}"` })).join('')}</div>${me.status === 'out' ? action(note ? 'Edit note' : 'Add note', 'presence', { id: me.name, cls: 'rt-quiet' }) : ''}</div>`
     : '';
 }
 function presencePanel(state, user) {
   const rows = [...state.people, state.raboon]
-    .map(
-      (person) =>
-        `<li><span class="rt-initial" aria-hidden="true">${person === state.raboon ? icon('paw') : h(person.name.slice(0, 1))}</span><div class="rt-person"><strong>${h(person.name)}</strong><small>${h(person.note || (person.changedAt ? when(person.changedAt) : 'No check-in'))}${person.note && person.changedAt ? ' · ' + h(when(person.changedAt)) : ''}</small></div><span class="rt-status status-${['in', 'out'].includes(person.status) ? person.status : 'unknown'}">${h(stateLabel(person.status))}</span>${person === state.raboon || (user === 'Niffe' && person.name !== user) ? iconAction('Update presence for ' + person.name, 'presence', person.name, 'edit') : ''}</li>`,
-    )
+    .map((person) => {
+      const note = person.status === 'out' && !state.presenceUnavailable ? person.note : '';
+      return `<li><span class="rt-initial" aria-hidden="true">${person === state.raboon ? icon('paw') : h(person.name.slice(0, 1))}</span><div class="rt-person">${outingName(person.name,h)}<small>${h(note || (person.changedAt ? when(person.changedAt) : 'No check-in'))}${note && person.changedAt ? ' · ' + h(when(person.changedAt)) : ''}</small></div><span class="rt-status status-${['in', 'out'].includes(person.status) ? person.status : 'unknown'}">${h(stateLabel(person.status))}</span>${person === state.raboon || (user === 'Niffe' && person.name !== user) ? iconAction('Update presence for ' + person.name, 'presence', person.name, 'edit') : ''}</li>`;
+    })
     .join('');
   const unavailable = state.presenceUnavailable ? '<p class="rt-empty" role="status">Shared presence unavailable. Showing saved statuses.</p>' : '';
   return section('House presence', unavailable + `<ul class="rt-presence">${rows}</ul>`);
@@ -470,7 +472,8 @@ function presenceDialog(ctx, person) {
             person.status,
           ),
         )) +
-      field('Outing note (optional)', input('note', 'text', person.note, 'maxlength="160"')) +
+      field('Outing note (optional)', input('note', 'text', person.status === 'out' ? person.note : '', 'maxlength="160" aria-describedby="outing-visibility"')) +
+      '<p id="outing-visibility" class="access-hint">Anyone viewing the house dashboard can read this note while the status is Out.</p>' +
       save(),
     (f) =>
       ctx.mutate('presence.set', {
@@ -481,7 +484,9 @@ function presenceDialog(ctx, person) {
   );
   if (!own && form) {
     const update = () => {
-      form.elements.note.closest('label').hidden = value(form, 'status') !== 'out';
+      const hidden = value(form, 'status') !== 'out';
+      form.elements.note.closest('label').hidden = hidden;
+      form.querySelector('#outing-visibility').hidden = hidden;
     };
     form.elements.status.addEventListener('change', update);
     update();
@@ -653,11 +658,15 @@ export function renderShared(root, view, ctx) {
           : view === 'settings'
             ? settings(state, user)
             : renderHouse(state, user);
+  const focusedOuting = root.contains(document.activeElement) && document.activeElement.dataset.outingPerson;
   root.innerHTML = `<div class="rt-view">${content}</div>`;
+  if (focusedOuting) root.querySelector(`[data-outing-person="${CSS.escape(focusedOuting)}"]`)?.focus({ preventScroll:true });
   if (view === 'settings') ctx.onSettingsExtras?.(root.querySelector('[data-settings-extras]'));
   // Bind to this render only. Replacing the view removes its event delegation.
   const container = root.querySelector('.rt-view');
   container.addEventListener('click', async (e) => {
+    const personName = e.target.closest('button[data-outing-person]')?.dataset.outingPerson;
+    if (personName) return openOutingNote(ctx, personName);
     const button = e.target.closest('button[data-action]');
     if (!button || !container.contains(button)) return;
     const { action: name, id } = button.dataset;

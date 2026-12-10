@@ -317,6 +317,10 @@ fieldset {
   font-size: 0.92rem;
   margin-block: 8px;
 }
+.outing-name { max-width:100%; min-height:24px; padding:0; border:0; border-radius:3px; background:transparent; color:var(--text); font:inherit; text-align:left; text-decoration:underline; text-decoration-color:var(--lavender); text-underline-offset:.18em; cursor:pointer; }
+.outing-name:hover,.outing-name:focus-visible { color:var(--lavender); }
+.rt-person .outing-name { font-weight:600; justify-self:start; }
+.outing-detail { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
 .entry-frame {
   margin-block: clamp(26px, 6vh, 66px);
   display: grid;

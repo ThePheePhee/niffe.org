@@ -1,6 +1,7 @@
 import { icon } from './icons.js';
 import { appRoot, appURL } from './app-path.js';
 import { renderShared } from './shared.js';
+import { updateOutingNote } from './outing-note.js';
 import { renderAlbum } from './album.js';
 import { attachAccountSettings } from './account-settings.js';
 import { renderPractice, resetPracticeView } from './practice.js';
@@ -84,8 +85,12 @@ function showSample(metadata) {
   if (sample) {
     const date = new Date(sample.now.slice(0,10) + 'T12:00:00Z');
     const day = new Intl.DateTimeFormat('en-NZ', {timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(date);
-    const sharedDemo = location.origin === 'https://niffe.org' && document.querySelector('meta[name="retreat-presence-relay"]');
-    info.textContent = [sample.label, day, ...(sample.localOnly ? [sharedDemo ? 'Roster and album shared · Journal on this device' : 'Changes stay in this browser.'] : [])].join(' · ');
+    if (sample.sharedLive) {
+      info.textContent = [sample.label, 'Test date ' + day, 'House updates shared live'].join(' · ');
+    } else {
+      const sharedDemo = location.origin === 'https://niffe.org' && document.querySelector('meta[name="retreat-presence-relay"]');
+      info.textContent = [sample.label, day, ...(sample.localOnly ? [sharedDemo ? 'Roster and album shared · Journal on this device' : 'Changes stay in this browser.'] : [])].join(' · ');
+    }
   } else info.textContent = '';
   clock();
 }
@@ -95,6 +100,7 @@ function connection(message = '') {
 }
 function stale() {
   offline = true;
+  updateOutingNote(dialog.firstElementChild, null);
   connection(
     lastSync
       ? 'Offline · Showing the last update at ' +
@@ -462,6 +468,7 @@ async function refresh(force = false) {
       privateRows = privateResult.entries;
     }
     const next = display ? result : result.state;
+    if (dialog.open) updateOutingNote(dialog.firstElementChild, next);
     showSample(next.sample);
     const signature = (s) => (s ? JSON.stringify({ ...s, now: s.now?.slice(0, 16) }) : '');
     changed = signature(next) !== signature(state) || JSON.stringify(privateRows) !== JSON.stringify(entries);
@@ -480,6 +487,7 @@ async function refresh(force = false) {
     }
   } catch (e) {
     if (stamp !== epoch || seq !== requestNumber) return;
+    if (dialog.open) updateOutingNote(dialog.firstElementChild, null);
     if (display && [401, 403].includes(e.status)) {
       state = null;
       closeDialog();
@@ -589,7 +597,7 @@ window.addEventListener('pageshow', (e) => {
   }
 });
 function poll() {
-  if (!document.hidden && (display || !dialog.open) && !loadingAuth && (user || display)) refresh().catch(() => {});
+  if (!document.hidden && (display || !dialog.open || dialog.firstElementChild?.dataset.outingViewer) && !loadingAuth && (user || display)) refresh().catch(() => {});
 }
 document.addEventListener('visibilitychange', poll);
 setInterval(poll, 12000);

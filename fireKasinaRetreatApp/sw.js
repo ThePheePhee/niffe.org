@@ -2,13 +2,13 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = 'fire-kasina:' + root.pathname + ':';
-const SHELL = namespace + 'shell:test-a378e07742e1',
+const SHELL = namespace + 'shell:test-e584f472a2e8',
   DEVICE = root.pathname === '/' ? 'fk-device' : namespace + 'device',
   BINDING = atRoot('.push-binding');
 const assets = [
   'display.html','account-sample.json','house-sample.json','house-view.json','member-seed.json','sample-api.js','sql-wasm-browser.wasm',
   './', 'app.js', 'app-path.js', 'account-settings.js', 'icons.js', 'time.js', 'style.css', 'shared.css', 'shared.js',
-  'duty-alert.js', 'chore-balance.js', 'house-display.js', 'house-display.css',
+  'duty-alert.js', 'chore-balance.js', 'house-display.js', 'house-display.css', 'outing-note.js',
   'notifications.js', 'arrival.js', 'practice.js', 'practice-stats.js', 'practice.css',
   'practice-voice.js', 'practice-images.js', 'practice-backup.js', 'backup-format.js', 'journal-mail.js', 'album.js',
   'whangaparaoa-coast.webp', 'mark.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png',
