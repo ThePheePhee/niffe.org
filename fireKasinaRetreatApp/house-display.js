@@ -43,6 +43,12 @@ export function renderHouseDisplay(root, ctx) {
   const announcements = [...state.announcements].sort((a, b) => b.start.localeCompare(a.start));
   const events = state.events,
     gaps = state.gaps;
+  const roster = [...state.people, state.raboon];
+  function presenceControl(p) {
+    const next = p.status === 'in' ? 'out' : 'in';
+    const label = p.status === 'unknown' ? p.name + ': choose in or out' : p.name + ': ' + status[p.status] + '. Mark ' + next;
+    return `<button type="button" class="hd-state hd-${p.status}" data-presence-name="${h(p.name)}" aria-label="${h(label)}" title="${h(label)}">${h(status[p.status])}<span aria-hidden="true"> ⇄</span></button>`;
+  }
   const viewButton = (key, label) =>
     `<button type="button" class="hd-more" data-board-detail="${key}" aria-label="${h(title[key] + ' details')}" aria-haspopup="dialog">${h(label)}</button>`;
   function panelHead(key, label, button) {
@@ -66,6 +72,7 @@ export function renderHouseDisplay(root, ctx) {
       ${rows.length ? `<ul>${body}</ul>` : empty(fallback)}</section>`;
   }
   const focusKey = root.contains(document.activeElement) && document.activeElement.dataset.boardDetail;
+  const focusPerson = root.contains(document.activeElement) && document.activeElement.dataset.presenceName;
   root.classList.add('house-display');
   const mealDate = nextMeal ? (nextMeal.date === today ? 'Today' : briefDate(nextMeal.date)) : '';
   const firstGap = gaps[0];
@@ -83,7 +90,8 @@ export function renderHouseDisplay(root, ctx) {
         }
       </section>
       <section class="hd-people">${panelHead('people', title.people, 'Check-in times')}
-        <ul>${state.people.map((p) => `<li><span>${h(p.name)}</span><strong class="hd-state hd-${['in', 'out'].includes(p.status) ? p.status : 'unknown'}">${h(status[p.status])}</strong></li>`).join('')}</ul>
+        ${state.presenceUnavailable ? '<p class="hd-sub" role="status">Shared presence unavailable. Showing saved statuses.</p>' : ''}
+        <ul>${roster.map((p) => `<li><span>${h(p.name)}</span>${presenceControl(p)}</li>`).join('')}</ul>
       </section>
     </div>
     <div class="hd-house-facts${firstGap ? '' : ' hd-no-gaps'}">
@@ -112,7 +120,7 @@ export function renderHouseDisplay(root, ctx) {
         detailRow('Meal cleaner', nextMeal.cleaner || 'Unassigned')
       );
     if (key === 'people')
-      return state.people
+      return roster
         .map((p) =>
           detailRow(p.name, join(status[p.status], p.changedAt ? stamp(p.changedAt) : 'No check-in')),
         )
@@ -124,10 +132,25 @@ export function renderHouseDisplay(root, ctx) {
     const rows = key === 'announcements' ? announcements : events;
     return rows.map((n) => detailRow(n.title, timeRange(n.start, n.end))).join('');
   }
-  root.querySelector('.hd-board').addEventListener('click', (event) => {
+  root.querySelector('.hd-board').addEventListener('click', async (event) => {
+    const button = event.target.closest('button[data-presence-name]');
+    if (button) {
+      const person = roster.find(p => p.name === button.dataset.presenceName);
+      const save = status => ctx.mutate('presence.set', { name: person.name, status });
+      if (person.status === 'unknown') {
+        ctx.openDialog(person.name + '’s presence', '<div class="actions"><button class="btn" type="submit" value="in">Mark in</button><button class="btn" type="submit" value="out">Mark out</button></div>', (_form, submitter) => save(submitter.value));
+      } else {
+        button.disabled = true;
+        try { await save(person.status === 'in' ? 'out' : 'in'); }
+        catch (error) { ctx.toast(error.message); }
+        finally { button.disabled = false; }
+      }
+      return;
+    }
     const key = event.target.closest('button[data-board-detail]')?.dataset.boardDetail;
     if (!key) return;
     ctx.openDialog(title[key], `<ul class="hd-detail-list">${detailRows(key)}</ul>`, () => {});
   });
   if (focusKey) root.querySelector(`[data-board-detail="${focusKey}"]`)?.focus({ preventScroll: true });
+  if (focusPerson) root.querySelector(`[data-presence-name="${CSS.escape(focusPerson)}"]`)?.focus({ preventScroll: true });
 }

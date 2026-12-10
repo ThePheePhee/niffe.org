@@ -180,13 +180,14 @@ function ownPresence(state, user) {
     : '';
 }
 function presencePanel(state, user) {
-  const rows = state.people
+  const rows = [...state.people, state.raboon]
     .map(
       (person) =>
-        `<li><span class="rt-initial" aria-hidden="true">${h(person.name.slice(0, 1))}</span><div class="rt-person"><strong>${h(person.name)}</strong><small>${h(person.note || (person.changedAt ? when(person.changedAt) : 'No check-in'))}${person.note && person.changedAt ? ' · ' + h(when(person.changedAt)) : ''}</small></div><span class="rt-status status-${['in', 'out'].includes(person.status) ? person.status : 'unknown'}">${h(stateLabel(person.status))}</span>${user === 'Niffe' && person.name !== user ? iconAction('Correct presence for ' + person.name, 'presence', person.name, 'edit') : ''}</li>`,
+        `<li><span class="rt-initial" aria-hidden="true">${person === state.raboon ? icon('paw') : h(person.name.slice(0, 1))}</span><div class="rt-person"><strong>${h(person.name)}</strong><small>${h(person.note || (person.changedAt ? when(person.changedAt) : 'No check-in'))}${person.note && person.changedAt ? ' · ' + h(when(person.changedAt)) : ''}</small></div><span class="rt-status status-${['in', 'out'].includes(person.status) ? person.status : 'unknown'}">${h(stateLabel(person.status))}</span>${person === state.raboon || (user === 'Niffe' && person.name !== user) ? iconAction('Update presence for ' + person.name, 'presence', person.name, 'edit') : ''}</li>`,
     )
     .join('');
-  return section('House presence', `<ul class="rt-presence">${rows}</ul>`);
+  const unavailable = state.presenceUnavailable ? '<p class="rt-empty" role="status">Shared presence unavailable. Showing saved statuses.</p>' : '';
+  return section('House presence', unavailable + `<ul class="rt-presence">${rows}</ul>`);
 }
 function walkSummary(walk, state, editable) {
   return `<div class="rt-walk-summary"><div class="rt-medallion">${icon('paw')}</div><div><strong>${walk ? h(elapsed(walk.at, state.now)) : 'No walk recorded'}</strong>${walk ? `<p>${h(when(walk.at))} · ${h(walk.by)}</p>` : ''}</div>${editable ? action('Log walk', 'walk-new', { cls: 'rt-inset-btn' }) : ''}</div>`;
@@ -690,7 +691,7 @@ export function renderShared(root, view, ctx) {
         case 'presence':
           return presenceDialog(
             ctx,
-            state.people.find((p) => p.name === id),
+            id === state.raboon.name ? state.raboon : state.people.find((p) => p.name === id),
           );
         case 'duty':
           return dutyDialog(ctx, find(state.duties));

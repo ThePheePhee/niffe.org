@@ -1,6 +1,9 @@
 import { icon } from './icons.js';
 import { wallMinute, aucklandEpoch } from './time.js';
 import { duration, shiftDay, dayLabel, summarize, types } from './practice-stats.js';
+import { attachVoice, listenToSession, voiceFields } from './practice-voice.js';
+import { backupControls } from './practice-backup.js';
+import { attachImages, imageFields, viewImages } from './practice-images.js';
 let tab = 'dashboard',
   length = 7,
   end = null,
@@ -33,6 +36,8 @@ function editSession(ctx, entry) {
     <label class="field">Duration in minutes<input type="number" name="minutes" min="1" max="1440" required inputmode="numeric" value="${minutes}"></label>
     <fieldset class="type-picker"><legend>Practice type</legend>${types.map((t) => `<label><input type="radio" name="type" value="${t}" ${t === type ? 'checked' : ''}>${t}</label>`).join('')}</fieldset>
     <label class="field">Notes <span class="optional">Optional</span><textarea name="notes" rows="3" maxlength="2000">${ctx.escape(entry?.notes || '')}</textarea></label>
+    ${voiceFields}
+    ${imageFields}
     <div class="actions practice-form-actions">${entry ? '<button type="button" class="btn" data-remove>Delete</button>' : ''}<button class="btn primary" type="submit">Save session</button></div>`,
     async (f) => {
       const v = f.elements;
@@ -44,6 +49,8 @@ function editSession(ctx, entry) {
           minutes: Number(v.minutes.value),
           type: v.type.value,
           notes: v.notes.value,
+          ...(await voiceChange()),
+          ...(await imageChange()),
         },
       });
       end = v.date.value > ctx.state.today ? ctx.state.today : end || ctx.state.today;
@@ -54,6 +61,8 @@ function editSession(ctx, entry) {
       ctx.toast('Session saved');
     },
   );
+  const voiceChange = attachVoice(form, ctx, entry);
+  const imageChange = attachImages(form, ctx, entry);
   form.querySelector('[data-remove]')?.addEventListener('click', () => {
     ctx.openDialog(
       'Delete session?',
@@ -82,7 +91,7 @@ function sessionRow(entry, ctx, segment, day) {
     segment && segment.minutes !== entry.minutes
       ? duration(segment.minutes) + ' of ' + duration(entry.minutes)
       : duration(entry.minutes);
-  return `<li class="session-row"><div><span class="session-time">${from} – ${until}${overnight ? ' (+1 day)' : ''}</span><span class="session-meta">${ctx.escape(entry.type)} · ${minutes}</span>${entry.notes ? `<p class="session-note">${ctx.escape(entry.notes)}</p>` : ''}</div><button class="icon-btn" data-edit="${entry.id}" aria-label="Edit ${entry.type} session at ${entry.start.slice(11, 16)}">${icon('edit')}</button></li>`;
+  return `<li class="session-row"><div><span class="session-time">${from} – ${until}${overnight ? ' (+1 day)' : ''}</span><span class="session-meta">${ctx.escape(entry.type)} · ${minutes}</span>${entry.notes ? `<p class="session-note">${ctx.escape(entry.notes)}</p>` : ''}${entry.audio ? `<button type="button" class="btn voice-listen" data-listen="${entry.id}">Play voice note</button>` : ''}${entry.images?.length ? `<button type="button" class="btn voice-listen" data-images="${entry.id}">View ${entry.images.length} ${entry.images.length === 1 ? 'image' : 'images'}</button>` : ''}</div><button class="icon-btn" data-edit="${entry.id}" aria-label="Edit ${entry.type} session at ${entry.start.slice(11, 16)}">${icon('edit')}</button></li>`;
 }
 function dayTimeline(day) {
   const percent = (instant) => (100 * (instant - day.from)) / (day.until - day.from);
@@ -152,8 +161,8 @@ function dashboard(ctx) {
 export function renderPractice(root, ctx) {
   root.className = 'app-page practice-view';
   root.innerHTML = `<header class="practice-hero"><div><p class="eyebrow">${icon('lock')} Private · ${ctx.escape(ctx.user)}</p><h1>Practice log</h1></div><button class="btn primary" data-act="add">${icon('plus')} Log session</button></header>
-    <div class="practice-tabs" role="group" aria-label="Practice view"><button data-tab="dashboard" aria-pressed="${tab === 'dashboard'}">${icon('chart')}Dashboard</button><button data-tab="history" aria-pressed="${tab === 'history'}">${icon('history')}History</button></div>
-    ${tab === 'dashboard' ? dashboard(ctx) : history(ctx)}`;
+    <div class="practice-tabs" role="group" aria-label="Practice view"><button data-tab="dashboard" aria-pressed="${tab === 'dashboard'}">${icon('chart')}Dashboard</button><button data-tab="history" aria-pressed="${tab === 'history'}">${icon('history')}History</button><button data-tab="backups" aria-pressed="${tab === 'backups'}">${icon('lock')}Backups</button></div>
+    ${tab === 'dashboard' ? dashboard(ctx) : tab === 'history' ? history(ctx) : '<div data-backups></div>'}`;
   // Bind to current controls so another screen cannot retain private entries through a root listener.
   for (const b of root.querySelectorAll('button'))
     b.addEventListener('click', () => {
@@ -165,6 +174,20 @@ export function renderPractice(root, ctx) {
         editSession(
           ctx,
           ctx.entries.find((e) => e.id === Number(b.dataset.edit)),
+        );
+        return;
+      }
+      if (b.dataset.images) {
+        viewImages(
+          ctx,
+          ctx.entries.find((e) => e.id === Number(b.dataset.images)),
+        );
+        return;
+      }
+      if (b.dataset.listen) {
+        listenToSession(
+          ctx,
+          ctx.entries.find((e) => e.id === Number(b.dataset.listen)),
         );
         return;
       }
@@ -202,4 +225,5 @@ export function renderPractice(root, ctx) {
     const gap = active.getBoundingClientRect().right - scroller.getBoundingClientRect().right;
     if (gap > 0) scroller.scrollLeft += gap + 12;
   }
+  if (tab === 'backups') backupControls(root.querySelector('[data-backups]'), ctx);
 }

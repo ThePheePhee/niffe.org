@@ -1,7 +1,10 @@
 import { icon } from './icons.js';
 import { appRoot, appURL } from './app-path.js';
 import { renderShared } from './shared.js';
+import { renderAlbum } from './album.js';
 import { renderPractice, resetPracticeView } from './practice.js';
+import { renderArrivalSettings, syncArrival, clearArrival } from './arrival.js';
+import { checkDailyBackup, clearBackupSession } from './practice-backup.js';
 import { renderNotifications, syncPushBinding, clearPushBinding } from './notifications.js';
 
 const main = document.querySelector('#main'),
@@ -15,6 +18,7 @@ const views = {
   shopping: 'Shopping',
   walks: 'Raboon’s walks',
   practice: 'Practice log',
+  album: 'Photo album',
   settings: 'Settings',
 };
 const display = ['display', 'display.html'].some((path) => location.pathname === appURL(path).pathname);
@@ -69,7 +73,8 @@ function showSample(metadata) {
   if (sample) {
     const date = new Date(sample.now.slice(0,10) + 'T12:00:00Z');
     const day = new Intl.DateTimeFormat('en-NZ', {timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(date);
-    info.textContent = [sample.label, day, ...(sample.localOnly ? ['Changes stay in this browser.'] : [])].join(' · ');
+    const sharedDemo = location.origin === 'https://niffe.org' && document.querySelector('meta[name="retreat-presence-relay"]');
+    info.textContent = [sample.label, day, ...(sample.localOnly ? [sharedDemo ? 'Roster and album shared · Journal on this device' : 'Changes stay in this browser.'] : [])].join(' · ');
   } else info.textContent = '';
   clock();
 }
@@ -107,7 +112,7 @@ async function api(path, options = {}) {
       method: options.method || 'GET',
       credentials: 'same-origin',
       cache: 'no-store',
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(path === '/api/practice/save' || path.startsWith('/api/album') || path === '/api/practice/export' ? 90000 : 15000),
       headers: {
         ...(options.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...(user && options.method === 'POST' ? { 'X-Retreat-Account': encodeURIComponent(user) } : {}),
@@ -128,6 +133,8 @@ async function api(path, options = {}) {
 }
 function clearIdentity() {
   epoch++;
+  clearArrival();
+  clearBackupSession();
   requestNumber++;
   user = null;
   state = null;
@@ -184,11 +191,17 @@ function navigate(newView) {
   location.hash = newView;
 }
 async function mutate(action, data) {
-  await api('/api/shared', { method: 'POST', body: { action, data } });
+  if (display) {
+    if (action !== 'presence.set') throw new Error('The house display can only update presence.');
+    await api('/api/display/presence', { method: 'POST', body: data, headers: { Authorization: 'Bearer ' + displayKey } });
+  } else await api('/api/shared', { method: 'POST', body: { action, data } });
   await refresh(true);
 }
-const ctx = () => ({
+function ctx() {
+  const stamp = epoch, owner = user;
+  return {
   user,
+  isCurrent: () => user === owner && epoch === stamp,
   state,
   entries,
   api,
@@ -200,17 +213,19 @@ const ctx = () => ({
   escape: esc,
   toast,
   onSettingsExtras,
-});
+  };
+}
 function onSettingsExtras(container) {
   const options = document.createElement('div');
   container.append(options);
   renderNotifications(options, ctx());
+  renderArrivalSettings(container, ctx());
   const account = document.createElement('section');
   account.className = 'panel settings-access';
   const displayControls = state.sample?.localOnly
     ? '<button class="btn" data-display>Show test display link</button>'
     : '<button class="btn" data-make>Create or replace link</button><button class="btn" data-revoke>Revoke link</button>';
-  account.innerHTML = `${user === 'Niffe' ? '<h2>House display link</h2><p>Anyone with the link can view the house display.</p><div class="actions">'+displayControls+'</div>' : ''}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><button class="btn" data-logout>Sign out</button></div>`;
+  account.innerHTML = `${user === 'Niffe' ? '<h2>House display link</h2><p>Anyone with the link can view the display and update house presence.</p><div class="actions">'+displayControls+'</div>' : ''}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><button class="btn" data-logout>Sign out</button></div>`;
   container.append(account);
   account.querySelector('[data-logout]').onclick = () =>
     openDialog(
@@ -331,7 +346,8 @@ function render(force = false) {
     rendered = '';
     return;
   }
-  if (view === 'practice') renderPractice(main, ctx());
+  if (view === 'album') renderAlbum(main,ctx());
+  else if (view === 'practice') renderPractice(main, ctx());
   else renderShared(main, view, ctx());
   rendered = view;
 }
@@ -374,6 +390,11 @@ async function refresh(force = false) {
     lastSync = Date.now();
     connection();
     if (force || changed || rendered !== view) render();
+    else if (view === 'album') main.querySelector('[data-album]')?.refreshAlbum();
+    if (!display && user) {
+      syncArrival(ctx());
+      Promise.resolve(checkDailyBackup(ctx())).catch(() => {});
+    }
   } catch (e) {
     if (stamp !== epoch || seq !== requestNumber) return;
     if (display && [401, 403].includes(e.status)) {
@@ -448,6 +469,9 @@ window.addEventListener('online', () => {
   (user || display ? refresh(true) : restore()).catch((e) => toast(e.message));
 });
 window.addEventListener('offline', stale);
+window.addEventListener('storage', (event) => {
+  if (browserSample && event.key?.includes(':presence:')) poll();
+});
 window.addEventListener('pageshow', (e) => {
   if (e.persisted && !display) {
     clearIdentity();

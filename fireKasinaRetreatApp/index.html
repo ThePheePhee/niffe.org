@@ -2,6 +2,7 @@
 <html lang="en-NZ">
   <head>
     <meta name="retreat-sample" content="local">
+    <meta name="retreat-presence-relay" content="https://fire-kasina-retreat-test-roster.niffe.chatgpt.site/presence">
     <meta name="retreat-edition" content="13251aa1836dd713115609c7">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -32,6 +33,11 @@
     <aside id="sample-info" hidden></aside>
     <nav id="navigation" aria-label="Retreat" hidden></nav>
     <aside id="connection" role="status" hidden></aside>
+    <aside id="arrival-prompt" class="arrival-prompt" aria-live="polite" hidden>
+      <strong>Back at the house?</strong>
+      <button class="btn primary" data-arrived>I’m in</button>
+      <button class="btn" data-later>Later</button>
+    </aside>
     <main id="main" tabindex="-1"><p class="loading">Opening retreat…</p></main>
     <dialog id="dialog"><form></form></dialog>
     <div id="toast" role="status" hidden></div>

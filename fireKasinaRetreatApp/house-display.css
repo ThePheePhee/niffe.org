@@ -175,10 +175,21 @@ body:has(.hd-board) #connection {
   padding: clamp(0.28rem, 0.75vh, 0.6rem) 0;
 }
 .hd-state {
+  border: 1px solid #806e87;
+  border-radius: 6px;
+  background: transparent;
+  min-height: 34px;
+  min-width: 49px;
+  padding: 0.2rem 0.35rem;
   font-size: 0.85rem;
   font-weight: 450;
   line-height: 1.25;
   color: var(--muted);
+}
+.hd-state:hover, .hd-state:focus-visible { border-color: var(--lavender); }
+.hd-state span { font-size: 0.78rem; }
+@media (min-width: 560px) and (max-height: 840px) {
+  .hd-state { min-height: 27px; padding-block: 0.05rem; }
 }
 .hd-in {
   color: var(--lavender, #c49bd6);

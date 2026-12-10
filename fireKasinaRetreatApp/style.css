@@ -486,6 +486,25 @@ dialog form {
   justify-content: space-between;
   margin-top: 12px;
 }
+.album-head {display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;}
+.album-head h1 {margin:0;}
+.album-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); gap:1.1rem; margin:1.5rem 0;}
+.album-card {border:1px solid var(--line); background:#201923; color:var(--text); padding:0 0 1rem; border-radius:12px; overflow:hidden; text-align:left;}
+.album-card img {display:block; width:100%; aspect-ratio:4/3; object-fit:cover;}
+.album-card span,.album-card small {display:block; padding:.65rem .9rem 0; overflow-wrap:anywhere;}
+.album-card small {padding-top:.2rem; color:var(--muted);}
+.album-full,.album-preview {max-width:100%; max-height:56dvh; object-fit:contain; margin:auto; border-radius:8px;}
+.album-preview {max-height:220px;}
+.arrival-prompt {
+  background: #211a26;
+  border-bottom: 1px solid #624c67;
+  padding: .7rem 4vw;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+.arrival-prompt[hidden] { display: none; }
 #connection {
   padding: 10px 5%;
   background: #302138;
@@ -630,7 +649,7 @@ dialog form {
 @media (max-width: 620px) {
   .nav-inner {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     padding: 2px 12px 0;
   }
@@ -643,6 +662,7 @@ dialog form {
   .nav-full {
     display: none;
   }
+  .nav-inner a {flex-direction:column; gap:2px; font-size:.8rem; padding:5px 0;}
   .nav-short {
     display: inline;
   }
