@@ -47,33 +47,93 @@
   scroll-behavior: auto !important;
   accent-color: #111 !important;
 }
-:root[data-eink] :is(body,dialog,input,select,textarea,option,.mast,#navigation,#toast,#connection,.skip,.arrival-prompt) {
+:root[data-eink] body,
+:root[data-eink] dialog,
+:root[data-eink] input,
+:root[data-eink] select,
+:root[data-eink] textarea,
+:root[data-eink] option,
+:root[data-eink] .mast,
+:root[data-eink] #navigation,
+:root[data-eink] #toast,
+:root[data-eink] #connection,
+:root[data-eink] .skip,
+:root[data-eink] .arrival-prompt {
   background-color: white !important;
 }
-:root[data-eink] :is(input,textarea)::placeholder { color: #555; opacity: 1; }
-:root[data-eink] :is(img,video,canvas,input[type=color]) { filter: grayscale(1); }
-:root[data-eink] dialog::backdrop { background: rgb(0 0 0 / 30%); }
+:root[data-eink] input::placeholder,
+:root[data-eink] textarea::placeholder { color: #555; opacity: 1; }
+:root[data-eink] img,
+:root[data-eink] video,
+:root[data-eink] canvas,
+:root[data-eink] input[type=color] { filter: grayscale(1); }
+:root[data-eink] dialog::backdrop { background: rgba(0, 0, 0, .3); }
 :root[data-eink] dialog { border: 2px solid #111 !important; }
 :root[data-eink] .entry-art { border: 1px solid; }
 :root[data-eink] .practice-view .practice-hero { min-height: 0; padding: clamp(14px, 2.4vw, 28px); border-radius:3px; }
-:root[data-eink] :is(.clock-mark,.ember-rule) { display: none; }
+:root[data-eink] .clock-mark,
+:root[data-eink] .ember-rule { display: none; }
 :root[data-eink] .hd-in::before, :root[data-eink] .hd-out::before { display:none; }
-:root[data-eink] :is(.panel,.rt-section,.rt-meal,.hd-meal,.hd-people,.hd-house-facts,.hd-bulletin,.entry-frame,#toast,.btn,.person-chip) { border-radius: 3px; }
-:root[data-eink] :is(.btn,.rt-btn,.hd-more,.hd-state,.rt-tag,.rt-status) { border: 1px solid; }
-:root[data-eink] :is(.btn.primary,.rt-btn.primary) { border: 2px solid #111 !important; font-weight: 700; }
-:root[data-eink] :is([aria-current=page],[aria-pressed=true],.is-active,.rt-check.checked) { font-weight: 750; }
-:root[data-eink] :is([aria-current=page],[aria-pressed=true],.is-active) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+:root[data-eink] .panel,
+:root[data-eink] .rt-section,
+:root[data-eink] .rt-meal,
+:root[data-eink] .hd-meal,
+:root[data-eink] .hd-people,
+:root[data-eink] .hd-house-facts,
+:root[data-eink] .hd-bulletin,
+:root[data-eink] .entry-frame,
+:root[data-eink] #toast,
+:root[data-eink] .btn,
+:root[data-eink] .person-chip { border-radius: 3px; }
+:root[data-eink] .btn,
+:root[data-eink] .rt-btn,
+:root[data-eink] .hd-more,
+:root[data-eink] .hd-state,
+:root[data-eink] .rt-tag,
+:root[data-eink] .rt-status { border: 1px solid; }
+:root[data-eink] .btn.primary,
+:root[data-eink] .rt-btn.primary { border: 2px solid #111 !important; font-weight: 700; }
+:root[data-eink] [aria-current=page],
+:root[data-eink] [aria-pressed=true],
+:root[data-eink] .is-active,
+:root[data-eink] .rt-check.checked { font-weight: 750; }
+:root[data-eink] [aria-current=page],
+:root[data-eink] [aria-pressed=true],
+:root[data-eink] .is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
 :root[data-eink] .nav-inner a:not([aria-current]),
 :root[data-eink] .practice-tabs button:not([aria-pressed=true]) { border-bottom-color: transparent !important; }
 :root[data-eink] .hd-in, :root[data-eink] .status-in { border: 2px solid #111 !important; font-weight: 700; }
 :root[data-eink] .hd-unknown, :root[data-eink] .status-unknown { border-style:dashed; }
 :root[data-eink] .hd-state { box-sizing: border-box; }
-:root[data-eink] :is(.bar-stick,.type-track i) { background-color:#333 !important; }
+:root[data-eink] .bar-stick,
+:root[data-eink] .type-track i { background-color:#333 !important; }
 :root[data-eink] .day-bar[aria-pressed=true] .bar-stick { background-color:#000 !important; }
 :root[data-eink] .type-track { outline:1px solid #555; outline-offset:-1px; }
 :root[data-eink] .sketch-cursor { border:2px dashed #111 !important; background-color:white !important; }
-:root[data-eink] :is(.form-error,[aria-invalid=true]) { border-left: 3px solid #111 !important; padding-left:.45rem; }
+:root[data-eink] .form-error,
+:root[data-eink] [aria-invalid=true] { border-left: 3px solid #111 !important; padding-left:.45rem; }
 :root[data-eink] :disabled { color:#555 !important; opacity:1; border-style:dashed; }
 :root[data-eink] :focus-visible { outline: 3px solid #111 !important; outline-offset: 2px; }
 :root[data-eink] .walk-elapsed { display: none; }
 :root[data-eink] .walk-when { font-weight: 650; }
+
+/* Older reader WebViews support grid gaps but ignore gaps between flex items. */
+:root[data-eink] .wordmark,
+:root[data-eink] .access-switch,
+:root[data-eink] .signin-foot,
+:root[data-eink] .eink-control,
+:root[data-eink] .hd-people .outing-name,
+:root[data-eink] .hd-bulletin-row { column-gap: 0; }
+:root[data-eink] .wordmark img { margin-right: .44em; }
+:root[data-eink] .access-switch > button,
+:root[data-eink] .outing-preview { margin-left: .4em; }
+:root[data-eink] .signin-foot > span + span { margin-left: 9px; }
+:root[data-eink] .eink-control input { margin-right: .45rem; }
+:root[data-eink] .hd-bulletin-row time { margin-right: .75rem; }
+
+/* An e-reader sign-in needs little space for the header once the photograph is hidden. */
+@media (max-width: 620px) {
+  :root[data-eink] .entry-frame { min-height: 0; }
+  :root[data-eink] .entry-art { min-height: 0; padding: 14px 21px; border: 0; border-bottom: 1px solid; }
+  :root[data-eink] .entry-copy h1 { font-size: 2rem; margin: 4px 0; }
+}

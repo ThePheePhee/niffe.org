@@ -11,24 +11,25 @@
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Fire Kasina · Retreat house</title>
-    <script src="./eink-init.js?v=6a7d981c54ab"></script>
-    <link rel="icon" href="./favicon.ico?v=6a7d981c54ab" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="./favicon.png?v=6a7d981c54ab" type="image/png" sizes="32x32" />
-    <link rel="icon" href="./mark.svg?v=6a7d981c54ab" type="image/svg+xml" sizes="any" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=6a7d981c54ab" />
+    <script src="./browser-compat.js?v=02df172bc013"></script>
+    <script src="./eink-init.js?v=02df172bc013"></script>
+    <link rel="icon" href="./favicon.ico?v=02df172bc013" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="./favicon.png?v=02df172bc013" type="image/png" sizes="32x32" />
+    <link rel="icon" href="./mark.svg?v=02df172bc013" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=02df172bc013" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="stylesheet" href="./style.css?v=6a7d981c54ab" />
-    <link rel="stylesheet" href="./shared.css?v=6a7d981c54ab" />
-    <link rel="stylesheet" href="./house-display.css?v=6a7d981c54ab" />
-    <link rel="stylesheet" href="./practice.css?v=6a7d981c54ab" />
-    <link rel="stylesheet" href="./eink.css?v=6a7d981c54ab" />
-    <script type="module" src="./app.js?v=6a7d981c54ab"></script>
+    <link rel="stylesheet" href="./style.css?v=02df172bc013" />
+    <link rel="stylesheet" href="./shared.css?v=02df172bc013" />
+    <link rel="stylesheet" href="./house-display.css?v=02df172bc013" />
+    <link rel="stylesheet" href="./practice.css?v=02df172bc013" />
+    <link rel="stylesheet" href="./eink.css?v=02df172bc013" />
+    <script type="module" src="./app.js?v=02df172bc013"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
       <div class="mast-inner">
-        <div class="wordmark"><img src="./mark.svg?v=6a7d981c54ab" width="40" height="40" alt="" />Fire Kasina</div>
+        <div class="wordmark"><img src="./mark.svg?v=02df172bc013" width="40" height="40" alt="" />Fire Kasina</div>
         <div class="mast-meta">
           <span class="clock-mark" aria-hidden="true"></span><span id="clock">Auckland</span
           ><span id="identity"></span>
@@ -43,7 +44,32 @@
       <button class="btn primary" data-arrived>I’m in</button>
       <button class="btn" data-later>Later</button>
     </aside>
-    <main id="main" tabindex="-1"><p class="loading">Opening retreat…</p></main>
+    <main id="main" tabindex="-1" class="entry-frame" data-entry-shell>
+      <div class="entry-art"><div class="entry-copy">
+        <p class="eyebrow"><span class="ember-rule"></span>Christmas 2026</p>
+        <h1>Fire Kasina<br><em>Retreat</em></h1>
+        <p class="place"><span data-icon="pin"></span> Whangaparāoa, Auckland</p>
+      </div></div>
+      <section class="entry-form" aria-labelledby="access-heading"><div class="entry-form-inner">
+        <div class="access-mark" data-icon="lock"></div><h2 id="access-heading" tabindex="-1">Sign in</h2>
+        <p class="access-description" data-recovery-help hidden>Enter the code Niffe gave you and choose a new password.</p>
+        <p class="access-switch"><span data-access-prompt>First visit?</span> <button type="button" data-access-mode="claim">Claim your account</button></p>
+        <form id="signin" method="dialog" novalidate>
+          <label class="field"><span data-name-label>Name</span><input data-field="name" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="64" placeholder="Your first name"></label>
+          <label class="field" data-recovery-code hidden>Reset code<input data-field="code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" disabled></label>
+          <div class="field"><label for="access-password">Password</label><span class="password-wrap"><input data-field="password" id="access-password" type="password" required autocomplete="current-password" placeholder="Your password" maxlength="512"><button type="button" class="icon-btn" id="reveal" aria-label="Show password" aria-pressed="false" data-icon="eye"></button></span>
+            <span id="password-hint" class="access-hint" hidden>Use 8–512 characters.</span>
+          </div>
+          <label class="field" data-confirm-password hidden>Confirm password<input data-field="confirmPassword" type="password" autocomplete="new-password" maxlength="512" disabled></label>
+          <p class="form-error" id="access-error" role="alert" hidden></p>
+          <button type="button" class="btn primary sign-submit">Sign in</button>
+        </form>
+        <p class="access-switch access-recovery">Have a code? <button type="button" data-access-mode="recover">Use a reset code</button></p>
+        <div class="signin-foot"><span data-icon="key"></span><span>Need access? Contact Niffe.</span></div>
+        <label class="eink-control"><input type="checkbox" data-eink-toggle><span>E-ink mode</span></label>
+        <p role="status" data-boot-message hidden>Sign-in is taking longer to load. <a href="">Reload this page</a></p>
+      </div></section>
+    </main>
     <dialog id="dialog"><form></form></dialog>
     <div id="toast" role="status" hidden></div>
     <noscript>Enable JavaScript to open the retreat app.</noscript>
