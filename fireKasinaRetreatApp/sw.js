@@ -2,7 +2,7 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = 'fire-kasina:' + root.pathname + ':';
-const SHELL = namespace + 'shell:test-454a14d799b2',
+const SHELL = namespace + 'shell:test-a378e07742e1',
   DEVICE = root.pathname === '/' ? 'fk-device' : namespace + 'device',
   BINDING = atRoot('.push-binding');
 const assets = [
