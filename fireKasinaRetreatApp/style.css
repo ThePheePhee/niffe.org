@@ -402,10 +402,11 @@ fieldset {
   font-size: clamp(2.6rem, 4.2vw, 4rem);
   line-height: 1;
 }
-.signin-intro {
-  color: #c7b9cd;
-  margin: 13px 0 30px;
-}
+.access-switch { display:flex;align-items:center;flex-wrap:wrap;gap:0 .4rem;color:var(--muted);margin:4px 0 18px; }
+.access-switch button { background:transparent;color:var(--lavender,#c49bd6);border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:.2em; }
+.access-hint { font-size:.86rem;font-weight:400;color:var(--muted); }
+.entry-form input[aria-invalid='true'] { border-color:var(--ember); }
+#access-heading:focus { outline:none; }
 .entry-form .field {
   margin-bottom: 17px;
 }
@@ -589,9 +590,7 @@ dialog form {
   .access-mark {
     display: none;
   }
-  .signin-intro {
-    margin: 8px 0 20px;
-  }
+  .access-switch { margin: 4px 0 12px; }
   .entry-form .field {
     margin-bottom: 13px;
   }

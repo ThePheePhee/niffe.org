@@ -270,14 +270,27 @@ function onSettingsExtras(container) {
     }
   }
 }
-function signIn() {
+function signIn(mode = 'login', firstName = '') {
+  const claiming = mode === 'claim';
+  const heading = claiming ? 'Claim account' : 'Sign in';
   main.className = 'entry-frame';
   main.innerHTML = `<div class="entry-art"><div class="entry-copy"><p class="eyebrow"><span class="ember-rule"></span>Christmas 2026</p><h1>Fire Kasina<br><em>Retreat</em></h1><p class="place">${icon('pin')} Whangaparāoa, Auckland</p></div></div>
-  <section class="entry-form"><div class="entry-form-inner"><div class="access-mark">${icon('lock')}</div><h2>Sign in</h2><p class="signin-intro">Enter your retreat account details.</p>
-  <form id="signin"><label class="field">Name<input name="name" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="64" placeholder="Your name"></label>
-  <label class="field">Password<span class="password-wrap"><input name="password" type="password" required autocomplete="current-password" placeholder="Your password" maxlength="512"><button type="button" class="icon-btn" id="reveal" aria-label="Show password">${icon('eye')}</button></span></label>
-  <p class="form-error" role="alert" hidden></p><button class="btn primary sign-submit">Sign in</button></form><div class="signin-foot">${icon('key')} <span>Need access? Contact Niffe.</span></div></div></section>`;
+  <section class="entry-form" aria-labelledby="access-heading"><div class="entry-form-inner"><div class="access-mark">${icon('lock')}</div><h2 id="access-heading" tabindex="-1">${heading}</h2>
+  <p class="access-switch">${claiming ? 'Already have a password?' : 'First visit?'} <button type="button" data-switch-access>${claiming ? 'Sign in instead' : 'Claim your account'}</button></p>
+  <form id="signin" novalidate>
+  <label class="field">${claiming ? 'First name' : 'Name'}<input name="name" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="64" placeholder="Your first name" value="${esc(firstName)}"></label>
+  <div class="field"><label for="access-password">Password</label><span class="password-wrap"><input id="access-password" name="password" type="password" required autocomplete="${claiming ? 'new-password' : 'current-password'}" placeholder="${claiming ? 'Choose a password' : 'Your password'}" ${claiming ? 'minlength="8" aria-describedby="password-hint"' : ''} maxlength="512"><button type="button" class="icon-btn" id="reveal" aria-label="Show password" aria-pressed="false">${icon('eye')}</button></span>
+  ${claiming ? '<span id="password-hint" class="access-hint">Use 8–512 characters.</span>' : ''}</div>
+  ${claiming ? '<label class="field">Confirm password<input type="password" name="confirmPassword" required autocomplete="new-password" maxlength="512"></label>' : ''}
+  <p class="form-error" id="access-error" role="alert" hidden></p><button class="btn primary sign-submit">${heading}</button></form>
+  <div class="signin-foot">${icon('key')} <span>Need access? Contact Niffe.</span></div></div></section>`;
   const form = main.querySelector('form');
+  const toggle = main.querySelector('[data-switch-access]');
+  const error = form.querySelector('.form-error');
+  toggle.onclick = () => {
+    signIn(claiming ? 'login' : 'claim', form.elements.name.value);
+    main.querySelector('#access-heading').focus();
+  };
   form.querySelector('#reveal').onclick = (event) => {
     const input = form.elements.password;
     input.type = input.type === 'password' ? 'text' : 'password';
@@ -285,29 +298,62 @@ function signIn() {
       'aria-label',
       input.type === 'password' ? 'Show password' : 'Hide password',
     );
+    event.currentTarget.setAttribute('aria-pressed', String(input.type === 'text'));
   };
+  function showError(message, field) {
+    error.textContent = message;
+    error.hidden = false;
+    if (!field) return;
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', field.name === 'password' && claiming ? 'password-hint access-error' : 'access-error');
+    field.focus();
+  }
+  function clearError() {
+    error.hidden = true;
+    for (const field of form.querySelectorAll('[aria-invalid]')) {
+      field.removeAttribute('aria-invalid');
+      if (field.name === 'password' && claiming) field.setAttribute('aria-describedby', 'password-hint');
+      else field.removeAttribute('aria-describedby');
+    }
+  }
+  form.addEventListener('input', clearError);
   form.onsubmit = async (event) => {
     event.preventDefault();
-    const submit = form.querySelector('.sign-submit'),
-      error = form.querySelector('.form-error');
+    const submit = form.querySelector('.sign-submit');
+    if (submit.disabled) return;
+    clearError();
+    const fields = form.elements;
+    const name = fields.name.value.trim();
+    const password = fields.password.value;
+    if (!name) return showError('Enter your first name.', fields.name);
+    if (!password) return showError('Enter your password.', fields.password);
+    if (claiming && (password.length < 8 || password.length > 512))
+      return showError('Use a password between 8 and 512 characters.', fields.password);
+    if (claiming && fields.confirmPassword.value !== password)
+      return showError('Enter the same password in both fields.', fields.confirmPassword);
     submit.disabled = true;
-    error.hidden = true;
+    toggle.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    submit.textContent = claiming ? 'Claiming account…' : 'Signing in…';
     try {
-      const result = await api('/api/login', {
+      const result = await api(claiming ? '/api/claim' : '/api/login', {
         method: 'POST',
-        body: { name: form.elements.name.value, password: form.elements.password.value },
+        body: claiming ? { name, password, confirmPassword: fields.confirmPassword.value } : { name, password },
       });
+      if (!form.isConnected) return;
       epoch++;
       user = result.user;
       bus?.postMessage('identity');
       await refresh(true);
       syncPushBinding(ctx()).catch(() => {});
     } catch (e) {
-      error.textContent = e.message;
-      error.hidden = false;
+      if (form.isConnected) showError(e.message);
       if (user && !state) render(true);
     } finally {
       submit.disabled = false;
+      toggle.disabled = false;
+      form.removeAttribute('aria-busy');
+      submit.textContent = heading;
     }
   };
 }
