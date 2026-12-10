@@ -1,5 +1,6 @@
-import { aucklandEpoch } from "./time.js?v=02df172bc013";
-import { openOutingNote, outingName } from "./outing-note.js?v=02df172bc013";
+import { aucklandEpoch } from "./time.js?v=ee2e1266054d";
+import { openOutingNote, outingName } from "./outing-note.js?v=ee2e1266054d";
+import { attachFoodDownload } from "./food-report.js?v=ee2e1266054d";
 const weekdays = new Intl.DateTimeFormat("en-NZ", {
   timeZone: "UTC",
   weekday: "long",
@@ -68,13 +69,14 @@ export function renderHouseDisplay(root, ctx) {
   const focusKey = root.contains(document.activeElement) && document.activeElement.dataset.boardDetail;
   const focusPerson = root.contains(document.activeElement) && document.activeElement.dataset.presenceName;
   const focusOuting = root.contains(document.activeElement) && document.activeElement.dataset.outingPerson;
+  const focusFood = root.contains(document.activeElement) && document.activeElement.hasAttribute("data-food-download");
   root.classList.add("house-display");
   const mealDate = nextMeal ? nextMeal.date === today ? "Today" : briefDate(nextMeal.date) : "";
   const firstGap = gaps[0];
   const gapCount = gaps.reduce((count, gap) => count + gap.missing.length, 0);
   const gapLabel = firstGap ? join(gapWhen(firstGap), firstGap.name) : "";
   root.innerHTML = `<div class="hd-board">
-    <header class="hd-heading"><h1>House display</h1><p>${h(weekdays.format(dateOf(today)))}</p></header>
+    <header class="hd-heading"><h1>House display</h1><div class="hd-heading-tools"><p>${h(weekdays.format(dateOf(today)))}</p><button class="hd-more" type="button" data-food-download aria-label="Download food summary (CSV)">Food summary (CSV)</button></div></header>
     <div class="hd-top">
       <section class="hd-meal">${panelHead("meal", "Next meal", nextMeal ? "Details" : "")}
         ${nextMeal ? `<div class="hd-meal-main"><div><p>${h(mealDate)}</p><h3>${h(nextMeal.name)}</h3></div><time>${h(nextMeal.time)}</time></div>
@@ -108,6 +110,7 @@ export function renderHouseDisplay(root, ctx) {
     const rows = key === "announcements" ? announcements : events;
     return rows.map((n) => detailRow(n.title, timeRange(n.start, n.end))).join("");
   }
+  attachFoodDownload(root.querySelector("[data-food-download]"), ctx);
   root.querySelector(".hd-board").addEventListener("click", async (event) => {
     var _a2, _b2;
     const name = (_a2 = event.target.closest("button[data-outing-person]")) == null ? void 0 : _a2.dataset.outingPerson;
@@ -143,6 +146,7 @@ export function renderHouseDisplay(root, ctx) {
     if (body.innerHTML !== rows) body.innerHTML = rows;
   }
   if (focusKey) (_a = root.querySelector(`[data-board-detail="${focusKey}"]`)) == null ? void 0 : _a.focus({ preventScroll: true });
+  if (focusFood) root.querySelector("[data-food-download]").focus({ preventScroll: true });
   if (focusPerson) (_b = root.querySelector(`[data-presence-name="${CSS.escape(focusPerson)}"]`)) == null ? void 0 : _b.focus({ preventScroll: true });
   if (focusOuting) (_c = root.querySelector(`[data-outing-person="${CSS.escape(focusOuting)}"]`)) == null ? void 0 : _c.focus({ preventScroll: true });
 }

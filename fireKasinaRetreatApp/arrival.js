@@ -1,4 +1,4 @@
-import { appRoot, appURL } from "./app-path.js?v=02df172bc013";
+import { appRoot, appURL } from "./app-path.js?v=ee2e1266054d";
 const storageKey = (name) => "retreat-arrival:" + appRoot.pathname + ":" + name;
 const toRad = (degrees) => degrees * Math.PI / 180;
 export function distanceMetres(a, b) {

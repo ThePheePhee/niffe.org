@@ -46,6 +46,8 @@ body:has(.hd-board) #connection {
   color: var(--muted);
   font-size: clamp(0.94rem, 1.5vw, 1.15rem);
 }
+.hd-heading-tools { display: flex; align-items: center; flex-wrap: wrap; }
+.hd-heading-tools .hd-more { margin-left: .8rem; }
 .hd-top {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);

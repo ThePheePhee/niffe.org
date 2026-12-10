@@ -1,4 +1,4 @@
-import { fromBase64, toBase64 } from "./backup-format.js?v=02df172bc013";
+import { fromBase64, toBase64 } from "./backup-format.js?v=ee2e1266054d";
 const maxBytes = 3 * 1024 * 1024;
 const supported = /* @__PURE__ */ new Set([
   "audio/webm",

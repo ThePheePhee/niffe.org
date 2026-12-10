@@ -207,6 +207,41 @@ main:focus {
   padding: 40px;
   color: var(--muted);
 }
+.food-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.food-page .panel { min-width: 0; }
+.food-disclosure, .food-summary > p { margin: .65rem 0 1.25rem; color: var(--muted); }
+.food-page fieldset {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.food-page .field { grid-template-columns: auto 1fr; align-items: baseline; }
+.food-page .field select, .food-page .field textarea { grid-column: 1 / -1; }
+.food-optional { font-size: .85rem; font-weight: 400; color: var(--muted); }
+.food-counts, .food-latest { margin: 0 0 1.25rem; }
+.food-counts > div {
+  display: flex;
+  justify-content: space-between;
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.food-counts dd { margin: 0; font-weight: 600; }
+.food-page [data-conflict] { padding: .8rem; border: 1px solid var(--ember); border-radius: 5px; }
+.food-latest { margin-top: .7rem; }
+.food-latest dt { font-weight: 600; }
+.food-latest dd { margin: 0 0 .5rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+@media (max-width: 720px) {
+  .food-columns { grid-template-columns: minmax(0, 1fr); }
+}
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -657,6 +692,10 @@ dialog form {
 }
 .nav-short {
   display: none;
+}
+@media (min-width: 621px) and (max-width: 1040px) {
+  .nav-inner { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; }
+  .nav-inner a { justify-content: center; min-height: 42px; font-size: .9rem; }
 }
 .entry-art {
   background-position: 78% center;

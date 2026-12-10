@@ -1,15 +1,16 @@
 var _a, _b, _c;
-import { icon } from "./icons.js?v=02df172bc013";
-import { boardUpdates } from "./board-updates.js?v=02df172bc013";
-import { appRoot, appURL } from "./app-path.js?v=02df172bc013";
-import { renderShared, currentHouseItems } from "./shared.js?v=02df172bc013";
-import { updateOutingNote } from "./outing-note.js?v=02df172bc013";
-import { renderAlbum } from "./album.js?v=02df172bc013";
-import { attachAccountSettings } from "./account-settings.js?v=02df172bc013";
-import { renderPractice, resetPracticeView } from "./practice.js?v=02df172bc013";
-import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=02df172bc013";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=02df172bc013";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=02df172bc013";
+import { icon } from "./icons.js?v=ee2e1266054d";
+import { boardUpdates } from "./board-updates.js?v=ee2e1266054d";
+import { appRoot, appURL } from "./app-path.js?v=ee2e1266054d";
+import { renderShared, currentHouseItems } from "./shared.js?v=ee2e1266054d";
+import { updateOutingNote } from "./outing-note.js?v=ee2e1266054d";
+import { renderAlbum } from "./album.js?v=ee2e1266054d";
+import { renderPreRetreat } from "./pre-retreat.js?v=ee2e1266054d";
+import { attachAccountSettings } from "./account-settings.js?v=ee2e1266054d";
+import { renderPractice, resetPracticeView } from "./practice.js?v=ee2e1266054d";
+import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=ee2e1266054d";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=ee2e1266054d";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=ee2e1266054d";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -20,6 +21,7 @@ const views = {
   walks: "Raboon\u2019s walks",
   practice: "Practice log",
   album: "Photo album",
+  "pre-retreat": "Pre-retreat form",
   settings: "Settings"
 };
 const browserSample = ((_a = document.querySelector('meta[name="retreat-sample"]')) == null ? void 0 : _a.content) === "local";
@@ -116,7 +118,7 @@ async function api(path, options = {}) {
   if (browserSample) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=02df172bc013") : import("./sample-api.js?v=02df172bc013");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=ee2e1266054d") : import("./sample-api.js?v=ee2e1266054d");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -239,6 +241,12 @@ function ctx() {
     state,
     entries,
     api,
+    readFoodReport: async () => {
+      const result = display ? await api("/api/display/pre-retreat", displayAccess()) : await api("/api/pre-retreat");
+      if (stamp !== epoch || owner !== user || !display && result.user !== owner || !Array.isArray(result.responses))
+        throw new Error("Reopen the food summary to try again.");
+      return result;
+    },
     mutate,
     refresh,
     navigate,
@@ -450,7 +458,7 @@ function render(force = false) {
     nav.dataset.key = navKey;
     nav.hidden = !user || display;
     nav.innerHTML = user && !display ? `<div class="nav-inner">${Object.entries(views).map(
-      ([id, label]) => `<a href="#${id}" aria-label="${label}" ${view === id ? 'aria-current="page"' : ""}>${icon(id)}<span class="nav-full">${label}</span><span class="nav-short">${id === "walks" ? "Walks" : label}</span></a>`
+      ([id, label]) => `<a href="#${id}" aria-label="${label}" ${view === id ? 'aria-current="page"' : ""}>${icon(id)}<span class="nav-full">${label}</span><span class="nav-short">${id === "walks" ? "Walks" : id === "pre-retreat" ? "Pre-retreat" : label}</span></a>`
     ).join("")}</div>` : "";
     identity.innerHTML = user && !display ? `<span class="person-chip">${icon("user")} ${esc(user)}</span>` : "";
   }
@@ -471,12 +479,13 @@ function render(force = false) {
     return;
   }
   if (view === "album") renderAlbum(main, ctx());
+  else if (view === "pre-retreat") renderPreRetreat(main, ctx());
   else if (view === "practice") renderPractice(main, ctx());
   else renderShared(main, view, ctx());
   rendered = view;
 }
 async function refresh(force = false) {
-  var _a2;
+  var _a2, _b2;
   if (!display && !user) return;
   const stamp = epoch, seq = ++requestNumber, current = view;
   try {
@@ -525,6 +534,7 @@ async function refresh(force = false) {
     connection();
     if (force || changed || rendered !== view) render();
     else if (view === "album") (_a2 = main.querySelector("[data-album]")) == null ? void 0 : _a2.refreshAlbum();
+    else if (view === "pre-retreat") (_b2 = main.querySelector("[data-pre-retreat]")) == null ? void 0 : _b2.refreshFood();
     if (!display && user) {
       syncArrival(ctx());
       Promise.resolve(checkDailyBackup(ctx())).catch(() => {
