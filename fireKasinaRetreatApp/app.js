@@ -22,9 +22,19 @@ const views = {
   album: 'Photo album',
   settings: 'Settings',
 };
-const display = ['display', 'display.html'].some((path) => location.pathname === appURL(path).pathname);
-const displayKey = display ? location.hash.slice(1) : null;
 const browserSample = document.querySelector('meta[name="retreat-sample"]')?.content === 'local';
+const shortHouse = browserSample && document.querySelector('meta[name="retreat-short-house"]')?.content === '1';
+const display = shortHouse || ['display', 'display.html'].some((path) => location.pathname === appURL(path).pathname);
+let displayKey = display && !shortHouse ? location.hash.slice(1) : '';
+const displayAccess = () => shortHouse ? {} : { headers: { Authorization:'Bearer ' + displayKey } };
+function sampleHouseURL() {
+  const value = document.querySelector('meta[name="retreat-house-url"]')?.content;
+  if (!browserSample || !value?.startsWith('/')) return null;
+  try {
+    const url = new URL(value, appRoot);
+    return url.origin === location.origin && !url.hash && !url.search ? url.href : null;
+  } catch { return null; }
+}
 let sample = null;
 const selectView = () => {
   const route = location.hash.slice(1);
@@ -203,7 +213,7 @@ function navigate(newView) {
 async function mutate(action, data) {
   if (display) {
     if (action !== 'presence.set') throw new Error('The house display can only update presence.');
-    await api('/api/display/presence', { method: 'POST', body: data, headers: { Authorization: 'Bearer ' + displayKey } });
+    await api('/api/display/presence', { method: 'POST', body: data, ...displayAccess() });
   } else await api('/api/shared', { method: 'POST', body: { action, data } });
   await refresh(true);
 }
@@ -232,7 +242,10 @@ function onSettingsExtras(container) {
   renderArrivalSettings(container, ctx());
   const account = document.createElement('section');
   account.className = 'panel settings-access';
-  const displayControls = state.sample?.localOnly
+  const houseURL = state.sample?.localOnly ? sampleHouseURL() : null;
+  const displayControls = houseURL
+    ? `<a class="btn" href="${esc(houseURL)}" target="_blank" rel="noreferrer">Open display</a><button type="button" class="btn" data-copy-display>Copy display link</button>`
+    : state.sample?.localOnly
     ? '<button class="btn" data-display>Show test display link</button>'
     : '<button class="btn" data-make>Create or replace link</button><button class="btn" data-revoke>Revoke link</button>';
   account.innerHTML = `${user === 'Niffe' ? '<h2>House display link</h2><p>Anyone with the link can view the display and update house presence.</p><div class="actions">'+displayControls+'</div>' : ''}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><div class="actions"><button class="btn" data-change-password>Change password</button><button class="btn" data-logout>Sign out</button></div></div>`;
@@ -248,22 +261,24 @@ function onSettingsExtras(container) {
         clearIdentity();
       },
     );
-  const readLink = async (action) => {
-    const { key } = await api('/api/display-link', { method: 'POST', body: { action } });
-    if (!key) {
-      toast('House display link revoked');
-      return;
-    }
-    const url = appURL('display.html#' + key).href;
+  const showLink = (url) => {
     const f = openDialog(
       'House display link',
       `<p>Anyone with this link can open the display. Save a copy now.</p><label class="field">Display link<input readonly value="${esc(url)}"></label><div class="actions"><button class="btn primary">Copy link</button><a class="btn" href="${esc(url)}" target="_blank" rel="noreferrer">Open display</a></div>`,
-      async () => {
-        await navigator.clipboard.writeText(url);
-        toast('Link copied');
+      async (form) => {
+        try { await navigator.clipboard.writeText(url); toast('Link copied'); }
+        catch {
+          form.querySelector('input').select();
+          throw new Error('Link selected. Use your device’s Copy command.');
+        }
       },
     );
     f.querySelector('input').select();
+  };
+  const readLink = async (action) => {
+    const { key } = await api('/api/display-link', { method: 'POST', body: { action } });
+    if (key) showLink(appURL('display.html#' + key).href);
+    else toast('House display link revoked');
   };
   const linkAction = (action) => {
     openDialog(
@@ -273,7 +288,11 @@ function onSettingsExtras(container) {
     );
   };
   if (user === 'Niffe') {
-    if (state.sample?.localOnly)
+    if (houseURL) account.querySelector('[data-copy-display]').onclick = async () => {
+      try { await navigator.clipboard.writeText(houseURL); toast('Display link copied'); }
+      catch { showLink(houseURL); }
+    };
+    else if (state.sample?.localOnly)
       account.querySelector('[data-display]').onclick = () => readLink('read-sample').catch(error => toast(error.message));
     else {
       account.querySelector('[data-make]').onclick = () => linkAction('create');
@@ -423,7 +442,7 @@ async function refresh(force = false) {
   try {
     let changed = false;
     const result = display
-      ? await api('/api/display', { headers: { Authorization: 'Bearer ' + displayKey } })
+      ? await api('/api/display', displayAccess())
       : await api('/api/state');
     if (stamp !== epoch || seq !== requestNumber || current !== view) return;
     if (!display && result.user !== user) {
@@ -517,9 +536,36 @@ bus?.addEventListener('message', () => {
     restore();
   }
 });
+function focusMain() {
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
+}
+document.querySelector('.skip')?.addEventListener('click', event => {
+  event.preventDefault();
+  focusMain();
+});
+function cleanHouseHash() {
+  if (!location.hash) return;
+  const focus = location.hash === '#main';
+  history.replaceState(history.state, '', location.pathname + location.search);
+  if (focus) focusMain();
+}
+if (shortHouse) cleanHouseHash();
 window.addEventListener('hashchange', () => {
   if (display) {
-    location.reload();
+    if (shortHouse) { cleanHouseHash(); return; }
+    if (location.hash === '#main' && displayKey) {
+      history.replaceState(history.state, '', location.pathname + location.search + '#' + displayKey);
+      focusMain();
+      return;
+    }
+    displayKey = location.hash.slice(1);
+    epoch++;
+    state = null;
+    lastSync = 0;
+    closeDialog();
+    render(true);
+    refresh(true).catch(error => toast(error.message));
     return;
   }
   view = selectView();

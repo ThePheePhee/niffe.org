@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta name="retreat-short-house" content="1">
+    <meta name="retreat-sample" content="local">
+    <meta name="retreat-house-url" content="/house/">
+    <meta name="retreat-presence-relay" content="https://fire-kasina-retreat-test-roster.niffe.chatgpt.site/presence">
+    <meta name="retreat-edition" content="13251aa1836dd713115609c7">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e0c10" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Fire Kasina · Retreat house</title>
+    <link rel="icon" href="/fireKasinaRetreatApp/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/fireKasinaRetreatApp/icon-192.png" />
+    <link rel="manifest" href="/house/manifest.webmanifest" />
+    <link rel="stylesheet" href="/fireKasinaRetreatApp/style.css" />
+    <link rel="stylesheet" href="/fireKasinaRetreatApp/shared.css" />
+    <link rel="stylesheet" href="/fireKasinaRetreatApp/house-display.css" />
+    <link rel="stylesheet" href="/fireKasinaRetreatApp/practice.css" />
+    <script type="module" src="/fireKasinaRetreatApp/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="wordmark"><img src="/fireKasinaRetreatApp/mark.svg" width="40" height="40" alt="" />Fire Kasina</div>
+        <div class="mast-meta">
+          <span class="clock-mark" aria-hidden="true"></span><span id="clock">Auckland</span
+          ><span id="identity"></span>
+        </div>
+      </div>
+    </header>
+    <aside id="sample-info" hidden></aside>
+    <nav id="navigation" aria-label="Retreat" hidden></nav>
+    <aside id="connection" role="status" hidden></aside>
+    <aside id="arrival-prompt" class="arrival-prompt" aria-live="polite" hidden>
+      <strong>Back at the house?</strong>
+      <button class="btn primary" data-arrived>I’m in</button>
+      <button class="btn" data-later>Later</button>
+    </aside>
+    <main id="main" tabindex="-1"><p class="loading">Opening retreat…</p></main>
+    <dialog id="dialog"><form></form></dialog>
+    <div id="toast" role="status" hidden></div>
+    <noscript>Enable JavaScript to open the retreat app.</noscript>
+  </body>
+</html>

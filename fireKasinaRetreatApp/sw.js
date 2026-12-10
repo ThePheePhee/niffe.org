@@ -2,11 +2,11 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = 'fire-kasina:' + root.pathname + ':';
-const SHELL = namespace + 'shell:test-6f3926993d93',
+const SHELL = namespace + 'shell:test-454a14d799b2',
   DEVICE = root.pathname === '/' ? 'fk-device' : namespace + 'device',
   BINDING = atRoot('.push-binding');
 const assets = [
-  'display.html','account-sample.json','house-sample.json','member-seed.json','sample-api.js','sql-wasm-browser.wasm',
+  'display.html','account-sample.json','house-sample.json','house-view.json','member-seed.json','sample-api.js','sql-wasm-browser.wasm',
   './', 'app.js', 'app-path.js', 'account-settings.js', 'icons.js', 'time.js', 'style.css', 'shared.css', 'shared.js',
   'duty-alert.js', 'chore-balance.js', 'house-display.js', 'house-display.css',
   'notifications.js', 'arrival.js', 'practice.js', 'practice-stats.js', 'practice.css',
