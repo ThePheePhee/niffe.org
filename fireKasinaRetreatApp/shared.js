@@ -1,5 +1,7 @@
 import { aucklandEpoch } from './time.js';
+import { renderHouseDisplay } from './house-display.js';
 import { dutyAlert } from './duty-alert.js';
+import { choreBalance } from './chore-balance.js';
 
 const escapeText = (value) =>
   String(value ?? '').replace(
@@ -103,25 +105,14 @@ function safeLocation(location) {
 let calendarFilter = 'upcoming',
   noticeFilter = 'current',
   currentUser;
-function gapsBox(gaps, editable) {
+function gapsBox(gaps) {
   if (!gaps?.length) return '';
-  const count = gaps.reduce((count, d) => count + d.missing.length, 0),
-    first = gaps[0];
-  const details = (d) =>
-    [dayLabel(d.date), d.time, d.name, d.missing.join(', ')].filter(Boolean).map(h).join(' · ');
-  const more =
-    !editable && gaps.length > 1
-      ? `<details class="rt-gap-list"><summary>More open duties</summary><ul>${gaps
-          .slice(1)
-          .map((d) => `<li>${details(d)}</li>`)
-          .join('')}</ul></details>`
-      : '';
-  const controls = editable
-    ? `<div class="rt-gap-controls">${action('View gaps', 'gaps', { cls: 'rt-quiet' })}${action('Preview alert', 'gap-preview', { icon: 'bell' })}</div>`
-    : '';
-  return `<div class="rt-gap"><span class="rt-gap-symbol">${icon('alert')}</span><div><strong>${count} open ${count === 1 ? 'duty' : 'duties'}</strong><p>${details(first)}</p>${more}</div>${controls}</div>`;
+  const count = gaps.reduce((total, duty) => total + duty.missing.length, 0);
+  const first = gaps[0];
+  const details = [dayLabel(first.date), first.time, first.name, first.missing.join(', ')].filter(Boolean).map(h).join(' · ');
+  const controls = action('View gaps', 'gaps', { cls: 'rt-quiet' }) + action('Preview alert', 'gap-preview', { icon: 'bell' });
+  return `<div class="rt-gap"><span class="rt-gap-symbol">${icon('alert')}</span><div><strong>${count} open ${count === 1 ? 'duty' : 'duties'}</strong><small class="rt-gap-window">Next 3 days</small><p>${details}</p></div><div class="rt-gap-controls">${controls}</div></div>`;
 }
-
 function gapPreview(ctx) {
   const gaps = ctx.state.gaps;
   if (!gaps.length) return ctx.toast('All upcoming duties are assigned.');
@@ -177,10 +168,10 @@ function gapPreview(ctx) {
     }
   });
 }
-function mealPanel(meal, state, editable, admin) {
+function mealPanel(meal, state, admin) {
   if (!meal)
-    return `<div class="rt-meal rt-meal-empty"><div class="rt-meal-label">${icon('meal')}<span>Next meal</span></div><h2>No meal scheduled</h2>${editable && admin && !state.settings?.startDate ? action('Set retreat dates', 'settings', { cls: 'rt-inset-btn' }) : ''}</div>`;
-  return `<div class="rt-meal"><div class="rt-meal-label">${icon('meal')}<span>Next meal</span></div><div class="rt-meal-main"><div><h2>${h(meal.name)}</h2><p>${h(dayLabel(meal.date))}</p></div><div class="rt-meal-time">${h(meal.time)}</div></div><div class="rt-meal-foot"><span>Cook<strong>${h(meal.cook || 'Unassigned')}</strong></span><span>Meal cleaner<strong>${h(meal.cleaner || 'Unassigned')}</strong></span>${editable ? iconAction('Edit ' + meal.name, 'duty', meal.id, 'edit') : ''}</div></div>`;
+    return `<div class="rt-meal rt-meal-empty"><div class="rt-meal-label">${icon('meal')}<span>Next meal</span></div><h2>No meal scheduled</h2>${admin && !state.settings?.startDate ? action('Set retreat dates', 'settings', { cls: 'rt-inset-btn' }) : ''}</div>`;
+  return `<div class="rt-meal"><div class="rt-meal-label">${icon('meal')}<span>Next meal</span></div><div class="rt-meal-main"><div><h2>${h(meal.name)}</h2><p>${h(dayLabel(meal.date))}</p></div><div class="rt-meal-time">${h(meal.time)}</div></div><div class="rt-meal-foot"><span>Cook<strong>${h(meal.cook || 'Unassigned')}</strong></span><span>Meal cleaner<strong>${h(meal.cleaner || 'Unassigned')}</strong></span>${iconAction('Edit ' + meal.name, 'duty', meal.id, 'edit')}</div></div>`;
 }
 function ownPresence(state, user) {
   const me = state.people.find((person) => person.name === user);
@@ -219,48 +210,30 @@ function noticeRow(n, editable) {
       : when(n.start);
   return `<article class="rt-notice"><div><small>${h(time)}</small><h3>${h(n.title)}</h3>${n.details ? `<p class="rt-preserve">${h(n.details)}</p>` : ''}${n.location ? `<p>${safeLocation(n.location)}</p>` : ''}</div>${editable ? iconAction('Edit ' + n.title, 'notice', n.id, 'edit') : ''}</article>`;
 }
-function renderHouse(state, user, publicView) {
-  const edit = !publicView;
-  const next = publicView
-    ? state.nextMeal
-    : state.duties
-        .filter((d) => d.kind === 'meal' && !d.cancelled && isUpcomingDuty(d, state))
-        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))[0];
-  const house = publicView
-    ? state.houseCleaning
-    : state.duties.filter((d) => d.kind === 'house' && !d.cancelled && d.date === state.today);
-  const cleaners = Array.isArray(house) ? house : house ? [house] : [];
-  const ns = publicView ? { current: state.announcements, events: state.events } : noticeLists(state);
-  const selected = ns[edit ? noticeFilter : 'current'] || [];
-  const noticeTabs = edit
-    ? `<div class="rt-tabs rt-tabs-small">${[
-        ['current', 'Current'],
-        ['scheduled', 'Scheduled'],
-        ['history', 'History'],
-      ]
-        .map(([k, v]) =>
-          action(v, 'notice-filter', {
-            id: k,
-            cls: k === noticeFilter ? 'is-active' : '',
-            extra: ` aria-pressed="${k === noticeFilter}"`,
-          }),
-        )
-        .join('')}</div>`
-    : '';
-  const lastWalk = publicView ? state.lastWalk : [...state.walks].sort((a, b) => b.at.localeCompare(a.at))[0];
-  return (
-    heading(
-      publicView ? 'House display' : 'House overview',
-      fullDay(state.today),
-      edit ? action('Post announcement', 'notice-new', { icon: 'plus' }) : '',
-    ) +
-    (edit ? ownPresence(state, user) : '') +
-    `<div class="rt-house-grid"><div class="rt-stack">${mealPanel(next, state, edit, user === 'Niffe')}${gapsBox(state.gaps, edit)}${cleaners.map((d) => section('Today’s house cleaning', `<div class="rt-simple-row">${icon('house')}<strong>${h(d.cleaner || 'Unassigned')}</strong>${edit ? iconAction('Edit house cleaning', 'duty', d.id, 'edit') : ''}</div>`)).join('')}
-    ${section('Announcements', noticeTabs + (selected.length ? selected.map((n) => noticeRow(n, edit && (user === 'Niffe' || user === n.author))).join('') : empty(noticeFilter === 'history' && edit ? 'No expired announcements.' : noticeFilter === 'scheduled' && edit ? 'No scheduled announcements.' : 'No current announcements.')))}
-    ${section('Upcoming events', (ns.events || []).length ? ns.events.map((n) => noticeRow({ ...n, kind: 'event' }, edit && (user === 'Niffe' || user === n.author))).join('') : empty('No upcoming events.'), edit ? action('Add event', 'event-new', { cls: 'rt-quiet', icon: 'plus' }) : '')}</div><div class="rt-stack">${presencePanel(state, publicView ? null : user)}${section('Raboon’s last walk', walkSummary(lastWalk, state, edit))}</div></div>`
-  );
+function renderHouse(state, user) {
+  const next = state.duties.find(d => d.kind === 'meal' && !d.cancelled && isUpcomingDuty(d,state));
+  const cleaners = state.duties.filter(d => d.kind === 'house' && !d.cancelled && d.date === state.today);
+  const notices = noticeLists(state);
+  const canEdit = n => user === 'Niffe' || user === n.author;
+  const noticeTabs = '<div class="rt-tabs rt-tabs-small">' +
+    [['current','Current'],['scheduled','Scheduled'],['history','History']].map(([id,label]) =>
+      action(label, 'notice-filter', {id,cls:id === noticeFilter ? 'is-active' : '',extra:` aria-pressed="${id === noticeFilter}"`})
+    ).join('') + '</div>';
+  const selected = notices[noticeFilter];
+  const emptyNotices = {current:'No current announcements.',scheduled:'No scheduled announcements.',history:'No expired announcements.'};
+  const announcements = selected.length ? selected.map(n => noticeRow(n,canEdit(n))).join('') : empty(emptyNotices[noticeFilter]);
+  const events = notices.events.length ? notices.events.map(n => noticeRow(n,canEdit(n))).join('') : empty('No upcoming events.');
+  const cleaning = cleaners.map(d => section('Today’s house cleaning',
+    `<div class="rt-simple-row">${icon('house')}<strong>${h(d.cleaner || 'Unassigned')}</strong>${iconAction('Edit house cleaning','duty',d.id,'edit')}</div>`
+  )).join('');
+  return heading('House overview',fullDay(state.today),action('Post announcement','notice-new',{icon:'plus'})) +
+    ownPresence(state,user) + '<div class="rt-house-grid"><div class="rt-stack">' +
+    mealPanel(next,state,user === 'Niffe') + gapsBox(state.gaps) + cleaning +
+    section('Announcements', noticeTabs + announcements) +
+    section('Upcoming events',events,action('Add event','event-new',{cls:'rt-quiet',icon:'plus'})) +
+    '</div><div class="rt-stack">' + presencePanel(state,user) +
+    section('Raboon’s last walk', walkSummary(state.walks[0],state,true)) + '</div></div>';
 }
-
 function dutyRow(d, ctx) {
   const assignees =
     d.kind === 'meal'
@@ -324,15 +297,34 @@ function calendar(state, ctx) {
     heading(
       'Calendar',
       'Retreat agenda',
-      action('Add event', 'event-new', { icon: 'plus', cls: 'primary' }),
+      action('Chore balance', 'chore-balance', { icon: 'people' }) +
+        action('Add event', 'event-new', { icon: 'plus', cls: 'primary' }),
     ) +
     `<nav class="rt-tabs" aria-label="Calendar filter">${tabs}</nav>` +
+    (calendarFilter === 'gaps' && agenda ? '<p class="rt-form-help">Next 3 days</p>' : '') +
     (agenda ||
       section(
         'Agenda',
-        empty(calendarFilter === 'gaps' ? 'No upcoming duty gaps.' : 'No scheduled entries.') + setup,
+        empty(calendarFilter === 'gaps' ? 'No open duties in the next 3 days.' : 'No scheduled entries.') + setup,
       ))
   );
+}
+function balanceContent(state) {
+  const { rows, minimum, equal, suggestions } = choreBalance(state);
+  const count = minimum === 1 ? '1 assigned role' : minimum + ' assigned roles';
+  let summary;
+  if (equal) {
+    summary = minimum === 0 ? 'No roles have been assigned yet.' : 'Everyone has ' + count + '.';
+  } else {
+    const names = new Intl.ListFormat('en-NZ', { style: 'long', type: 'conjunction' }).format(suggestions);
+    summary = `For the next chore, consider <strong>${h(names)}</strong>.`;
+  }
+  return `<div class="rt-balance">
+    <p>${summary}</p>
+    <details class="rt-balance-counts"><summary>See counts</summary>
+    <table aria-label="Assigned roles across the retreat"><thead><tr><th scope="col">Retreatant</th><th scope="col">Earlier</th><th scope="col">Upcoming</th><th scope="col">Total</th></tr></thead>
+    <tbody>${rows.map((row) => `<tr><th scope="row">${h(row.name)}</th><td>${row.earlier}</td><td>${row.upcoming}</td><td>${row.total}</td></tr>`).join('')}</tbody></table>
+    <p class="rt-form-help">Suggestions include everyone with the fewest assigned roles. Each saved cook, meal cleaner and house cleaner role counts once. Earlier roles follow the schedule. Today’s house cleaning counts as upcoming.</p></details></div>`;
 }
 function shopping(state) {
   const { items } = state.shopping;
@@ -422,6 +414,7 @@ function dutyDialog(ctx, d) {
     `<p class="rt-form-help">This occurrence only</p>${field('Date', input('date', 'date', d.date, 'required'))}${timeControls}
     ${defaults ? '<button class="btn rt-quiet" type="button" data-restore>Use default date and time</button>' : ''}
     <div class="rt-fields">${meal ? field('Cook', select('cook', people, d.cook || '')) : ''}${field(meal ? 'Meal cleaner' : 'House cleaner', select('cleaner', people, d.cleaner || ''))}</div>
+    <details class="rt-assignment-balance"><summary>Chore balance</summary>${balanceContent(ctx.state)}</details>
     ${field('Notes (optional)', textarea('notes', d.notes, 500))}
     <label class="rt-checkbox-label"><input type="checkbox" name="cancelled" ${d.cancelled ? 'checked' : ''}>Cancel this occurrence</label>${save()}`,
     (f) => {
@@ -640,6 +633,7 @@ function settingsDialog(ctx) {
   });
 }
 export function renderShared(root, view, ctx) {
+  if (view === 'display') return renderHouseDisplay(root, ctx);
   const { state, user } = ctx;
   if (currentUser !== user) {
     calendarFilter = 'upcoming';
@@ -657,14 +651,14 @@ export function renderShared(root, view, ctx) {
           ? walks(state)
           : view === 'settings'
             ? settings(state, user)
-            : renderHouse(state, user, view === 'display');
+            : renderHouse(state, user);
   root.innerHTML = `<div class="rt-view">${content}</div>`;
   if (view === 'settings') ctx.onSettingsExtras?.(root.querySelector('[data-settings-extras]'));
   // Bind to this render only. Replacing the view removes its event delegation.
   const container = root.querySelector('.rt-view');
   container.addEventListener('click', async (e) => {
     const button = e.target.closest('button[data-action]');
-    if (!button || !container.contains(button) || view === 'display') return;
+    if (!button || !container.contains(button)) return;
     const { action: name, id } = button.dataset;
     const find = (records) => records.find((row) => row.id === id);
     try {
@@ -677,6 +671,8 @@ export function renderShared(root, view, ctx) {
           return;
         case 'gap-preview':
           return gapPreview(ctx);
+        case 'chore-balance':
+          return modal(ctx, 'Chore balance', balanceContent(state), () => {});
         case 'calendar-filter':
           calendarFilter = id;
           history.replaceState(history.state, '', id === 'gaps' ? '#calendar/gaps' : '#calendar');

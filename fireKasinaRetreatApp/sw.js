@@ -2,13 +2,14 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = 'fire-kasina:' + root.pathname + ':';
-const SHELL = namespace + 'shell:test-063b6ce00289',
+const SHELL = namespace + 'shell:test-82c702cf7881',
   DEVICE = root.pathname === '/' ? 'fk-device' : namespace + 'device',
   BINDING = atRoot('.push-binding');
 const assets = [
   'display.html','account-sample.json','house-sample.json','sample-api.js','sql-wasm-browser.wasm',
   './', 'app.js', 'app-path.js', 'icons.js', 'time.js', 'style.css', 'shared.css', 'shared.js',
-  'duty-alert.js', 'notifications.js', 'practice.js', 'practice-stats.js', 'practice.css',
+  'duty-alert.js', 'chore-balance.js', 'house-display.js', 'house-display.css',
+  'notifications.js', 'practice.js', 'practice-stats.js', 'practice.css',
   'whangaparaoa-coast.webp', 'mark.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png',
   'manifest.webmanifest',
 ].map(atRoot);
@@ -97,13 +98,14 @@ self.addEventListener('notificationclick', (e) => {
   e.waitUntil(
     (async () => {
       const windows = await clients.matchAll({ type: 'window', includeUncontrolled: true });
-      const entryPaths = [root.pathname, new URL('index.html',root).pathname];
+      const entryPaths = [root.pathname, new URL('index.html', root).pathname];
       const app = windows.find((c) => entryPaths.includes(new URL(c.url).pathname));
       const gaps = e.notification.data?.view === 'gaps';
       const target = atRoot(gaps ? '#calendar/gaps' : './');
       if (app) {
-        if (gaps) await app.navigate(target);
-        await app.focus();
+        const destination = gaps ? await app.navigate(target) : app;
+        if (destination) await destination.focus();
+        else await clients.openWindow(target);
       } else await clients.openWindow(target);
     })(),
   );

@@ -378,6 +378,7 @@ async function refresh(force = false) {
     if (stamp !== epoch || seq !== requestNumber) return;
     if (display && [401, 403].includes(e.status)) {
       state = null;
+      closeDialog();
       main.className = 'app-page';
       main.innerHTML = '<h1>House display</h1><p>This link is inactive. Ask Niffe for a current link.</p>';
       connection();
@@ -454,7 +455,7 @@ window.addEventListener('pageshow', (e) => {
   }
 });
 function poll() {
-  if (!document.hidden && !dialog.open && !loadingAuth && (user || display)) refresh().catch(() => {});
+  if (!document.hidden && (display || !dialog.open) && !loadingAuth && (user || display)) refresh().catch(() => {});
 }
 document.addEventListener('visibilitychange', poll);
 setInterval(poll, 12000);
