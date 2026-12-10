@@ -1,5 +1,5 @@
-import { fromBase64, toBase64 } from './backup-format.js';
-import { onDialogClosed } from './practice-voice.js';
+import { fromBase64, toBase64 } from './backup-format.js?v=6a7d981c54ab';
+import { onDialogClosed } from './practice-voice.js?v=6a7d981c54ab';
 
 const limit = 6,
   byteLimit = 1024 * 1024,

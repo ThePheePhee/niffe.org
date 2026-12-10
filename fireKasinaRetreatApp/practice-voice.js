@@ -1,4 +1,4 @@
-import { fromBase64, toBase64 } from './backup-format.js';
+import { fromBase64, toBase64 } from './backup-format.js?v=6a7d981c54ab';
 
 const maxBytes = 3 * 1024 * 1024;
 const supported = new Set([

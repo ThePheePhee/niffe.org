@@ -1,4 +1,4 @@
-import { appRoot } from './app-path.js';
+import { appRoot } from './app-path.js?v=6a7d981c54ab';
 import {
   backupHTML,
   createRecovery,
@@ -6,11 +6,11 @@ import {
   encryptPractice,
   readBackupHTML,
   showRecovered,
-} from './backup-format.js';
-import { onDialogClosed } from './practice-voice.js';
-import { shiftDay } from './practice-stats.js';
-import {wallMinute} from './time.js';
-import { renderJournalMail } from './journal-mail.js';
+} from './backup-format.js?v=6a7d981c54ab';
+import { onDialogClosed } from './practice-voice.js?v=6a7d981c54ab';
+import { shiftDay } from './practice-stats.js?v=6a7d981c54ab';
+import {wallMinute} from './time.js?v=6a7d981c54ab';
+import { renderJournalMail } from './journal-mail.js?v=6a7d981c54ab';
 
 const storageKey = (ctx) => 'fire-kasina-backup:' + appRoot.pathname + ':' + ctx.user;
 const current = (ctx) => !!ctx.user && ctx.isCurrent?.() !== false;
@@ -344,7 +344,9 @@ export function backupControls(root, ctx) {
     renderJournalMail(mail, ctx);
     if (ctx.state.sample?.localOnly) {
       const device = document.createElement('section');
-      device.innerHTML = '<h3>On this device</h3><p>Your test journal is encrypted in this browser. Keep a downloaded copy to recover it if you lose the phone or clear site data.</p>';
+      device.innerHTML = ctx.state.sample.journalCloud
+        ? '<h3>On this device</h3><p>This browser keeps an encrypted copy. You can add a session offline while your signed-in practice log is open. Reconnect to edit entries and finish backup. After backup, signing in on another device restores your sessions, recordings and images. A downloaded backup opens separately with your passphrase.</p>'
+        : '<h3>On this device</h3><p>Your test journal is encrypted in this browser. Keep a downloaded copy to recover it if you lose the phone or clear site data.</p>';
       mail.before(device);
       if (navigator.storage?.persist && navigator.storage?.persisted) {
         const button = document.createElement('button');

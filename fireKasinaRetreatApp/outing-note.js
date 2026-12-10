@@ -1,5 +1,5 @@
-export function outingName(name, escape) {
-  return `<button type="button" class="outing-name" data-outing-person="${escape(name)}" aria-label="${escape('View ' + name + '’s outing note')}" aria-haspopup="dialog">${escape(name)}</button>`;
+export function outingName(name, escape, note = '') {
+  return `<button type="button" class="outing-name" data-outing-person="${escape(name)}" aria-label="${escape('View ' + name + '’s outing note')}" aria-haspopup="dialog"><span>${escape(name)}</span>${note ? '<small class="outing-preview">' + escape(note) + '</small>' : ''}</button>`;
 }
 
 export function openOutingNote(ctx, name) {

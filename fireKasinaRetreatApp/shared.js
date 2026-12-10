@@ -1,8 +1,8 @@
-import { aucklandEpoch } from './time.js';
-import { renderHouseDisplay } from './house-display.js';
-import { openOutingNote, outingName } from './outing-note.js';
-import { dutyAlert } from './duty-alert.js';
-import { choreBalance } from './chore-balance.js';
+import { aucklandEpoch } from './time.js?v=6a7d981c54ab';
+import { renderHouseDisplay } from './house-display.js?v=6a7d981c54ab';
+import { openOutingNote, outingName } from './outing-note.js?v=6a7d981c54ab';
+import { dutyAlert } from './duty-alert.js?v=6a7d981c54ab';
+import { choreBalance } from './chore-balance.js?v=6a7d981c54ab';
 
 const escapeText = (value) =>
   String(value ?? '').replace(
@@ -192,7 +192,7 @@ function presencePanel(state, user) {
   return section('House presence', unavailable + `<ul class="rt-presence">${rows}</ul>`);
 }
 function walkSummary(walk, state, editable) {
-  return `<div class="rt-walk-summary"><div class="rt-medallion">${icon('paw')}</div><div><strong>${walk ? h(elapsed(walk.at, state.now)) : 'No walk recorded'}</strong>${walk ? `<p>${h(when(walk.at))} · ${h(walk.by)}</p>` : ''}</div>${editable ? action('Log walk', 'walk-new', { cls: 'rt-inset-btn' }) : ''}</div>`;
+  return `<div class="rt-walk-summary"><div class="rt-medallion">${icon('paw')}</div><div><strong${walk ? ' class="walk-elapsed"' : ''}>${walk ? h(elapsed(walk.at, state.now)) : 'No walk recorded'}</strong>${walk ? `<p class="walk-when">${h(when(walk.at))} · ${h(walk.by)}</p>` : ''}</div>${editable ? action('Log walk', 'walk-new', { cls: 'rt-inset-btn' }) : ''}</div>`;
 }
 function noticeLists(state) {
   const current = state.notices.filter(
@@ -213,8 +213,14 @@ function noticeRow(n, editable) {
       : when(n.start);
   return `<article class="rt-notice"><div><small>${h(time)}</small><h3>${h(n.title)}</h3>${n.details ? `<p class="rt-preserve">${h(n.details)}</p>` : ''}${n.location ? `<p>${safeLocation(n.location)}</p>` : ''}</div>${editable ? iconAction('Edit ' + n.title, 'notice', n.id, 'edit') : ''}</article>`;
 }
+const nextMeal = state => state.duties.find(d => d.kind === 'meal' && !d.cancelled && isUpcomingDuty(d,state));
+// Only these signed-in house facts can change solely because the clock advanced.
+export function currentHouseItems(state) {
+  const notices = noticeLists(state);
+  return [nextMeal(state)?.id, ...Object.values(notices).map(rows => rows.map(row => row.id))];
+}
 function renderHouse(state, user) {
-  const next = state.duties.find(d => d.kind === 'meal' && !d.cancelled && isUpcomingDuty(d,state));
+  const next = nextMeal(state);
   const cleaners = state.duties.filter(d => d.kind === 'house' && !d.cancelled && d.date === state.today);
   const notices = noticeLists(state);
   const canEdit = n => user === 'Niffe' || user === n.author;
@@ -472,7 +478,7 @@ function presenceDialog(ctx, person) {
             person.status,
           ),
         )) +
-      field('Outing note (optional)', input('note', 'text', person.status === 'out' ? person.note : '', 'maxlength="160" aria-describedby="outing-visibility"')) +
+      field('Outing note (optional)', input('note', 'text', person.status === 'out' ? person.note : '', 'maxlength="180" aria-describedby="outing-visibility"')) +
       '<p id="outing-visibility" class="access-hint">Anyone viewing the house dashboard can read this note while the status is Out.</p>' +
       save(),
     (f) =>
@@ -705,7 +711,7 @@ export function renderShared(root, view, ctx) {
         case 'duty':
           return dutyDialog(ctx, find(state.duties));
         case 'cook-reminder':
-          return await (await import('./notifications.js')).editCookReminder(ctx, id);
+          return await (await import('./notifications.js?v=6a7d981c54ab')).editCookReminder(ctx, id);
         case 'notice-new':
           return noticeDialog(ctx, 'announcement');
         case 'event-new':
@@ -740,7 +746,7 @@ export function renderShared(root, view, ctx) {
         case 'retreat-settings':
           return settingsDialog(ctx);
         case 'push-defaults':
-          return await (await import('./notifications.js')).editRetreatPushDefaults(ctx);
+          return await (await import('./notifications.js?v=6a7d981c54ab')).editRetreatPushDefaults(ctx);
       }
     } catch (err) {
       button.disabled = false;

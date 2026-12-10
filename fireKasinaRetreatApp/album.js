@@ -1,5 +1,5 @@
-import { resizedPhoto } from './practice-images.js';
-import { toBase64 } from './backup-format.js';
+import { resizedPhoto } from './practice-images.js?v=6a7d981c54ab';
+import { toBase64 } from './backup-format.js?v=6a7d981c54ab';
 
 const dateFormat = new Intl.DateTimeFormat('en-NZ', {
   timeZone: 'Pacific/Auckland',
@@ -138,11 +138,12 @@ export function renderAlbum(root, ctx) {
       const { photos, user } = await ctx.api('/api/album?offset=' + offset);
       if (stamp !== seq || !section.isConnected || user !== ctx.user || !ctx.isCurrent()) return;
       const hash = offset + '|' + photos.map((p) => p.id).join('|');
-      status.textContent = photos.length
+      const message = photos.length
         ? ''
         : offset
           ? 'You’ve reached the end of the album.'
           : 'The first photo you share will appear here.';
+      if (status.textContent !== message) status.textContent = message;
       if (loaded === hash) return;
       loaded = hash;
       grid.replaceChildren();

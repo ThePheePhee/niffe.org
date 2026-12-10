@@ -1,9 +1,9 @@
-import { icon } from './icons.js';
-import { wallMinute, aucklandEpoch } from './time.js';
-import { duration, shiftDay, dayLabel, summarize, types } from './practice-stats.js';
-import { attachVoice, listenToSession, voiceFields } from './practice-voice.js';
-import { backupControls } from './practice-backup.js';
-import { attachImages, imageFields, viewImages } from './practice-images.js';
+import { icon } from './icons.js?v=6a7d981c54ab';
+import { wallMinute, aucklandEpoch } from './time.js?v=6a7d981c54ab';
+import { duration, shiftDay, dayLabel, summarize, types } from './practice-stats.js?v=6a7d981c54ab';
+import { attachVoice, listenToSession, voiceFields } from './practice-voice.js?v=6a7d981c54ab';
+import { backupControls } from './practice-backup.js?v=6a7d981c54ab';
+import { attachImages, imageFields, viewImages } from './practice-images.js?v=6a7d981c54ab';
 let tab = 'dashboard',
   length = 7,
   end = null,
@@ -11,12 +11,42 @@ let tab = 'dashboard',
   historyDate = '',
   historyLimit = 25;
 export function resetPracticeView() {
+  unbindCloud();
   tab = 'dashboard';
   length = 7;
   end = null;
   selected = null;
   historyDate = '';
   historyLimit = 25;
+}
+let unbindCloud = () => {};
+const savedTime = new Intl.DateTimeFormat('en-NZ', {timeZone:'Pacific/Auckland',dateStyle:'medium',timeStyle:'short'});
+function bindCloud(root,ctx) {
+  unbindCloud();
+  const panel=root.querySelector('[data-journal-cloud]');
+  if(!panel)return;
+  const text=panel.querySelector('[role=status]'), retry=panel.querySelector('button');
+  let receivedEvent=false;
+  function show(state) {
+    if(!panel.isConnected || !ctx.isCurrent() || state.user!==ctx.user)return;
+    const label={checking:'Checking cloud backup…',saving:'Saving encrypted changes…',
+      synced:'Cloud backup up to date.',pending:'Cloud backup pending. '+(state.error || 'Reconnect to retry.')};
+    text.textContent=(label[state.phase] || label.checking)
+      +(state.lastSavedAt?' Last backed up '+savedTime.format(new Date(state.lastSavedAt))+' Auckland time.':'')
+      +(state.hasConflicts?' Different edits were preserved. Review your session history.':'');
+    retry.hidden=state.phase!=='pending';
+  }
+  function update(event) {
+    if(event.detail.user!==ctx.user)return;
+    receivedEvent=true;
+    show(event.detail);
+    if(event.detail.changed && event.detail.phase==='synced' && panel.isConnected && ctx.isCurrent() && !document.querySelector('dialog[open]'))
+      ctx.refresh(true).catch(()=>{});
+  }
+  window.addEventListener('retreat-journal-cloud',update);
+  unbindCloud=()=>{window.removeEventListener('retreat-journal-cloud',update);unbindCloud=()=>{};};
+  retry.onclick=()=>ctx.api('/api/practice/sync',{method:'POST',body:{}}).then(show).catch(error=>show({user:ctx.user,phase:'pending',error:error.message}));
+  ctx.api('/api/practice/sync-status').then(state=>{if(!receivedEvent)show(state);}).catch(()=>{});
 }
 const dShort = (date) => dayLabel(date, { day: 'numeric', month: 'short' });
 const dLong = (date) => dayLabel(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -41,7 +71,7 @@ function editSession(ctx, entry) {
     <div class="actions practice-form-actions">${entry ? '<button type="button" class="btn" data-remove>Delete</button>' : ''}<button class="btn primary" type="submit">Save session</button></div>`,
     async (f) => {
       const v = f.elements;
-      await ctx.api('/api/practice/save', {
+      const saved = await ctx.api('/api/practice/save', {
         method: 'POST',
         body: {
           ...(entry ? { id: entry.id, version: entry.version } : {}),
@@ -57,8 +87,13 @@ function editSession(ctx, entry) {
       if (v.date.value > end || v.date.value < shiftDay(end, 1 - length)) end = v.date.value;
       selected = v.date.value;
       historyDate = '';
-      await ctx.refresh(true);
-      ctx.toast('Session saved');
+      if (saved?.cloudPending) {
+        ctx.toast(saved.offlineSaved ? 'Saved on this device. Reconnect to back up.' : 'Session saved on this device');
+        await ctx.refresh(true).catch(()=>{});
+      } else {
+        await ctx.refresh(true);
+        ctx.toast('Session saved');
+      }
     },
   );
   const voiceChange = attachVoice(form, ctx, entry);
@@ -68,12 +103,17 @@ function editSession(ctx, entry) {
       'Delete session?',
       `<p>${ctx.escape(entry.type)} · ${dShort(entry.start.slice(0, 10))} · ${entry.start.slice(11, 16)} · ${duration(entry.minutes)}</p><button class="btn primary">Delete session</button>`,
       async () => {
-        await ctx.api('/api/practice/delete', {
+        const deleted = await ctx.api('/api/practice/delete', {
           method: 'POST',
           body: { id: entry.id, version: entry.version },
         });
-        await ctx.refresh(true);
-        ctx.toast('Session deleted');
+        if(deleted?.cloudPending){
+          ctx.toast('Session deleted on this device');
+          await ctx.refresh(true).catch(()=>{});
+        } else {
+          await ctx.refresh(true);
+          ctx.toast('Session deleted');
+        }
       },
     );
   });
@@ -91,7 +131,7 @@ function sessionRow(entry, ctx, segment, day) {
     segment && segment.minutes !== entry.minutes
       ? duration(segment.minutes) + ' of ' + duration(entry.minutes)
       : duration(entry.minutes);
-  return `<li class="session-row"><div><span class="session-time">${from} – ${until}${overnight ? ' (+1 day)' : ''}</span><span class="session-meta">${ctx.escape(entry.type)} · ${minutes}</span>${entry.notes ? `<p class="session-note">${ctx.escape(entry.notes)}</p>` : ''}${entry.audio ? `<button type="button" class="btn voice-listen" data-listen="${entry.id}">Play voice note</button>` : ''}${entry.images?.length ? `<button type="button" class="btn voice-listen" data-images="${entry.id}">View ${entry.images.length} ${entry.images.length === 1 ? 'image' : 'images'}</button>` : ''}</div><button class="icon-btn" data-edit="${entry.id}" aria-label="Edit ${entry.type} session at ${entry.start.slice(11, 16)}">${icon('edit')}</button></li>`;
+  return `<li class="session-row"><div><span class="session-time">${from} – ${until}${overnight ? ' (+1 day)' : ''}</span><span class="session-meta">${entry.conflictCopy ? 'Preserved conflict copy · ' : ''}${ctx.escape(entry.type)} · ${minutes}</span>${entry.notes ? `<p class="session-note">${ctx.escape(entry.notes)}</p>` : ''}${entry.audio ? `<button type="button" class="btn voice-listen" data-listen="${entry.id}">Play voice note</button>` : ''}${entry.images?.length ? `<button type="button" class="btn voice-listen" data-images="${entry.id}">View ${entry.images.length} ${entry.images.length === 1 ? 'image' : 'images'}</button>` : ''}</div><button class="icon-btn" data-edit="${entry.id}" aria-label="Edit ${entry.type} session at ${entry.start.slice(11, 16)}">${icon('edit')}</button></li>`;
 }
 function dayTimeline(day) {
   const percent = (instant) => (100 * (instant - day.from)) / (day.until - day.from);
@@ -162,9 +202,10 @@ export function renderPractice(root, ctx) {
   root.className = 'app-page practice-view';
   root.innerHTML = `<header class="practice-hero"><div><p class="eyebrow">${icon('lock')} Private · ${ctx.escape(ctx.user)}</p><h1>Practice log</h1></div><button class="btn primary" data-act="add">${icon('plus')} Log session</button></header>
     <div class="practice-tabs" role="group" aria-label="Practice view"><button data-tab="dashboard" aria-pressed="${tab === 'dashboard'}">${icon('chart')}Dashboard</button><button data-tab="history" aria-pressed="${tab === 'history'}">${icon('history')}History</button><button data-tab="backups" aria-pressed="${tab === 'backups'}">${icon('lock')}Backups</button></div>
+    ${ctx.state.sample?.journalCloud ? '<div class="actions" data-journal-cloud><p class="muted" role="status">Checking cloud backup…</p><button class="btn" type="button" hidden>Retry backup</button></div>' : ''}
     ${tab === 'dashboard' ? dashboard(ctx) : tab === 'history' ? history(ctx) : '<div data-backups></div>'}`;
   // Bind to current controls so another screen cannot retain private entries through a root listener.
-  for (const b of root.querySelectorAll('button'))
+  for (const b of root.querySelectorAll('button:not([data-journal-cloud] button)'))
     b.addEventListener('click', () => {
       if (b.dataset.act === 'add') {
         editSession(ctx);
@@ -226,4 +267,5 @@ export function renderPractice(root, ctx) {
     if (gap > 0) scroller.scrollLeft += gap + 12;
   }
   if (tab === 'backups') backupControls(root.querySelector('[data-backups]'), ctx);
+  bindCloud(root,ctx);
 }

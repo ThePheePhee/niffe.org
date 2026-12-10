@@ -1,0 +1,23 @@
+.gallery-mast { border-bottom: 1px solid var(--line); }
+.gallery-mast > div, #gallery { width: min(1120px, calc(100% - 36px)); margin-inline:auto; }
+.gallery-mast > div { display:flex; align-items:center; justify-content:space-between; min-height:64px; }
+.gallery-brand { display:inline-flex; align-items:center; gap:.65rem; color:var(--text); font:1.43rem/1.1 var(--serif); text-decoration:none; }
+.app-return,.save-mark { color:var(--muted); text-decoration:underline; text-underline-offset:.2em; }
+.app-return { font-size:.9rem; }
+.gallery-heading { margin:clamp(2rem,5vw,4rem) 0 1.8rem; }
+.gallery-heading h1 { font-size:clamp(2.45rem,6vw,4.5rem); line-height:1.06; }
+.gallery-heading p { margin-top:.7rem; color:var(--muted); }
+.logo-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:1rem; list-style:none; margin:0 0 3rem; padding:0; }
+.logo-card { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:1.15rem 1.25rem .75rem; background:var(--panel); border:1px solid var(--line); border-radius:.65rem; }
+.logo-card[data-current] { border-color:var(--ember); }
+.logo-title { display:flex; width:100%; align-items:baseline; gap:.55rem; }
+.logo-title > span { color:var(--muted); font-size:.77rem; font-variant-numeric:tabular-nums; }
+.logo-title h2 { font-size:1.48rem; letter-spacing:-.02em; }
+.logo-title .current-mark { margin-left:auto; color:var(--ember); white-space:nowrap; }
+.mark-scale { width:100%; display:flex; align-items:center; justify-content:flex-start; gap:clamp(1.65rem,4vw,3.7rem); margin:1.35rem 0 .65rem; }
+.icon-sizes { display:grid; grid-template-columns:32px auto; align-items:center; column-gap:.58rem; row-gap:.65rem; }
+.icon-sizes img { justify-self:center; }
+.icon-sizes span { font-size:.76rem; color:var(--muted); white-space:nowrap; }
+.save-mark { display:inline-flex; min-height:40px; align-items:center; font-size:.84rem; }
+.app-return:hover,.save-mark:hover { color:var(--text); }
+@media(max-width:420px) { .gallery-heading { margin-block:1.8rem 1.3rem; } }

@@ -1,13 +1,14 @@
-import { icon } from './icons.js';
-import { appRoot, appURL } from './app-path.js';
-import { renderShared } from './shared.js';
-import { updateOutingNote } from './outing-note.js';
-import { renderAlbum } from './album.js';
-import { attachAccountSettings } from './account-settings.js';
-import { renderPractice, resetPracticeView } from './practice.js';
-import { renderArrivalSettings, syncArrival, clearArrival } from './arrival.js';
-import { checkDailyBackup, clearBackupSession } from './practice-backup.js';
-import { renderNotifications, syncPushBinding, clearPushBinding } from './notifications.js';
+import { icon } from './icons.js?v=6a7d981c54ab';
+import { boardUpdates } from './board-updates.js?v=6a7d981c54ab';
+import { appRoot, appURL } from './app-path.js?v=6a7d981c54ab';
+import { renderShared, currentHouseItems } from './shared.js?v=6a7d981c54ab';
+import { updateOutingNote } from './outing-note.js?v=6a7d981c54ab';
+import { renderAlbum } from './album.js?v=6a7d981c54ab';
+import { attachAccountSettings } from './account-settings.js?v=6a7d981c54ab';
+import { renderPractice, resetPracticeView } from './practice.js?v=6a7d981c54ab';
+import { renderArrivalSettings, syncArrival, clearArrival } from './arrival.js?v=6a7d981c54ab';
+import { checkDailyBackup, clearBackupSession } from './practice-backup.js?v=6a7d981c54ab';
+import { renderNotifications, syncPushBinding, clearPushBinding } from './notifications.js?v=6a7d981c54ab';
 
 const main = document.querySelector('#main'),
   nav = document.querySelector('#navigation'),
@@ -26,6 +27,11 @@ const views = {
 const browserSample = document.querySelector('meta[name="retreat-sample"]')?.content === 'local';
 const shortHouse = browserSample && document.querySelector('meta[name="retreat-short-house"]')?.content === '1';
 const display = shortHouse || ['display', 'display.html'].some((path) => location.pathname === appURL(path).pathname);
+const einkEnabled = () => document.documentElement.hasAttribute('data-eink');
+function einkControl() {
+  return `<label class="eink-control"><input type="checkbox" data-eink-toggle ${einkEnabled() ? 'checked' : ''}><span>E-ink mode</span></label>`;
+}
+if (display) document.querySelector('.mast-meta').insertAdjacentHTML('beforeend', einkControl());
 let displayKey = display && !shortHouse ? location.hash.slice(1) : '';
 const displayAccess = () => shortHouse ? {} : { headers: { Authorization:'Bearer ' + displayKey } };
 function sampleHouseURL() {
@@ -74,29 +80,35 @@ function clock() {
     minute: '2-digit',
     hourCycle: 'h23',
   }).format(new Date());
-  document.querySelector('#clock').textContent = 'Auckland · ' + value;
+  setText(document.querySelector('#clock'), 'Auckland · ' + value);
+}
+function setText(element, text) {
+  if (element.textContent !== text) element.textContent = text;
 }
 clock();
 setInterval(clock, 15000);
+window.addEventListener('retreat-appearance-change', () => {
+  if (!einkEnabled() && state && !dialog.open && ['display','house','walks'].includes(view)) render(true);
+});
 function showSample(metadata) {
   sample = metadata || null;
   const info = document.querySelector('#sample-info');
-  info.hidden = !sample;
+  if (info.hidden !== !sample) info.hidden = !sample;
   if (sample) {
     const date = new Date(sample.now.slice(0,10) + 'T12:00:00Z');
     const day = new Intl.DateTimeFormat('en-NZ', {timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(date);
     if (sample.sharedLive) {
-      info.textContent = [sample.label, 'Test date ' + day, 'House updates shared live'].join(' · ');
+      setText(info, [sample.label, 'Test date ' + day, 'House updates shared live'].join(' · '));
     } else {
       const sharedDemo = location.origin === 'https://niffe.org' && document.querySelector('meta[name="retreat-presence-relay"]');
-      info.textContent = [sample.label, day, ...(sample.localOnly ? [sharedDemo ? 'Roster and album shared · Journal on this device' : 'Changes stay in this browser.'] : [])].join(' · ');
+      setText(info, [sample.label, day, ...(sample.localOnly ? [sharedDemo ? 'Roster and album shared · Journal on this device' : 'Changes stay in this browser.'] : [])].join(' · '));
     }
-  } else info.textContent = '';
+  } else setText(info, '');
   clock();
 }
 function connection(message = '') {
-  notice.hidden = !message;
-  notice.textContent = message;
+  if (notice.hidden !== !message) notice.hidden = !message;
+  setText(notice, message);
 }
 function stale() {
   offline = true;
@@ -115,7 +127,7 @@ function stale() {
 }
 async function api(path, options = {}) {
   if (browserSample) {
-    const { sampleApi } = await import('./sample-api.js');
+    const { sampleApi } = await import('./sample-api.js?v=6a7d981c54ab');
     try {
       return await sampleApi(path, options);
     } catch (error) {
@@ -158,6 +170,7 @@ async function handleUnauthorized(path) {
   clearIdentity();
 }
 function clearIdentity() {
+  watchBoard(false);
   epoch++;
   clearArrival();
   clearBackupSession();
@@ -242,6 +255,7 @@ function ctx() {
   };
 }
 function onSettingsExtras(container) {
+  container.insertAdjacentHTML('beforeend', `<section class="panel device-appearance"><h2>Display on this device</h2>${einkControl()}<p>Use a white background and high-contrast text on this browser.</p></section>`);
   const options = document.createElement('div');
   container.append(options);
   renderNotifications(options, ctx());
@@ -470,10 +484,21 @@ async function refresh(force = false) {
     const next = display ? result : result.state;
     if (dialog.open) updateOutingNote(dialog.firstElementChild, next);
     showSample(next.sample);
-    const signature = (s) => (s ? JSON.stringify({ ...s, now: s.now?.slice(0, 16) }) : '');
+    const signature = (s) => {
+      if (!s) return '';
+      if (!einkEnabled()) return JSON.stringify({ ...s, now: s.now?.slice(0, 16) });
+      // The clock has its own text node. Keep active meal/notice transitions; fixed
+      // walk timestamps and other screens need no full repaint on each new minute.
+      return JSON.stringify({ ...s, now: current === 'house' ? currentHouseItems(s) : null,
+        ...(s.sample ? {sample:{...s.sample, now:s.sample.now.slice(0,10)}} : {}) });
+    };
     changed = signature(next) !== signature(state) || JSON.stringify(privateRows) !== JSON.stringify(entries);
-    if (!force && dialog.open) return;
-    state = next;
+    if (!force && dialog.open && !display) return;
+    if (einkEnabled() && state && !changed && !force) {
+      // Existing form handlers use this state object to prefill new entries.
+      state.now = next.now;
+      if (next.sample) state.sample = next.sample;
+    } else state = next;
     entries = privateRows;
     if (!display && current === 'practice') practiceLoaded = true;
     offline = false;
@@ -485,6 +510,7 @@ async function refresh(force = false) {
       syncArrival(ctx());
       Promise.resolve(checkDailyBackup(ctx())).catch(() => {});
     }
+    connectBoard();
   } catch (e) {
     if (stamp !== epoch || seq !== requestNumber) return;
     if (dialog.open) updateOutingNote(dialog.firstElementChild, null);
@@ -596,10 +622,40 @@ window.addEventListener('pageshow', (e) => {
     restore();
   }
 });
-function poll() {
-  if (!document.hidden && (display || !dialog.open || dialog.firstElementChild?.dataset.outingViewer) && !loadingAuth && (user || display)) refresh().catch(() => {});
+let polling = false, pollAgain = false;
+let dialogUpdatePending = false;
+dialog.addEventListener('close', () => {
+  if (dialogUpdatePending && !dialog.open) {
+    dialogUpdatePending = false;
+    poll();
+  }
+});
+async function poll() {
+  if (document.hidden || loadingAuth || !(user || display)) return;
+  if (!display && dialog.open && !dialog.firstElementChild?.dataset.outingViewer) {
+    dialogUpdatePending = true;
+    return;
+  }
+  if (polling) { pollAgain = true; return; }
+  polling = true;
+  try {
+    do { pollAgain = false; await refresh(); } while (pollAgain && !document.hidden);
+  } catch { /* refresh shows the connection state; the next update retries. */ }
+  finally { polling = false; }
 }
-document.addEventListener('visibilitychange', poll);
+const hostedFeeds = browserSample && location.origin === 'https://niffe.org';
+const feeds = hostedFeeds ? [
+  {url:'https://fire-kasina-retreat-test-roster.niffe.chatgpt.site/house/changes'},
+  {url:'https://fire-kasina-test-photo-album.niffe.chatgpt.site/house/changes'},
+] : browserSample ? [] : [{url:appURL(display ? 'api/display/changes' : 'api/changes'),
+  get headers() { return display ? displayAccess().headers : undefined; }}];
+const watchBoard = boardUpdates(feeds, poll);
+function connectBoard() { watchBoard(!document.hidden && navigator.onLine && !loadingAuth && Boolean(user || display)); }
+document.addEventListener('visibilitychange', () => { connectBoard(); poll(); });
+window.addEventListener('offline', connectBoard);
+window.addEventListener('online', connectBoard);
+window.addEventListener('pagehide', () => watchBoard(false));
+window.addEventListener('pageshow', connectBoard);
 setInterval(poll, 12000);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register(appURL('sw.js'), {scope: appRoot.href}).catch(() => {});
 restore();

@@ -1,0 +1,79 @@
+.eink-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 36px;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.eink-control input { margin: 0; }
+.mast-meta .eink-control { border-left: 1px solid var(--line); padding-left: .7rem; }
+.device-appearance { margin: 0 0 1rem; }
+.device-appearance h2 { margin-bottom: .5rem; }
+.device-appearance p { margin: .25rem 0 0; color: var(--muted); }
+@media (max-width: 520px) {
+  .mast-meta:has(.eink-control) { flex-direction: column; align-items: flex-end; gap: 0; }
+  .mast-meta:has(.eink-control) .clock-mark { display: none; }
+  .mast-meta .eink-control { min-height: 24px; border: 0; padding: 0; }
+}
+
+:root[data-eink] {
+  color-scheme: light;
+  --bg: #fff;
+  --panel: #fff;
+  --text: #111;
+  --muted: #333;
+  --line: #555;
+  --ember: #111;
+  --lavender: #111;
+  background: white;
+  color: #111;
+}
+/* Clear the dark surfaces and decorative photography across every screen. Keep
+   media and charts meaningful using grayscale images, outlines and solid bars. */
+:root[data-eink] *,
+:root[data-eink] *::before,
+:root[data-eink] *::after {
+  color: #111 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: #555 !important;
+  text-decoration-color: currentColor !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+  accent-color: #111 !important;
+}
+:root[data-eink] :is(body,dialog,input,select,textarea,option,.mast,#navigation,#toast,#connection,.skip,.arrival-prompt) {
+  background-color: white !important;
+}
+:root[data-eink] :is(input,textarea)::placeholder { color: #555; opacity: 1; }
+:root[data-eink] :is(img,video,canvas,input[type=color]) { filter: grayscale(1); }
+:root[data-eink] dialog::backdrop { background: rgb(0 0 0 / 30%); }
+:root[data-eink] dialog { border: 2px solid #111 !important; }
+:root[data-eink] .entry-art { border: 1px solid; }
+:root[data-eink] .practice-view .practice-hero { min-height: 0; padding: clamp(14px, 2.4vw, 28px); border-radius:3px; }
+:root[data-eink] :is(.clock-mark,.ember-rule) { display: none; }
+:root[data-eink] .hd-in::before, :root[data-eink] .hd-out::before { display:none; }
+:root[data-eink] :is(.panel,.rt-section,.rt-meal,.hd-meal,.hd-people,.hd-house-facts,.hd-bulletin,.entry-frame,#toast,.btn,.person-chip) { border-radius: 3px; }
+:root[data-eink] :is(.btn,.rt-btn,.hd-more,.hd-state,.rt-tag,.rt-status) { border: 1px solid; }
+:root[data-eink] :is(.btn.primary,.rt-btn.primary) { border: 2px solid #111 !important; font-weight: 700; }
+:root[data-eink] :is([aria-current=page],[aria-pressed=true],.is-active,.rt-check.checked) { font-weight: 750; }
+:root[data-eink] :is([aria-current=page],[aria-pressed=true],.is-active) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
+:root[data-eink] .nav-inner a:not([aria-current]),
+:root[data-eink] .practice-tabs button:not([aria-pressed=true]) { border-bottom-color: transparent !important; }
+:root[data-eink] .hd-in, :root[data-eink] .status-in { border: 2px solid #111 !important; font-weight: 700; }
+:root[data-eink] .hd-unknown, :root[data-eink] .status-unknown { border-style:dashed; }
+:root[data-eink] .hd-state { box-sizing: border-box; }
+:root[data-eink] :is(.bar-stick,.type-track i) { background-color:#333 !important; }
+:root[data-eink] .day-bar[aria-pressed=true] .bar-stick { background-color:#000 !important; }
+:root[data-eink] .type-track { outline:1px solid #555; outline-offset:-1px; }
+:root[data-eink] .sketch-cursor { border:2px dashed #111 !important; background-color:white !important; }
+:root[data-eink] :is(.form-error,[aria-invalid=true]) { border-left: 3px solid #111 !important; padding-left:.45rem; }
+:root[data-eink] :disabled { color:#555 !important; opacity:1; border-style:dashed; }
+:root[data-eink] :focus-visible { outline: 3px solid #111 !important; outline-offset: 2px; }
+:root[data-eink] .walk-elapsed { display: none; }
+:root[data-eink] .walk-when { font-weight: 650; }

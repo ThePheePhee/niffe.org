@@ -186,6 +186,10 @@ body:has(.hd-board) #connection {
   line-height: 1.25;
   color: var(--muted);
 }
+.hd-people .outing-name { display:flex; align-items:baseline; gap:.4em; min-width:0; overflow:hidden; }
+.hd-people .outing-name span { flex:none; }
+.hd-people .outing-preview { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.78em; color:var(--muted); }
+.hd-people .hd-state { flex:none; }
 .hd-state:hover, .hd-state:focus-visible { border-color: var(--lavender); }
 .hd-state span { font-size: 0.78rem; }
 @media (min-width: 560px) and (max-height: 840px) {

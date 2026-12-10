@@ -2,16 +2,16 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = 'fire-kasina:' + root.pathname + ':';
-const SHELL = namespace + 'shell:test-e584f472a2e8',
+const SHELL = namespace + 'shell:test-7c3b0ef4c584',
   DEVICE = root.pathname === '/' ? 'fk-device' : namespace + 'device',
   BINDING = atRoot('.push-binding');
 const assets = [
   'display.html','account-sample.json','house-sample.json','house-view.json','member-seed.json','sample-api.js','sql-wasm-browser.wasm',
-  './', 'app.js', 'app-path.js', 'account-settings.js', 'icons.js', 'time.js', 'style.css', 'shared.css', 'shared.js',
-  'duty-alert.js', 'chore-balance.js', 'house-display.js', 'house-display.css', 'outing-note.js',
+  './', 'app.js', 'app-path.js', 'account-settings.js', 'icons.js', 'time.js', 'style.css', 'shared.css', 'shared.js', 'eink-init.js', 'eink.css',
+  'duty-alert.js', 'chore-balance.js', 'house-display.js', 'house-display.css', 'outing-note.js', 'board-updates.js',
   'notifications.js', 'arrival.js', 'practice.js', 'practice-stats.js', 'practice.css',
   'practice-voice.js', 'practice-images.js', 'practice-backup.js', 'backup-format.js', 'journal-mail.js', 'album.js',
-  'whangaparaoa-coast.webp', 'mark.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png',
+  'whangaparaoa-coast.webp', 'mark.svg', 'favicon.ico', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png',
   'manifest.webmanifest',
 ].map(atRoot);
 const navigationPaths = ['./', 'index.html', 'display', 'display.html'].map((path) => new URL(path, root).pathname);
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (e) => {
     (async () => {
       const cache = await caches.open(SHELL);
       try {
-        const response = await fetch(e.request);
+        const response = await fetch(e.request, {cache:'no-cache'});
         if (response.ok) await cache.put(key, response.clone());
         return response;
       } catch {

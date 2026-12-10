@@ -1,4 +1,4 @@
-import { appRoot, appURL } from './app-path.js';
+import { appRoot, appURL } from './app-path.js?v=6a7d981c54ab';
 
 const storageKey = (name) => 'retreat-arrival:' + appRoot.pathname + ':' + name;
 const toRad = (degrees) => (degrees * Math.PI) / 180;

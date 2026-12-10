@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<rect width="64" height="64" rx="16" fill="#2c2032"/>
-<g stroke="#e9a56e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M30 47c-9-2-14-9-11-17 2-5 7-9 9-16 5 6 5 12 4 16 4-2 7-7 8-11 7 10 11 22-1 28"/>
-<path d="M29 46c-5-6 1-10 4-16 1 5 9 10 3 16M22 52h20"/>
-</g></svg>
-
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><title>Koru candle</title><rect width="100" height="100" rx="21" fill="#291f30"/><path d="M53 10c1 13 14 18 14 32 0 10-7 17-17 17-11 0-18-7-18-16 0-10 8-16 10-24 3 3 4 8 3 12 5-5 8-12 8-21Z" fill="#f0ac76"/><path d="M49 57c-7-6-8-13-4-18 3-4 9-5 12-1 3 4 0 9-4 8-2 0-3-2-2-4" fill="none" stroke="#291f30" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 64q8-4 17-1 6 2 13-1v16q0 6-6 6H40q-6 0-6-6Z" fill="#f4ded1"/><path d="M74 17q1.5 6.56 8 8q-6.56 1.5 -8 8q-1.5 -6.56 -8 -8q6.56 -1.5 8 -8Z" fill="#c6a1cf"/></svg>

@@ -1,5 +1,5 @@
-import { aucklandEpoch } from './time.js';
-import { openOutingNote, outingName } from './outing-note.js';
+import { aucklandEpoch } from './time.js?v=6a7d981c54ab';
+import { openOutingNote, outingName } from './outing-note.js?v=6a7d981c54ab';
 
 const weekdays = new Intl.DateTimeFormat('en-NZ', {
   timeZone: 'UTC',
@@ -93,12 +93,12 @@ export function renderHouseDisplay(root, ctx) {
       </section>
       <section class="hd-people">${panelHead('people', title.people, 'Check-in times')}
         ${state.presenceUnavailable ? '<p class="hd-sub" role="status">Shared presence unavailable. Showing saved statuses.</p>' : ''}
-        <ul>${roster.map((p) => `<li>${outingName(p.name,h)}${presenceControl(p)}</li>`).join('')}</ul>
+        <ul>${roster.map((p) => `<li>${outingName(p.name,h,p.status === 'out' && !state.presenceUnavailable ? p.note : '')}${presenceControl(p)}</li>`).join('')}</ul>
       </section>
     </div>
     <div class="hd-house-facts${firstGap ? '' : ' hd-no-gaps'}">
       <section>${panelHead('cleaning', 'Today’s house cleaner', '')}<p class="hd-fact-value">${h(houseCleaning ? houseCleaning.cleaner || 'Unassigned' : 'None scheduled')}</p></section>
-      <section>${panelHead('walk', title.walk, '')}<p class="hd-fact-value">${h(lastWalk ? ago(lastWalk.at, state.now) : 'No walk recorded')}</p>${lastWalk ? `<p class="hd-sub">${h(join(stamp(lastWalk.at), lastWalk.by))}</p>` : ''}</section>
+      <section>${panelHead('walk', title.walk, '')}<p class="hd-fact-value${lastWalk ? ' walk-elapsed' : ''}">${h(lastWalk ? ago(lastWalk.at, state.now) : 'No walk recorded')}</p>${lastWalk ? `<p class="hd-sub walk-when">${h(join(stamp(lastWalk.at), lastWalk.by, Number.isInteger(state.walksToday) && state.walksToday + (state.walksToday === 1 ? ' walk today' : ' walks today')))}</p>` : ''}</section>
       ${
         firstGap
           ? `<section class="hd-gaps">${panelHead('gaps', 'Duty gaps · next 72 h', 'View ' + gapCount + (gapCount === 1 ? ' role' : ' roles'))}
@@ -115,6 +115,7 @@ export function renderHouseDisplay(root, ctx) {
     stamp(start) +
     (end ? ' – ' + (start.slice(0, 10) === end.slice(0, 10) ? end.slice(11, 16) : stamp(end)) : '');
   function detailRows(key) {
+    if (key === 'meal' && !nextMeal) return detailRow('No meal scheduled');
     if (key === 'meal')
       return (
         detailRow(nextMeal.name, join(briefDate(nextMeal.date), nextMeal.time)) +
@@ -153,8 +154,15 @@ export function renderHouseDisplay(root, ctx) {
     }
     const key = event.target.closest('button[data-board-detail]')?.dataset.boardDetail;
     if (!key) return;
-    ctx.openDialog(title[key], `<ul class="hd-detail-list">${detailRows(key)}</ul>`, () => {});
+    const form = ctx.openDialog(title[key], `<ul class="hd-detail-list">${detailRows(key)}</ul>`, () => {});
+    form.dataset.boardDetailView = key;
   });
+  const detail = document.querySelector('dialog[open] form[data-board-detail-view]');
+  if (detail) {
+    const body = detail.querySelector('.hd-detail-list');
+    const rows = detailRows(detail.dataset.boardDetailView);
+    if (body.innerHTML !== rows) body.innerHTML = rows;
+  }
   if (focusKey) root.querySelector(`[data-board-detail="${focusKey}"]`)?.focus({ preventScroll: true });
   if (focusPerson) root.querySelector(`[data-presence-name="${CSS.escape(focusPerson)}"]`)?.focus({ preventScroll: true });
   if (focusOuting) root.querySelector(`[data-outing-person="${CSS.escape(focusOuting)}"]`)?.focus({ preventScroll: true });
