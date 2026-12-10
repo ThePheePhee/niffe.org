@@ -404,6 +404,9 @@ fieldset {
 }
 .access-switch { display:flex;align-items:center;flex-wrap:wrap;gap:0 .4rem;color:var(--muted);margin:4px 0 18px; }
 .access-switch button { background:transparent;color:var(--lavender,#c49bd6);border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:.2em; }
+.access-description { margin:12px 0 0;color:var(--muted); }
+.access-switch.access-recovery { margin:8px 0 0; }
+.access-recovery + .signin-foot { margin-top:10px; }
 .access-hint { font-size:.86rem;font-weight:400;color:var(--muted); }
 .entry-form input[aria-invalid='true'] { border-color:var(--ember); }
 #access-heading:focus { outline:none; }
@@ -483,10 +486,19 @@ dialog form {
 }
 .account-row {
   display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   align-items: center;
   justify-content: space-between;
   margin-top: 12px;
 }
+.account-recovery-tools { border-top:1px solid var(--line); margin-top:22px; padding-top:20px; }
+.account-recovery-tools h3 { margin:0; font-size:1.3rem; }
+.reset-confirm { display:flex; align-items:flex-start; gap:10px; border:1px solid var(--line); border-radius:8px; padding:12px; cursor:pointer; }
+.reset-confirm input { flex:none; margin:2px 0 0; }
+.issued-code { font-family:ui-monospace,monospace; }
+.reset-expiry,.copy-feedback { color:var(--muted); margin:0; }
+.copy-feedback:empty { display:none; }
 .album-head {display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;}
 .album-head h1 {margin:0;}
 .album-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr)); gap:1.1rem; margin:1.5rem 0;}

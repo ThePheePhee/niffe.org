@@ -2,6 +2,7 @@ import { icon } from './icons.js';
 import { appRoot, appURL } from './app-path.js';
 import { renderShared } from './shared.js';
 import { renderAlbum } from './album.js';
+import { attachAccountSettings } from './account-settings.js';
 import { renderPractice, resetPracticeView } from './practice.js';
 import { renderArrivalSettings, syncArrival, clearArrival } from './arrival.js';
 import { checkDailyBackup, clearBackupSession } from './practice-backup.js';
@@ -102,7 +103,7 @@ async function api(path, options = {}) {
     try {
       return await sampleApi(path, options);
     } catch (error) {
-      if (error.status === 401 && !['/api/login', '/api/session'].includes(path) && user) clearIdentity();
+      if (error.status === 401) await handleUnauthorized(path);
       throw error;
     }
   }
@@ -125,11 +126,20 @@ async function api(path, options = {}) {
     throw new Error('Connection unavailable. Reconnect and check the latest entries before retrying.');
   }
   if (!response.ok) {
-    if (response.status === 401 && !['/api/login', '/api/session'].includes(path) && user) clearIdentity();
+    if (response.status === 401) await handleUnauthorized(path);
     const data = await response.json().catch(() => ({}));
     throw Object.assign(new Error(data.error || 'Could not load the retreat.'), { status: response.status });
   }
   return response.json();
+}
+async function handleUnauthorized(path) {
+  if (!user || ['/api/login', '/api/session'].includes(path)) return;
+  if (path === '/api/account/password' || path === '/api/admin/password-reset') {
+    const owner = user;
+    const session = await api('/api/session').catch(() => null);
+    if (owner !== user || !session || session.user === user) return;
+  }
+  clearIdentity();
 }
 function clearIdentity() {
   epoch++;
@@ -225,8 +235,9 @@ function onSettingsExtras(container) {
   const displayControls = state.sample?.localOnly
     ? '<button class="btn" data-display>Show test display link</button>'
     : '<button class="btn" data-make>Create or replace link</button><button class="btn" data-revoke>Revoke link</button>';
-  account.innerHTML = `${user === 'Niffe' ? '<h2>House display link</h2><p>Anyone with the link can view the display and update house presence.</p><div class="actions">'+displayControls+'</div>' : ''}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><button class="btn" data-logout>Sign out</button></div>`;
+  account.innerHTML = `${user === 'Niffe' ? '<h2>House display link</h2><p>Anyone with the link can view the display and update house presence.</p><div class="actions">'+displayControls+'</div>' : ''}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><div class="actions"><button class="btn" data-change-password>Change password</button><button class="btn" data-logout>Sign out</button></div></div>`;
   container.append(account);
+  attachAccountSettings(account, ctx(), () => bus?.postMessage('identity'));
   account.querySelector('[data-logout]').onclick = () =>
     openDialog(
       'Sign out?',
@@ -272,23 +283,29 @@ function onSettingsExtras(container) {
 }
 function signIn(mode = 'login', firstName = '') {
   const claiming = mode === 'claim';
-  const heading = claiming ? 'Claim account' : 'Sign in';
+  const recovering = mode === 'recover';
+  const newPassword = claiming || recovering;
+  const heading = claiming ? 'Claim account' : recovering ? 'Reset password' : 'Sign in';
+  const submitLabel = recovering ? 'Save password and sign in' : heading;
   main.className = 'entry-frame';
   main.innerHTML = `<div class="entry-art"><div class="entry-copy"><p class="eyebrow"><span class="ember-rule"></span>Christmas 2026</p><h1>Fire Kasina<br><em>Retreat</em></h1><p class="place">${icon('pin')} Whangaparāoa, Auckland</p></div></div>
   <section class="entry-form" aria-labelledby="access-heading"><div class="entry-form-inner"><div class="access-mark">${icon('lock')}</div><h2 id="access-heading" tabindex="-1">${heading}</h2>
-  <p class="access-switch">${claiming ? 'Already have a password?' : 'First visit?'} <button type="button" data-switch-access>${claiming ? 'Sign in instead' : 'Claim your account'}</button></p>
+  ${recovering ? '<p class="access-description">Enter the code Niffe gave you and choose a new password.</p>' : ''}
+  <p class="access-switch">${recovering ? '' : claiming ? 'Already have a password?' : 'First visit?'} <button type="button" data-access-mode="${newPassword ? 'login' : 'claim'}">${newPassword ? 'Sign in instead' : 'Claim your account'}</button></p>
   <form id="signin" novalidate>
-  <label class="field">${claiming ? 'First name' : 'Name'}<input name="name" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="64" placeholder="Your first name" value="${esc(firstName)}"></label>
-  <div class="field"><label for="access-password">Password</label><span class="password-wrap"><input id="access-password" name="password" type="password" required autocomplete="${claiming ? 'new-password' : 'current-password'}" placeholder="${claiming ? 'Choose a password' : 'Your password'}" ${claiming ? 'minlength="8" aria-describedby="password-hint"' : ''} maxlength="512"><button type="button" class="icon-btn" id="reveal" aria-label="Show password" aria-pressed="false">${icon('eye')}</button></span>
-  ${claiming ? '<span id="password-hint" class="access-hint">Use 8–512 characters.</span>' : ''}</div>
-  ${claiming ? '<label class="field">Confirm password<input type="password" name="confirmPassword" required autocomplete="new-password" maxlength="512"></label>' : ''}
-  <p class="form-error" id="access-error" role="alert" hidden></p><button class="btn primary sign-submit">${heading}</button></form>
+  <label class="field">${newPassword ? 'First name' : 'Name'}<input name="name" autocomplete="username" autocapitalize="words" spellcheck="false" required maxlength="64" placeholder="Your first name" value="${esc(firstName)}"></label>
+  ${recovering ? '<label class="field">Reset code<input name="code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" required></label>' : ''}
+  <div class="field"><label for="access-password">${recovering ? 'New password' : 'Password'}</label><span class="password-wrap"><input id="access-password" name="password" type="password" required autocomplete="${newPassword ? 'new-password' : 'current-password'}" placeholder="${newPassword ? 'Choose a password' : 'Your password'}" ${newPassword ? 'minlength="8" aria-describedby="password-hint"' : ''} maxlength="512"><button type="button" class="icon-btn" id="reveal" aria-label="Show password" aria-pressed="false">${icon('eye')}</button></span>
+  ${newPassword ? '<span id="password-hint" class="access-hint">Use 8–512 characters.</span>' : ''}</div>
+  ${newPassword ? '<label class="field">Confirm password<input type="password" name="confirmPassword" required autocomplete="new-password" maxlength="512"></label>' : ''}
+  <p class="form-error" id="access-error" role="alert" hidden></p><button class="btn primary sign-submit">${submitLabel}</button></form>
+  ${mode === 'login' ? '<p class="access-switch access-recovery">Have a code? <button type="button" data-access-mode="recover">Use a reset code</button></p>' : ''}
   <div class="signin-foot">${icon('key')} <span>Need access? Contact Niffe.</span></div></div></section>`;
   const form = main.querySelector('form');
-  const toggle = main.querySelector('[data-switch-access]');
+  const toggles = main.querySelectorAll('[data-access-mode]');
   const error = form.querySelector('.form-error');
-  toggle.onclick = () => {
-    signIn(claiming ? 'login' : 'claim', form.elements.name.value);
+  for (const toggle of toggles) toggle.onclick = () => {
+    signIn(toggle.dataset.accessMode, form.elements.name.value);
     main.querySelector('#access-heading').focus();
   };
   form.querySelector('#reveal').onclick = (event) => {
@@ -305,14 +322,14 @@ function signIn(mode = 'login', firstName = '') {
     error.hidden = false;
     if (!field) return;
     field.setAttribute('aria-invalid', 'true');
-    field.setAttribute('aria-describedby', field.name === 'password' && claiming ? 'password-hint access-error' : 'access-error');
+    field.setAttribute('aria-describedby', field.name === 'password' && newPassword ? 'password-hint access-error' : 'access-error');
     field.focus();
   }
   function clearError() {
     error.hidden = true;
     for (const field of form.querySelectorAll('[aria-invalid]')) {
       field.removeAttribute('aria-invalid');
-      if (field.name === 'password' && claiming) field.setAttribute('aria-describedby', 'password-hint');
+      if (field.name === 'password' && newPassword) field.setAttribute('aria-describedby', 'password-hint');
       else field.removeAttribute('aria-describedby');
     }
   }
@@ -326,19 +343,20 @@ function signIn(mode = 'login', firstName = '') {
     const name = fields.name.value.trim();
     const password = fields.password.value;
     if (!name) return showError('Enter your first name.', fields.name);
+    if (recovering && !fields.code.value.trim()) return showError('Enter the reset code Niffe gave you.', fields.code);
     if (!password) return showError('Enter your password.', fields.password);
-    if (claiming && (password.length < 8 || password.length > 512))
+    if (newPassword && (password.length < 8 || password.length > 512))
       return showError('Use a password between 8 and 512 characters.', fields.password);
-    if (claiming && fields.confirmPassword.value !== password)
+    if (newPassword && fields.confirmPassword.value !== password)
       return showError('Enter the same password in both fields.', fields.confirmPassword);
     submit.disabled = true;
-    toggle.disabled = true;
+    for (const toggle of toggles) toggle.disabled = true;
     form.setAttribute('aria-busy', 'true');
-    submit.textContent = claiming ? 'Claiming account…' : 'Signing in…';
+    submit.textContent = claiming ? 'Claiming account…' : recovering ? 'Saving password…' : 'Signing in…';
     try {
-      const result = await api(claiming ? '/api/claim' : '/api/login', {
+      const result = await api(claiming ? '/api/claim' : recovering ? '/api/account/recover' : '/api/login', {
         method: 'POST',
-        body: claiming ? { name, password, confirmPassword: fields.confirmPassword.value } : { name, password },
+        body: { name, password, ...(newPassword ? {confirmPassword:fields.confirmPassword.value} : {}), ...(recovering ? {code:fields.code.value.trim()} : {}) },
       });
       if (!form.isConnected) return;
       epoch++;
@@ -351,9 +369,9 @@ function signIn(mode = 'login', firstName = '') {
       if (user && !state) render(true);
     } finally {
       submit.disabled = false;
-      toggle.disabled = false;
+      for (const toggle of toggles) toggle.disabled = false;
       form.removeAttribute('aria-busy');
-      submit.textContent = heading;
+      submit.textContent = submitLabel;
     }
   };
 }
