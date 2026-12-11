@@ -1,4 +1,4 @@
-import { appRoot } from "./app-path.js?v=7500deac5f1e";
+import { appRoot } from "./app-path.js?v=461bad0fbe2b";
 const getSettings = (ctx) => ctx.api("/api/push");
 const submit = (ctx, action, body = {}) => ctx.api("/api/push/" + action, { method: "POST", body });
 const selected = (a, b) => a === b ? " selected" : "";

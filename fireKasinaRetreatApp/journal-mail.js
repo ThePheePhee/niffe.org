@@ -1,5 +1,5 @@
-import { appURL } from "./app-path.js?v=7500deac5f1e";
-import { createRecovery } from "./backup-format.js?v=7500deac5f1e";
+import { appURL } from "./app-path.js?v=461bad0fbe2b";
+import { createRecovery } from "./backup-format.js?v=461bad0fbe2b";
 export async function renderJournalMail(container, ctx) {
   var _a;
   const h = ctx.escape;
