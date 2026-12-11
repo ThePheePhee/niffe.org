@@ -1,17 +1,17 @@
 var _a, _b, _c;
-import { icon } from "./icons.js?v=88a2454427b9";
-import { boardUpdates } from "./board-updates.js?v=88a2454427b9";
-import { appRoot, appURL } from "./app-path.js?v=88a2454427b9";
-import { renderShared, currentHouseItems } from "./shared.js?v=88a2454427b9";
-import { updateOutingNote } from "./outing-note.js?v=88a2454427b9";
-import { renderAlbum } from "./album.js?v=88a2454427b9";
-import { renderPreRetreat } from "./pre-retreat.js?v=88a2454427b9";
-import { renderUsefulInformation } from "./useful-information.js?v=88a2454427b9";
-import { attachAccountSettings } from "./account-settings.js?v=88a2454427b9";
-import { renderPractice, resetPracticeView } from "./practice.js?v=88a2454427b9";
-import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=88a2454427b9";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=88a2454427b9";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=88a2454427b9";
+import { icon } from "./icons.js?v=bdeeb6ca3145";
+import { boardUpdates } from "./board-updates.js?v=bdeeb6ca3145";
+import { appRoot, appURL } from "./app-path.js?v=bdeeb6ca3145";
+import { renderShared, currentHouseItems } from "./shared.js?v=bdeeb6ca3145";
+import { updateOutingNote } from "./outing-note.js?v=bdeeb6ca3145";
+import { renderAlbum } from "./album.js?v=bdeeb6ca3145";
+import { renderPreRetreat } from "./pre-retreat.js?v=bdeeb6ca3145";
+import { renderUsefulInformation } from "./useful-information.js?v=bdeeb6ca3145";
+import { attachAccountSettings } from "./account-settings.js?v=bdeeb6ca3145";
+import { renderPractice, resetPracticeView } from "./practice.js?v=bdeeb6ca3145";
+import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=bdeeb6ca3145";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=bdeeb6ca3145";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=bdeeb6ca3145";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -26,7 +26,38 @@ const views = {
   "useful-information": "Useful information",
   settings: "Settings"
 };
-const shortLabels = { walks: "Walks", "pre-retreat": "Pre-retreat", "useful-information": "Useful info" };
+const mast = document.querySelector(".mast-inner");
+if (nav.parentElement !== mast) mast.appendChild(nav);
+nav.innerHTML = '<button type="button" id="navigation-menu" aria-expanded="false" aria-controls="navigation-links">Menu</button><div id="navigation-links" hidden></div>';
+const menuButton = nav.querySelector("#navigation-menu");
+const menuLinks = nav.querySelector("#navigation-links");
+function setMenuOpen(open) {
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuLinks.hidden = !open;
+}
+menuButton.addEventListener("click", () => setMenuOpen(menuLinks.hidden));
+nav.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !menuLinks.hidden) {
+    event.preventDefault();
+    setMenuOpen(false);
+    menuButton.focus();
+  } else if (event.key === "ArrowDown" && event.target === menuButton) {
+    event.preventDefault();
+    setMenuOpen(true);
+    menuLinks.firstElementChild.focus();
+  }
+});
+menuLinks.addEventListener("click", (event) => {
+  if (event.target.closest("a") && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
+    setMenuOpen(false);
+    main.focus({ preventScroll: true });
+  }
+});
+function dismissMenuOutside(event) {
+  if (!menuLinks.hidden && !nav.contains(event.target)) setMenuOpen(false);
+}
+document.addEventListener("click", dismissMenuOutside);
+document.addEventListener("focusin", dismissMenuOutside);
 const browserSample = ((_a = document.querySelector('meta[name="retreat-sample"]')) == null ? void 0 : _a.content) === "local";
 const shortHouse = browserSample && ((_b = document.querySelector('meta[name="retreat-short-house"]')) == null ? void 0 : _b.content) === "1";
 const display = shortHouse || ["display", "display.html"].some((path) => location.pathname === appURL(path).pathname);
@@ -121,7 +152,7 @@ async function api(path, options = {}) {
   if (browserSample) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=88a2454427b9") : import("./sample-api.js?v=88a2454427b9");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=bdeeb6ca3145") : import("./sample-api.js?v=bdeeb6ca3145");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -455,16 +486,20 @@ function signIn(mode = "login", firstName = "") {
   }, 0);
   else if (pending === "claim" || pending === "recover") main.querySelector('[data-access-mode="' + pending + '"]').click();
 }
-function render(force = false) {
+function renderNavigation() {
   const navKey = (user || "") + "|" + view;
-  if (nav.dataset.key !== navKey) {
-    nav.dataset.key = navKey;
-    nav.hidden = !user || display;
-    nav.innerHTML = user && !display ? `<div class="nav-inner">${Object.entries(views).map(
-      ([id, label]) => `<a href="#${id}" aria-label="${label}" ${view === id ? 'aria-current="page"' : ""}>${icon(id)}<span class="nav-full">${label}</span><span class="nav-short">${shortLabels[id] || label}</span></a>`
-    ).join("")}</div>` : "";
-    identity.innerHTML = user && !display ? `<span class="person-chip">${icon("user")} ${esc(user)}</span>` : "";
-  }
+  if (nav.dataset.key === navKey) return;
+  nav.dataset.key = navKey;
+  nav.hidden = !user || display;
+  mast.classList.toggle("member-header", !nav.hidden);
+  setMenuOpen(false);
+  menuLinks.innerHTML = nav.hidden ? "" : Object.entries(views).map(
+    ([id, label]) => `<a href="#${id}"${view === id ? ' aria-current="page"' : ""}>${icon(id)}${label}</a>`
+  ).join("");
+  identity.innerHTML = nav.hidden ? "" : `<span class="person-chip">${icon("user")} ${esc(user)}</span>`;
+}
+function render(force = false) {
+  renderNavigation();
   if (!user && !display) {
     if (rendered !== "signin" || force) signIn();
     rendered = "signin";
@@ -472,7 +507,7 @@ function render(force = false) {
   }
   main.className = "app-page";
   if (view === "useful-information") {
-    if (rendered !== view) renderUsefulInformation(main);
+    if (rendered !== view) renderUsefulInformation(main, ctx());
     rendered = view;
     return;
   }
@@ -495,6 +530,7 @@ function render(force = false) {
 async function refresh(force = false) {
   var _a2, _b2;
   if (!display && !user) return;
+  if (user && nav.hidden) renderNavigation();
   const stamp = epoch, seq = ++requestNumber, current = view;
   if (current === "useful-information" && rendered !== current) render();
   try {
@@ -648,6 +684,7 @@ window.addEventListener("hashchange", () => {
   }
   view = selectView();
   if (user) {
+    setMenuOpen(false);
     closeDialog();
     render(true);
     refresh(true).catch((e) => toast(e.message));

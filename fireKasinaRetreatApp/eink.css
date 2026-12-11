@@ -54,7 +54,7 @@
 :root[data-eink] textarea,
 :root[data-eink] option,
 :root[data-eink] .mast,
-:root[data-eink] #navigation,
+:root[data-eink] #navigation-links,
 :root[data-eink] #toast,
 :root[data-eink] #connection,
 :root[data-eink] .skip,
@@ -100,7 +100,6 @@
 :root[data-eink] [aria-current=page],
 :root[data-eink] [aria-pressed=true],
 :root[data-eink] .is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
-:root[data-eink] .nav-inner a:not([aria-current]),
 :root[data-eink] .practice-tabs button:not([aria-pressed=true]) { border-bottom-color: transparent !important; }
 :root[data-eink] .hd-in, :root[data-eink] .status-in { border: 2px solid #111 !important; font-weight: 700; }
 :root[data-eink] .hd-unknown, :root[data-eink] .status-unknown { border-style:dashed; }
