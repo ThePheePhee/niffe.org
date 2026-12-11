@@ -1,17 +1,17 @@
 var _a, _b, _c;
-import { icon } from "./icons.js?v=bdeeb6ca3145";
-import { boardUpdates } from "./board-updates.js?v=bdeeb6ca3145";
-import { appRoot, appURL } from "./app-path.js?v=bdeeb6ca3145";
-import { renderShared, currentHouseItems } from "./shared.js?v=bdeeb6ca3145";
-import { updateOutingNote } from "./outing-note.js?v=bdeeb6ca3145";
-import { renderAlbum } from "./album.js?v=bdeeb6ca3145";
-import { renderPreRetreat } from "./pre-retreat.js?v=bdeeb6ca3145";
-import { renderUsefulInformation } from "./useful-information.js?v=bdeeb6ca3145";
-import { attachAccountSettings } from "./account-settings.js?v=bdeeb6ca3145";
-import { renderPractice, resetPracticeView } from "./practice.js?v=bdeeb6ca3145";
-import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=bdeeb6ca3145";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=bdeeb6ca3145";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=bdeeb6ca3145";
+import { icon } from "./icons.js?v=7500deac5f1e";
+import { boardUpdates } from "./board-updates.js?v=7500deac5f1e";
+import { appRoot, appURL } from "./app-path.js?v=7500deac5f1e";
+import { renderShared, currentHouseItems } from "./shared.js?v=7500deac5f1e";
+import { updateOutingNote } from "./outing-note.js?v=7500deac5f1e";
+import { renderAlbum } from "./album.js?v=7500deac5f1e";
+import { renderPreRetreat } from "./pre-retreat.js?v=7500deac5f1e";
+import { renderUsefulInformation } from "./useful-information.js?v=7500deac5f1e";
+import { attachAccountSettings } from "./account-settings.js?v=7500deac5f1e";
+import { renderPractice, resetPracticeView } from "./practice.js?v=7500deac5f1e";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=7500deac5f1e";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=7500deac5f1e";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=7500deac5f1e";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -139,6 +139,7 @@ function connection(message = "") {
 }
 function stale() {
   offline = true;
+  pauseArrival();
   updateOutingNote(dialog.firstElementChild, null);
   connection(
     lastSync ? "Offline \xB7 Showing the last update at " + new Intl.DateTimeFormat("en-NZ", {
@@ -152,7 +153,7 @@ async function api(path, options = {}) {
   if (browserSample) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=bdeeb6ca3145") : import("./sample-api.js?v=bdeeb6ca3145");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=7500deac5f1e") : import("./sample-api.js?v=7500deac5f1e");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -268,9 +269,11 @@ async function mutate(action, data) {
   await refresh(true);
 }
 function ctx() {
+  var _a2;
   const stamp = epoch, owner = user;
   return {
     user,
+    rosterStatusURL: ((_a2 = state == null ? void 0 : state.settings) == null ? void 0 : _a2.rosterStatusURL) || null,
     isCurrent: () => user === owner && epoch === stamp,
     state,
     entries,
@@ -581,7 +584,8 @@ async function refresh(force = false) {
     else if (view === "album") (_a2 = main.querySelector("[data-album]")) == null ? void 0 : _a2.refreshAlbum();
     else if (view === "pre-retreat") (_b2 = main.querySelector("[data-pre-retreat]")) == null ? void 0 : _b2.refreshFood();
     if (!display && user) {
-      syncArrival(ctx());
+      if (state.presenceUnavailable) pauseArrival();
+      else syncArrival(ctx());
       Promise.resolve(checkDailyBackup(ctx())).catch(() => {
       });
     }

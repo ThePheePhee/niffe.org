@@ -1,7 +1,7 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = "fire-kasina:" + root.pathname + ":";
-const SHELL = namespace + "shell:test-d6d32c41d3b7", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
+const SHELL = namespace + "shell:test-ae1b09553bf0", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
 function supportsWasmBigInt() {
   try {
     const bytes = Uint8Array.from([
@@ -146,12 +146,14 @@ self.addEventListener("message", (e) => {
   if (((_a = e.data) == null ? void 0 : _a.type) !== "push-binding") return;
   e.waitUntil(
     (async () => {
+      var _a2;
       const current = await binding(), next = e.data.binding;
       if (next === current) return;
       const cache = await caches.open(DEVICE);
       if (typeof next === "string" && next.length < 256) await cache.put(BINDING, new Response(next));
       else await cache.delete(BINDING);
-      for (const notification of await self.registration.getNotifications()) notification.close();
+      for (const notification of await self.registration.getNotifications())
+        if (((_a2 = notification.data) == null ? void 0 : _a2.view) !== "roster") notification.close();
     })()
   );
 });
@@ -184,12 +186,12 @@ self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   e.waitUntil(
     (async () => {
-      var _a;
+      var _a, _b;
       const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
       const entryPaths = [root.pathname, new URL("index.html", root).pathname];
       const app = windows.find((c) => entryPaths.includes(new URL(c.url).pathname));
       const gaps = ((_a = e.notification.data) == null ? void 0 : _a.view) === "gaps";
-      const target = atRoot(gaps ? "#calendar/gaps" : "./");
+      const target = atRoot(gaps ? "#calendar/gaps" : ((_b = e.notification.data) == null ? void 0 : _b.view) === "roster" ? "#house" : "./");
       if (app) {
         const destination = gaps ? await app.navigate(target) : app;
         if (destination) await destination.focus();

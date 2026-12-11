@@ -1,4 +1,4 @@
-import { appRoot } from "./app-path.js?v=bdeeb6ca3145";
+import { appRoot } from "./app-path.js?v=7500deac5f1e";
 const getSettings = (ctx) => ctx.api("/api/push");
 const submit = (ctx, action, body = {}) => ctx.api("/api/push/" + action, { method: "POST", body });
 const selected = (a, b) => a === b ? " selected" : "";
@@ -146,7 +146,7 @@ function personalDialog(container, ctx, state) {
 export async function renderNotifications(container, ctx) {
   var _a, _b;
   container.classList.add("panel", "settings-access");
-  container.innerHTML = '<h2>Notifications</h2><p class="muted">Checking this device\u2026</p>';
+  container.innerHTML = '<h2>Scheduled notifications</h2><p class="muted">Checking this device\u2026</p>';
   try {
     let button = function(label, fn) {
       const b = document.createElement("button");
@@ -175,7 +175,7 @@ export async function renderNotifications(container, ctx) {
       state.binding && (local == null ? void 0 : local.endpoint) === state.endpoint && Notification.permission === "granted"
     );
     let status = enabled ? "On for this device" : "Off for this device";
-    if ((_a = ctx.state.sample) == null ? void 0 : _a.localOnly) status = "Test retreat \xB7 Delivery is simulated.";
+    if ((_a = ctx.state.sample) == null ? void 0 : _a.localOnly) status = "Scheduled reminders are simulated in the test retreat.";
     else if (!state.configured) status = "Push service needs configuration.";
     else if (needsInstall)
       status = "On iPhone or iPad, use Share \u2192 Add to Home Screen. Open the installed app to enable notifications.";
@@ -183,7 +183,7 @@ export async function renderNotifications(container, ctx) {
     else if (Notification.permission === "denied")
       status = "Notifications are blocked. Allow them in your device or browser settings.";
     const available = !((_b = ctx.state.sample) == null ? void 0 : _b.localOnly) && state.configured && supported && !needsInstall && Notification.permission !== "denied";
-    container.innerHTML = '<h2>Notifications</h2><p class="muted" aria-live="polite"></p><div class="actions"></div>';
+    container.innerHTML = '<h2>Scheduled notifications</h2><p class="muted" aria-live="polite"></p><div class="actions"></div>';
     container.querySelector("p").textContent = status;
     const area = container.querySelector(".actions");
     if (available && !enabled)
@@ -231,7 +231,7 @@ export async function renderNotifications(container, ctx) {
     }
     button("My reminders", () => personalDialog(container, ctx, state));
   } catch (e) {
-    container.innerHTML = '<h2>Notifications</h2><p role="status"></p>';
+    container.innerHTML = '<h2>Scheduled notifications</h2><p role="status"></p>';
     container.querySelector("p").textContent = e.message;
   }
 }
