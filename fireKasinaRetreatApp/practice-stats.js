@@ -1,4 +1,4 @@
-import { aucklandEpoch } from "./time.js?v=ee2e1266054d";
+import { aucklandEpoch } from "./time.js?v=88a2454427b9";
 export const types = ["Seated", "Walking", "Other"];
 export function shiftDay(date, days) {
   const d = /* @__PURE__ */ new Date(date + "T12:00:00Z");

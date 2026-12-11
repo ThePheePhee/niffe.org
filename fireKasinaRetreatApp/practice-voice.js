@@ -1,4 +1,4 @@
-import { fromBase64, toBase64 } from "./backup-format.js?v=ee2e1266054d";
+import { fromBase64, toBase64 } from "./backup-format.js?v=88a2454427b9";
 const maxBytes = 3 * 1024 * 1024;
 const supported = /* @__PURE__ */ new Set([
   "audio/webm",
@@ -31,7 +31,7 @@ export function onDialogClosed(form, cleanup) {
     cleanup();
   };
   const observer = new MutationObserver(end);
-  observer.observe(dialog, { childList: true });
+  observer.observe(dialog, { childList: true, attributes: true, attributeFilter: ["open"] });
   dialog.addEventListener("close", end);
 }
 export const voiceFields = `<fieldset class="voice-note"><legend>Voice note <span class="optional">Optional</span></legend><div class="actions">

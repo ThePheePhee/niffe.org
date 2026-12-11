@@ -1,16 +1,17 @@
 var _a, _b, _c;
-import { icon } from "./icons.js?v=ee2e1266054d";
-import { boardUpdates } from "./board-updates.js?v=ee2e1266054d";
-import { appRoot, appURL } from "./app-path.js?v=ee2e1266054d";
-import { renderShared, currentHouseItems } from "./shared.js?v=ee2e1266054d";
-import { updateOutingNote } from "./outing-note.js?v=ee2e1266054d";
-import { renderAlbum } from "./album.js?v=ee2e1266054d";
-import { renderPreRetreat } from "./pre-retreat.js?v=ee2e1266054d";
-import { attachAccountSettings } from "./account-settings.js?v=ee2e1266054d";
-import { renderPractice, resetPracticeView } from "./practice.js?v=ee2e1266054d";
-import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=ee2e1266054d";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=ee2e1266054d";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=ee2e1266054d";
+import { icon } from "./icons.js?v=88a2454427b9";
+import { boardUpdates } from "./board-updates.js?v=88a2454427b9";
+import { appRoot, appURL } from "./app-path.js?v=88a2454427b9";
+import { renderShared, currentHouseItems } from "./shared.js?v=88a2454427b9";
+import { updateOutingNote } from "./outing-note.js?v=88a2454427b9";
+import { renderAlbum } from "./album.js?v=88a2454427b9";
+import { renderPreRetreat } from "./pre-retreat.js?v=88a2454427b9";
+import { renderUsefulInformation } from "./useful-information.js?v=88a2454427b9";
+import { attachAccountSettings } from "./account-settings.js?v=88a2454427b9";
+import { renderPractice, resetPracticeView } from "./practice.js?v=88a2454427b9";
+import { renderArrivalSettings, syncArrival, clearArrival } from "./arrival.js?v=88a2454427b9";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=88a2454427b9";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=88a2454427b9";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -22,8 +23,10 @@ const views = {
   practice: "Practice log",
   album: "Photo album",
   "pre-retreat": "Pre-retreat form",
+  "useful-information": "Useful information",
   settings: "Settings"
 };
+const shortLabels = { walks: "Walks", "pre-retreat": "Pre-retreat", "useful-information": "Useful info" };
 const browserSample = ((_a = document.querySelector('meta[name="retreat-sample"]')) == null ? void 0 : _a.content) === "local";
 const shortHouse = browserSample && ((_b = document.querySelector('meta[name="retreat-short-house"]')) == null ? void 0 : _b.content) === "1";
 const display = shortHouse || ["display", "display.html"].some((path) => location.pathname === appURL(path).pathname);
@@ -118,7 +121,7 @@ async function api(path, options = {}) {
   if (browserSample) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=ee2e1266054d") : import("./sample-api.js?v=ee2e1266054d");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=88a2454427b9") : import("./sample-api.js?v=88a2454427b9");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -458,7 +461,7 @@ function render(force = false) {
     nav.dataset.key = navKey;
     nav.hidden = !user || display;
     nav.innerHTML = user && !display ? `<div class="nav-inner">${Object.entries(views).map(
-      ([id, label]) => `<a href="#${id}" aria-label="${label}" ${view === id ? 'aria-current="page"' : ""}>${icon(id)}<span class="nav-full">${label}</span><span class="nav-short">${id === "walks" ? "Walks" : id === "pre-retreat" ? "Pre-retreat" : label}</span></a>`
+      ([id, label]) => `<a href="#${id}" aria-label="${label}" ${view === id ? 'aria-current="page"' : ""}>${icon(id)}<span class="nav-full">${label}</span><span class="nav-short">${shortLabels[id] || label}</span></a>`
     ).join("")}</div>` : "";
     identity.innerHTML = user && !display ? `<span class="person-chip">${icon("user")} ${esc(user)}</span>` : "";
   }
@@ -468,6 +471,11 @@ function render(force = false) {
     return;
   }
   main.className = "app-page";
+  if (view === "useful-information") {
+    if (rendered !== view) renderUsefulInformation(main);
+    rendered = view;
+    return;
+  }
   if (!state) {
     main.innerHTML = '<p class="loading">Loading retreat\u2026</p>';
     rendered = "";
@@ -488,6 +496,7 @@ async function refresh(force = false) {
   var _a2, _b2;
   if (!display && !user) return;
   const stamp = epoch, seq = ++requestNumber, current = view;
+  if (current === "useful-information" && rendered !== current) render();
   try {
     let changed = false;
     const result = display ? await api("/api/display", displayAccess()) : await api("/api/state");
@@ -553,7 +562,7 @@ async function refresh(force = false) {
       return;
     }
     if (!e.status || e.status >= 500) stale();
-    if (force && !state) {
+    if (force && !state && current !== "useful-information") {
       main.className = "app-page";
       main.innerHTML = '<h1>Retreat unavailable</h1><button class="btn" id="retry">Try again</button>';
       main.querySelector("#retry").onclick = () => refresh(true);

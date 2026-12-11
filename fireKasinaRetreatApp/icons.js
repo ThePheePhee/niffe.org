@@ -1,4 +1,5 @@
 const paths = {
+  "useful-information": "M21 12a9 9 0 11-18 0 9 9 0 0118 0zM12 11v6m0-10v.2",
   "pre-retreat": "M8 5H5v16h14V5h-3M9 3h6v4H9zM8 11h8m-8 4h6",
   album: "M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M17 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0z",
   house: "M3 10.5 12 3l9 7.5M5.5 9v11h13V9M10 20v-6h4v6",
