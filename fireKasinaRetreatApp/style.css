@@ -815,3 +815,26 @@ dialog form {
 @media (max-width: 760px) {
   .information-columns { grid-template-columns: minmax(0, 1fr); }
 }
+.recipes-page { max-width: 55rem; }
+.recipes-back { display: inline-block; margin-bottom: .75rem; text-underline-offset: .15em; }
+.recipes-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+.recipe-list { list-style: none; padding: 0; margin: 0; }
+.recipe-list li { overflow-wrap: anywhere; }
+.recipe-list li + li {
+  border-top: 1px solid var(--line);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+}
+.recipe-list h2 { font-size: 1.55rem; }
+.recipe-list a { text-underline-offset: .15em; }
+.recipe-details { color: var(--muted); font-size: .9rem; margin-top: .35rem; }
+.recipe-comment { white-space: pre-wrap; margin-top: .6rem; }
+.recipes-page [data-retry] { margin: .65rem 0; }
+.recipe-fields { display: grid; gap: 1rem; min-width: 0; border: 0; margin: 0; padding: 0; }

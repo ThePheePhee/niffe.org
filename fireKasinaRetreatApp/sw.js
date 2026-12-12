@@ -1,7 +1,7 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = "fire-kasina:" + root.pathname + ":";
-const SHELL = namespace + "shell:test-7f9074165946", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
+const SHELL = namespace + "shell:test-39e104554789", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
 function supportsWasmBigInt() {
   try {
     const bytes = Uint8Array.from([
@@ -75,6 +75,7 @@ const assets = [
   "food-report.js",
   "pre-retreat.js",
   "useful-information.js",
+  "recipes.js",
   "notifications.js",
   "arrival.js",
   "practice.js",

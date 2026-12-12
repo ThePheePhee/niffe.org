@@ -94,10 +94,12 @@
 :root[data-eink] .btn.primary,
 :root[data-eink] .rt-btn.primary { border: 2px solid #111 !important; font-weight: 700; }
 :root[data-eink] [aria-current=page],
+:root[data-eink] [aria-current=location],
 :root[data-eink] [aria-pressed=true],
 :root[data-eink] .is-active,
 :root[data-eink] .rt-check.checked { font-weight: 750; }
 :root[data-eink] [aria-current=page],
+:root[data-eink] [aria-current=location],
 :root[data-eink] [aria-pressed=true],
 :root[data-eink] .is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .16em; }
 :root[data-eink] .practice-tabs button:not([aria-pressed=true]) { border-bottom-color: transparent !important; }

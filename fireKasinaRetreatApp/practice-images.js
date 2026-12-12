@@ -1,5 +1,5 @@
-import { fromBase64, toBase64 } from "./backup-format.js?v=461bad0fbe2b";
-import { onDialogClosed } from "./practice-voice.js?v=461bad0fbe2b";
+import { fromBase64, toBase64 } from "./backup-format.js?v=e44f3d6ddc0f";
+import { onDialogClosed } from "./practice-voice.js?v=e44f3d6ddc0f";
 const limit = 6, byteLimit = 1024 * 1024, paper = "#151018";
 const allowed = /* @__PURE__ */ new Set(["image/png", "image/jpeg", "image/webp"]);
 export const imageFields = `<fieldset class="practice-images"><legend>Drawings and photos <span class="optional">Optional</span></legend>

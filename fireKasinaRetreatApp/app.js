@@ -1,17 +1,18 @@
 var _a, _b, _c;
-import { icon } from "./icons.js?v=461bad0fbe2b";
-import { boardUpdates } from "./board-updates.js?v=461bad0fbe2b";
-import { appRoot, appURL } from "./app-path.js?v=461bad0fbe2b";
-import { renderShared, currentHouseItems } from "./shared.js?v=461bad0fbe2b";
-import { updateOutingNote } from "./outing-note.js?v=461bad0fbe2b";
-import { renderAlbum } from "./album.js?v=461bad0fbe2b";
-import { renderPreRetreat } from "./pre-retreat.js?v=461bad0fbe2b";
-import { renderUsefulInformation } from "./useful-information.js?v=461bad0fbe2b";
-import { attachAccountSettings } from "./account-settings.js?v=461bad0fbe2b";
-import { renderPractice, resetPracticeView } from "./practice.js?v=461bad0fbe2b";
-import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=461bad0fbe2b";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=461bad0fbe2b";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=461bad0fbe2b";
+import { icon } from "./icons.js?v=e44f3d6ddc0f";
+import { boardUpdates } from "./board-updates.js?v=e44f3d6ddc0f";
+import { appRoot, appURL } from "./app-path.js?v=e44f3d6ddc0f";
+import { renderShared, currentHouseItems } from "./shared.js?v=e44f3d6ddc0f";
+import { updateOutingNote } from "./outing-note.js?v=e44f3d6ddc0f";
+import { renderAlbum } from "./album.js?v=e44f3d6ddc0f";
+import { renderPreRetreat } from "./pre-retreat.js?v=e44f3d6ddc0f";
+import { renderUsefulInformation } from "./useful-information.js?v=e44f3d6ddc0f";
+import { renderRecipes } from "./recipes.js?v=e44f3d6ddc0f";
+import { attachAccountSettings } from "./account-settings.js?v=e44f3d6ddc0f";
+import { renderPractice, resetPracticeView } from "./practice.js?v=e44f3d6ddc0f";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=e44f3d6ddc0f";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=e44f3d6ddc0f";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=e44f3d6ddc0f";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -80,10 +81,11 @@ function sampleHouseURL() {
   }
 }
 let sample = null;
+const menuSection = (route) => route === "recipes" ? "useful-information" : route;
 const selectView = () => {
   const route = location.hash.slice(1);
   if (route === "calendar/gaps") return "calendar";
-  return Object.hasOwn(views, route) ? route : "house";
+  return Object.hasOwn(views, menuSection(route)) ? route : "house";
 };
 let user = null, state = null, entries = [], practiceLoaded = false, view = display ? "display" : selectView(), epoch = 0, requestNumber = 0, lastSync = 0, toastTimer;
 let loadingAuth = true, offline = false, rendered = "";
@@ -153,7 +155,7 @@ async function api(path, options = {}) {
   if (browserSample) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=461bad0fbe2b") : import("./sample-api.js?v=461bad0fbe2b");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=e44f3d6ddc0f") : import("./sample-api.js?v=e44f3d6ddc0f");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -253,7 +255,7 @@ function openDialog(title, html, onSubmit) {
   return form;
 }
 function navigate(newView) {
-  if (!Object.hasOwn(views, newView)) return;
+  if (!Object.hasOwn(views, menuSection(newView))) return;
   if (location.hash === "#" + newView) {
     view = newView;
     render(true);
@@ -497,7 +499,7 @@ function renderNavigation() {
   mast.classList.toggle("member-header", !nav.hidden);
   setMenuOpen(false);
   menuLinks.innerHTML = nav.hidden ? "" : Object.entries(views).map(
-    ([id, label]) => `<a href="#${id}"${view === id ? ' aria-current="page"' : ""}>${icon(id)}${label}</a>`
+    ([id, label]) => `<a href="#${id}"${view === id ? ' aria-current="page"' : menuSection(view) === id ? ' aria-current="location"' : ""}>${icon(id)}${label}</a>`
   ).join("");
   identity.innerHTML = nav.hidden ? "" : `<span class="person-chip">${icon("user")} ${esc(user)}</span>`;
 }
@@ -509,8 +511,11 @@ function render(force = false) {
     return;
   }
   main.className = "app-page";
-  if (view === "useful-information") {
-    if (rendered !== view) renderUsefulInformation(main, ctx());
+  if (menuSection(view) === "useful-information") {
+    if (rendered !== view) {
+      if (view === "recipes") renderRecipes(main, ctx());
+      else renderUsefulInformation(main, ctx());
+    }
     rendered = view;
     return;
   }
@@ -531,11 +536,14 @@ function render(force = false) {
   rendered = view;
 }
 async function refresh(force = false) {
-  var _a2, _b2;
+  var _a2, _b2, _c2;
   if (!display && !user) return;
   if (user && nav.hidden) renderNavigation();
   const stamp = epoch, seq = ++requestNumber, current = view;
-  if (current === "useful-information" && rendered !== current) render();
+  if (menuSection(current) === "useful-information") {
+    if (rendered !== current) render();
+    else if (current === "recipes") (_a2 = main.querySelector("[data-recipes]")) == null ? void 0 : _a2.refreshRecipes();
+  }
   try {
     let changed = false;
     const result = display ? await api("/api/display", displayAccess()) : await api("/api/state");
@@ -581,8 +589,8 @@ async function refresh(force = false) {
     lastSync = Date.now();
     connection();
     if (force || changed || rendered !== view) render();
-    else if (view === "album") (_a2 = main.querySelector("[data-album]")) == null ? void 0 : _a2.refreshAlbum();
-    else if (view === "pre-retreat") (_b2 = main.querySelector("[data-pre-retreat]")) == null ? void 0 : _b2.refreshFood();
+    else if (view === "album") (_b2 = main.querySelector("[data-album]")) == null ? void 0 : _b2.refreshAlbum();
+    else if (view === "pre-retreat") (_c2 = main.querySelector("[data-pre-retreat]")) == null ? void 0 : _c2.refreshFood();
     if (!display && user) {
       if (state.presenceUnavailable) pauseArrival();
       else syncArrival(ctx());
@@ -602,7 +610,7 @@ async function refresh(force = false) {
       return;
     }
     if (!e.status || e.status >= 500) stale();
-    if (force && !state && current !== "useful-information") {
+    if (force && !state && menuSection(current) !== "useful-information") {
       main.className = "app-page";
       main.innerHTML = '<h1>Retreat unavailable</h1><button class="btn" id="retry">Try again</button>';
       main.querySelector("#retry").onclick = () => refresh(true);

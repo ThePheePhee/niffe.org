@@ -31,6 +31,10 @@ export function renderUsefulInformation(root, ctx) {
       <section class="panel" aria-labelledby="retreat-resources">
         <h2 id="retreat-resources">Retreat resources</h2>
         <div class="information-row">
+          <h3><a href="#recipes">Recipes</a></h3>
+          <p>Find and share recipe links for retreat meals.</p>
+        </div>
+        <div class="information-row">
           <h3>Whangapar\u0101oa weather</h3>
           <p>MetService\u2019s North Shore forecast includes hourly predictions for the Whangapar\u0101oa weather station.</p>
           <a href="https://www.metservice.com/towns-cities/regions/auckland/locations/north-shore" rel="noreferrer">Open the MetService forecast</a>
