@@ -1,18 +1,18 @@
 var _a, _b, _c;
-import { icon } from "./icons.js?v=e44f3d6ddc0f";
-import { boardUpdates } from "./board-updates.js?v=e44f3d6ddc0f";
-import { appRoot, appURL } from "./app-path.js?v=e44f3d6ddc0f";
-import { renderShared, currentHouseItems } from "./shared.js?v=e44f3d6ddc0f";
-import { updateOutingNote } from "./outing-note.js?v=e44f3d6ddc0f";
-import { renderAlbum } from "./album.js?v=e44f3d6ddc0f";
-import { renderPreRetreat } from "./pre-retreat.js?v=e44f3d6ddc0f";
-import { renderUsefulInformation } from "./useful-information.js?v=e44f3d6ddc0f";
-import { renderRecipes } from "./recipes.js?v=e44f3d6ddc0f";
-import { attachAccountSettings } from "./account-settings.js?v=e44f3d6ddc0f";
-import { renderPractice, resetPracticeView } from "./practice.js?v=e44f3d6ddc0f";
-import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=e44f3d6ddc0f";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=e44f3d6ddc0f";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=e44f3d6ddc0f";
+import { icon } from "./icons.js?v=ff06908153af";
+import { boardUpdates } from "./board-updates.js?v=ff06908153af";
+import { appRoot, appURL } from "./app-path.js?v=ff06908153af";
+import { renderShared, currentHouseItems } from "./shared.js?v=ff06908153af";
+import { updateOutingNote } from "./outing-note.js?v=ff06908153af";
+import { renderAlbum } from "./album.js?v=ff06908153af";
+import { renderPreRetreat } from "./pre-retreat.js?v=ff06908153af";
+import { renderUsefulInformation } from "./useful-information.js?v=ff06908153af";
+import { renderRecipes } from "./recipes.js?v=ff06908153af";
+import { attachAccountSettings } from "./account-settings.js?v=ff06908153af";
+import { renderPractice, resetPracticeView } from "./practice.js?v=ff06908153af";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=ff06908153af";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=ff06908153af";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=ff06908153af";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -155,7 +155,7 @@ async function api(path, options = {}) {
   if (browserSample) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=e44f3d6ddc0f") : import("./sample-api.js?v=e44f3d6ddc0f");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=ff06908153af") : import("./sample-api.js?v=ff06908153af");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
