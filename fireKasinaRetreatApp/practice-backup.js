@@ -1,4 +1,4 @@
-import { appRoot } from "./app-path.js?v=ff06908153af";
+import { appRoot } from "./app-path.js?v=ed585f43b912";
 import {
   backupHTML,
   createRecovery,
@@ -6,11 +6,11 @@ import {
   encryptPractice,
   readBackupHTML,
   showRecovered
-} from "./backup-format.js?v=ff06908153af";
-import { onDialogClosed } from "./practice-voice.js?v=ff06908153af";
-import { shiftDay } from "./practice-stats.js?v=ff06908153af";
-import { wallMinute } from "./time.js?v=ff06908153af";
-import { renderJournalMail } from "./journal-mail.js?v=ff06908153af";
+} from "./backup-format.js?v=ed585f43b912";
+import { onDialogClosed } from "./practice-voice.js?v=ed585f43b912";
+import { shiftDay } from "./practice-stats.js?v=ed585f43b912";
+import { wallMinute } from "./time.js?v=ed585f43b912";
+import { renderJournalMail } from "./journal-mail.js?v=ed585f43b912";
 const storageKey = (ctx) => "fire-kasina-backup:" + appRoot.pathname + ":" + ctx.user;
 const current = (ctx) => {
   var _a;
@@ -339,9 +339,9 @@ export function backupControls(root, ctx) {
       <div class="actions"><button type="button" class="btn" data-daily>${cfg ? "Change daily backup" : "Set up daily backup"}</button>${cfg ? '<button type="button" class="btn" data-off>Turn off</button>' : ""}</div><div data-journal-mail></div></section>`;
     const mail = root.querySelector("[data-journal-mail]");
     renderJournalMail(mail, ctx);
-    if ((_a = ctx.state.sample) == null ? void 0 : _a.localOnly) {
+    if (ctx.state.journalCloud || ((_a = ctx.state.sample) == null ? void 0 : _a.localOnly)) {
       const device = document.createElement("section");
-      device.innerHTML = ctx.state.sample.journalCloud ? "<h3>On this device</h3><p>This browser keeps an encrypted copy. You can add a session offline while your signed-in practice log is open. Reconnect to edit entries and finish backup. After backup, signing in on another device restores your sessions, recordings and images. A downloaded backup opens separately with your passphrase.</p>" : "<h3>On this device</h3><p>Your test journal is encrypted in this browser. Keep a downloaded copy to recover it if you lose the phone or clear site data.</p>";
+      device.innerHTML = ctx.state.journalCloud ? "<h3>On this device</h3><p>This browser keeps an encrypted copy. You can add a session offline while your signed-in practice log is open. Reconnect to edit entries and finish backup. After backup, signing in on another device restores your sessions, recordings and images. A downloaded backup opens separately with your passphrase.</p>" : "<h3>On this device</h3><p>Your test journal is encrypted in this browser. Keep a downloaded copy to recover it if you lose the phone or clear site data.</p>";
       mail.before(device);
       if (((_b = navigator.storage) == null ? void 0 : _b.persist) && ((_c = navigator.storage) == null ? void 0 : _c.persisted)) {
         let update = function(granted) {

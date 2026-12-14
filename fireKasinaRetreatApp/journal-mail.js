@@ -1,14 +1,14 @@
-import { appURL } from "./app-path.js?v=ff06908153af";
-import { createRecovery } from "./backup-format.js?v=ff06908153af";
+import { appURL } from "./app-path.js?v=ed585f43b912";
+import { createRecovery } from "./backup-format.js?v=ed585f43b912";
 export async function renderJournalMail(container, ctx) {
-  var _a;
+  var _a, _b;
   const h = ctx.escape;
   const section = document.createElement("section");
   section.className = "panel journal-mail";
   container.replaceChildren(section);
   section.innerHTML = "<h3>Nightly email backup</h3>";
-  if ((_a = ctx.state) == null ? void 0 : _a.sample) {
-    section.insertAdjacentHTML("beforeend", '<p class="muted">Email delivery is available on the live retreat server.</p>');
+  if (((_a = ctx.state) == null ? void 0 : _a.journalCloud) || ((_b = ctx.state) == null ? void 0 : _b.sample)) {
+    section.insertAdjacentHTML("beforeend", '<p class="muted">Use Daily backup to save a copy to this device. Email delivery is unavailable on this site.</p>');
     return;
   }
   const api = (action, body) => ctx.api("/api/journal-mail" + (action ? "/" + action : ""), body ? { method: "POST", body } : {});

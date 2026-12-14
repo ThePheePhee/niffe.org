@@ -1,18 +1,18 @@
-var _a, _b, _c;
-import { icon } from "./icons.js?v=ff06908153af";
-import { boardUpdates } from "./board-updates.js?v=ff06908153af";
-import { appRoot, appURL } from "./app-path.js?v=ff06908153af";
-import { renderShared, currentHouseItems } from "./shared.js?v=ff06908153af";
-import { updateOutingNote } from "./outing-note.js?v=ff06908153af";
-import { renderAlbum } from "./album.js?v=ff06908153af";
-import { renderPreRetreat } from "./pre-retreat.js?v=ff06908153af";
-import { renderUsefulInformation } from "./useful-information.js?v=ff06908153af";
-import { renderRecipes } from "./recipes.js?v=ff06908153af";
-import { attachAccountSettings } from "./account-settings.js?v=ff06908153af";
-import { renderPractice, resetPracticeView } from "./practice.js?v=ff06908153af";
-import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=ff06908153af";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=ff06908153af";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=ff06908153af";
+var _a, _b, _c, _d;
+import { icon } from "./icons.js?v=ed585f43b912";
+import { boardUpdates } from "./board-updates.js?v=ed585f43b912";
+import { appRoot, appURL } from "./app-path.js?v=ed585f43b912";
+import { renderShared, currentHouseItems } from "./shared.js?v=ed585f43b912";
+import { updateOutingNote } from "./outing-note.js?v=ed585f43b912";
+import { renderAlbum } from "./album.js?v=ed585f43b912";
+import { renderPreRetreat } from "./pre-retreat.js?v=ed585f43b912";
+import { renderUsefulInformation } from "./useful-information.js?v=ed585f43b912";
+import { renderRecipes } from "./recipes.js?v=ed585f43b912";
+import { attachAccountSettings } from "./account-settings.js?v=ed585f43b912";
+import { renderPractice, resetPracticeView } from "./practice.js?v=ed585f43b912";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=ed585f43b912";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=ed585f43b912";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=ed585f43b912";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -59,8 +59,8 @@ function dismissMenuOutside(event) {
 }
 document.addEventListener("click", dismissMenuOutside);
 document.addEventListener("focusin", dismissMenuOutside);
-const browserSample = ((_a = document.querySelector('meta[name="retreat-sample"]')) == null ? void 0 : _a.content) === "local";
-const shortHouse = browserSample && ((_b = document.querySelector('meta[name="retreat-short-house"]')) == null ? void 0 : _b.content) === "1";
+const pagesHosted = ((_a = document.querySelector('meta[name="retreat-hosting"]')) == null ? void 0 : _a.content) === "pages" || ((_b = document.querySelector('meta[name="retreat-sample"]')) == null ? void 0 : _b.content) === "local";
+const shortHouse = pagesHosted && ((_c = document.querySelector('meta[name="retreat-short-house"]')) == null ? void 0 : _c.content) === "1";
 const display = shortHouse || ["display", "display.html"].some((path) => location.pathname === appURL(path).pathname);
 const einkEnabled = () => document.documentElement.hasAttribute("data-eink");
 function einkControl() {
@@ -69,10 +69,10 @@ function einkControl() {
 if (display) document.querySelector(".mast-meta").insertAdjacentHTML("beforeend", einkControl());
 let displayKey = display && !shortHouse ? location.hash.slice(1) : "";
 const displayAccess = () => shortHouse ? {} : { headers: { Authorization: "Bearer " + displayKey } };
-function sampleHouseURL() {
+function pagesHouseURL() {
   var _a2;
   const value = (_a2 = document.querySelector('meta[name="retreat-house-url"]')) == null ? void 0 : _a2.content;
-  if (!browserSample || !(value == null ? void 0 : value.startsWith("/"))) return null;
+  if (!pagesHosted || !(value == null ? void 0 : value.startsWith("/"))) return null;
   try {
     const url = new URL(value, appRoot);
     return url.origin === location.origin && !url.hash && !url.search ? url.href : null;
@@ -152,10 +152,10 @@ function stale() {
   );
 }
 async function api(path, options = {}) {
-  if (browserSample) {
+  if (pagesHosted) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=ff06908153af") : import("./sample-api.js?v=ff06908153af");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=ed585f43b912") : import("./sample-api.js?v=ed585f43b912");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -297,7 +297,7 @@ function ctx() {
   };
 }
 function onSettingsExtras(container) {
-  var _a2, _b2, _c2;
+  var _a2, _b2;
   container.insertAdjacentHTML("beforeend", `<section class="panel device-appearance"><h2>Display on this device</h2>${einkControl()}<p>Use a white background and high-contrast text on this browser.</p></section>`);
   const options = document.createElement("div");
   container.append(options);
@@ -305,8 +305,8 @@ function onSettingsExtras(container) {
   renderArrivalSettings(container, ctx());
   const account = document.createElement("section");
   account.className = "panel settings-access";
-  const houseURL = ((_a2 = state.sample) == null ? void 0 : _a2.localOnly) ? sampleHouseURL() : null;
-  const displayControls = houseURL ? `<a class="btn" href="${esc(houseURL)}" target="_blank" rel="noreferrer">Open display</a><button type="button" class="btn" data-copy-display>Copy display link</button>` : ((_b2 = state.sample) == null ? void 0 : _b2.localOnly) ? '<button class="btn" data-display>Show test display link</button>' : '<button class="btn" data-make>Create or replace link</button><button class="btn" data-revoke>Revoke link</button>';
+  const houseURL = pagesHouseURL();
+  const displayControls = houseURL ? `<a class="btn" href="${esc(houseURL)}" target="_blank" rel="noreferrer">Open display</a><button type="button" class="btn" data-copy-display>Copy display link</button>` : ((_a2 = state.sample) == null ? void 0 : _a2.localOnly) ? '<button class="btn" data-display>Show test display link</button>' : '<button class="btn" data-make>Create or replace link</button><button class="btn" data-revoke>Revoke link</button>';
   account.innerHTML = `${user === "Niffe" ? '<h2>House display link</h2><p>Anyone with the link can view the display and update house presence.</p><div class="actions">' + displayControls + "</div>" : ""}<h2>Account</h2><div class="account-row"><span>${esc(user)}</span><div class="actions"><button class="btn" data-change-password>Change password</button><button class="btn" data-logout>Sign out</button></div></div>`;
   container.append(account);
   attachAccountSettings(account, ctx(), () => bus == null ? void 0 : bus.postMessage("identity"));
@@ -356,7 +356,7 @@ function onSettingsExtras(container) {
         showLink(houseURL);
       }
     };
-    else if ((_c2 = state.sample) == null ? void 0 : _c2.localOnly)
+    else if ((_b2 = state.sample) == null ? void 0 : _b2.localOnly)
       account.querySelector("[data-display]").onclick = () => readLink("read-sample").catch((error) => toast(error.message));
     else {
       account.querySelector("[data-make]").onclick = () => linkAction("create");
@@ -663,7 +663,7 @@ function focusMain() {
   main.focus({ preventScroll: true });
   main.scrollIntoView({ block: "start" });
 }
-(_c = document.querySelector(".skip")) == null ? void 0 : _c.addEventListener("click", (event) => {
+(_d = document.querySelector(".skip")) == null ? void 0 : _d.addEventListener("click", (event) => {
   event.preventDefault();
   focusMain();
 });
@@ -708,7 +708,7 @@ window.addEventListener("online", () => {
 window.addEventListener("offline", stale);
 window.addEventListener("storage", (event) => {
   var _a2;
-  if (browserSample && ((_a2 = event.key) == null ? void 0 : _a2.includes(":presence:"))) poll();
+  if (pagesHosted && ((_a2 = event.key) == null ? void 0 : _a2.includes(":presence:"))) poll();
 });
 window.addEventListener("pageshow", (e) => {
   if (e.persisted && !display) {
@@ -746,11 +746,11 @@ async function poll() {
     polling = false;
   }
 }
-const hostedFeeds = browserSample && location.origin === "https://niffe.org";
+const hostedFeeds = pagesHosted && location.origin === "https://niffe.org";
 const feeds = hostedFeeds ? [
   { url: "https://fire-kasina-retreat-test-roster.niffe.chatgpt.site/house/changes" },
   { url: "https://fire-kasina-test-photo-album.niffe.chatgpt.site/house/changes" }
-] : browserSample ? [] : [{
+] : pagesHosted ? [] : [{
   url: appURL(display ? "api/display/changes" : "api/changes"),
   get headers() {
     return display ? displayAccess().headers : void 0;

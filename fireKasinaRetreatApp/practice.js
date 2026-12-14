@@ -1,9 +1,9 @@
-import { icon } from "./icons.js?v=ff06908153af";
-import { wallMinute, aucklandEpoch } from "./time.js?v=ff06908153af";
-import { duration, shiftDay, dayLabel, summarize, types } from "./practice-stats.js?v=ff06908153af";
-import { attachVoice, listenToSession, voiceFields } from "./practice-voice.js?v=ff06908153af";
-import { backupControls } from "./practice-backup.js?v=ff06908153af";
-import { attachImages, imageFields, viewImages } from "./practice-images.js?v=ff06908153af";
+import { icon } from "./icons.js?v=ed585f43b912";
+import { wallMinute, aucklandEpoch } from "./time.js?v=ed585f43b912";
+import { duration, shiftDay, dayLabel, summarize, types } from "./practice-stats.js?v=ed585f43b912";
+import { attachVoice, listenToSession, voiceFields } from "./practice-voice.js?v=ed585f43b912";
+import { backupControls } from "./practice-backup.js?v=ed585f43b912";
+import { attachImages, imageFields, viewImages } from "./practice-images.js?v=ed585f43b912";
 let tab = "dashboard", length = 7, end = null, selected = null, historyDate = "", historyLimit = 25;
 export function resetPracticeView() {
   unbindCloud();
@@ -187,11 +187,11 @@ function dashboard(ctx) {
     <section class="panel type-summary"><p class="eyebrow">Selected period</p><h3>Practice by type</h3>${types.map((t) => `<div class="type-line"><div><span>${t}</span><span>${duration(s.byType[t])}</span></div><div class="type-track"><i style="width:${s.total ? 100 * s.byType[t] / s.total : 0}%"></i></div></div>`).join("")}</section></div>`;
 }
 export function renderPractice(root, ctx) {
-  var _a, _b;
+  var _a;
   root.className = "app-page practice-view";
   root.innerHTML = `<header class="practice-hero"><div><p class="eyebrow">${icon("lock")} Private \xB7 ${ctx.escape(ctx.user)}</p><h1>Practice log</h1></div><button class="btn primary" data-act="add">${icon("plus")} Log session</button></header>
     <div class="practice-tabs" role="group" aria-label="Practice view"><button data-tab="dashboard" aria-pressed="${tab === "dashboard"}">${icon("chart")}Dashboard</button><button data-tab="history" aria-pressed="${tab === "history"}">${icon("history")}History</button><button data-tab="backups" aria-pressed="${tab === "backups"}">${icon("lock")}Backups</button></div>
-    ${((_a = ctx.state.sample) == null ? void 0 : _a.journalCloud) ? '<div class="actions" data-journal-cloud><p class="muted" role="status">Checking cloud backup\u2026</p><button class="btn" type="button" hidden>Retry backup</button></div>' : ""}
+    ${ctx.state.journalCloud ? '<div class="actions" data-journal-cloud><p class="muted" role="status">Checking cloud backup\u2026</p><button class="btn" type="button" hidden>Retry backup</button></div>' : ""}
     ${tab === "dashboard" ? dashboard(ctx) : tab === "history" ? history(ctx) : "<div data-backups></div>"}`;
   for (const b of root.querySelectorAll("button[data-act],button[data-edit],button[data-tab],button[data-day],button[data-range],button[data-listen],button[data-images]"))
     b.addEventListener("click", () => {
@@ -238,7 +238,7 @@ export function renderPractice(root, ctx) {
       const selector = b.dataset.day ? '[data-day="' + b.dataset.day + '"]' : b.dataset.tab ? '[data-tab="' + b.dataset.tab + '"]' : b.dataset.range ? '[data-range="' + b.dataset.range + '"]' : null;
       if (selector) (_a2 = root.querySelector(selector)) == null ? void 0 : _a2.focus({ preventScroll: true });
     });
-  (_b = root.querySelector(".date-filter input")) == null ? void 0 : _b.addEventListener("change", (e) => {
+  (_a = root.querySelector(".date-filter input")) == null ? void 0 : _a.addEventListener("change", (e) => {
     historyDate = e.target.value;
     historyLimit = 25;
     renderPractice(root, ctx);

@@ -1,7 +1,7 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = "fire-kasina:" + root.pathname + ":";
-const SHELL = namespace + "shell:test-341cf92e5caf", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
+const SHELL = namespace + "shell:live-335f60b210a3", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
 function supportsWasmBigInt() {
   try {
     const bytes = Uint8Array.from([
@@ -95,7 +95,8 @@ const assets = [
   "icon-192.png",
   "icon-512.png",
   "icon-maskable.png",
-  "manifest.webmanifest"
+  "manifest.webmanifest",
+  "setup.html"
 ].map(atRoot);
 const navigationKeys = new Map(["./", "index.html", "display", "display.html"].map((path) => [new URL(path, root).pathname, path.startsWith("display") ? atRoot("display.html") : root.href]));
 self.addEventListener(

@@ -1,6 +1,6 @@
-import { aucklandEpoch } from "./time.js?v=ff06908153af";
-import { openOutingNote, outingName } from "./outing-note.js?v=ff06908153af";
-import { attachFoodDownload } from "./food-report.js?v=ff06908153af";
+import { aucklandEpoch } from "./time.js?v=ed585f43b912";
+import { openOutingNote, outingName } from "./outing-note.js?v=ed585f43b912";
+import { attachFoodDownload } from "./food-report.js?v=ed585f43b912";
 const weekdays = new Intl.DateTimeFormat("en-NZ", {
   timeZone: "UTC",
   weekday: "long",

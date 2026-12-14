@@ -31,6 +31,10 @@ export function renderUsefulInformation(root, ctx) {
       <section class="panel" aria-labelledby="retreat-resources">
         <h2 id="retreat-resources">Retreat resources</h2>
         <div class="information-row">
+          <h3><a href="./setup.html">Device setup guide</a></h3>
+          <p>Install the app and set up notifications and roster reminders.</p>
+        </div>
+        <div class="information-row">
           <h3><a href="#recipes">Recipes</a></h3>
           <p>Find and share recipe links for retreat meals.</p>
         </div>

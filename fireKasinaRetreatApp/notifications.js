@@ -1,4 +1,4 @@
-import { appRoot } from "./app-path.js?v=ff06908153af";
+import { appRoot } from "./app-path.js?v=ed585f43b912";
 const getSettings = (ctx) => ctx.api("/api/push");
 const submit = (ctx, action, body = {}) => ctx.api("/api/push/" + action, { method: "POST", body });
 const selected = (a, b) => a === b ? " selected" : "";
@@ -176,7 +176,7 @@ export async function renderNotifications(container, ctx) {
     );
     let status = enabled ? "On for this device" : "Off for this device";
     if ((_a = ctx.state.sample) == null ? void 0 : _a.localOnly) status = "Scheduled reminders are simulated in the test retreat.";
-    else if (!state.configured) status = "Push service needs configuration.";
+    else if (!state.configured) status = "Scheduled meal and chore notifications are unavailable on this site.";
     else if (needsInstall)
       status = "On iPhone or iPad, use Share \u2192 Add to Home Screen. Open the installed app to enable notifications.";
     else if (!supported) status = "This browser does not support web push.";

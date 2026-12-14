@@ -1,8 +1,8 @@
-import { aucklandEpoch } from "./time.js?v=ff06908153af";
-import { renderHouseDisplay } from "./house-display.js?v=ff06908153af";
-import { openOutingNote, outingName } from "./outing-note.js?v=ff06908153af";
-import { dutyAlert } from "./duty-alert.js?v=ff06908153af";
-import { choreBalance } from "./chore-balance.js?v=ff06908153af";
+import { aucklandEpoch } from "./time.js?v=ed585f43b912";
+import { renderHouseDisplay } from "./house-display.js?v=ed585f43b912";
+import { openOutingNote, outingName } from "./outing-note.js?v=ed585f43b912";
+import { dutyAlert } from "./duty-alert.js?v=ed585f43b912";
+import { choreBalance } from "./chore-balance.js?v=ed585f43b912";
 const escapeText = (value2) => String(value2 != null ? value2 : "").replace(
   /[&<>"']/g,
   (ch) => ({
@@ -231,6 +231,7 @@ function dutyRow(d, ctx) {
     ${!d.cancelled && d.kind === "meal" && d.cook === ctx.user ? action("Cooking reminder", "cook-reminder", { id: d.id, cls: "rt-quiet", icon: "bell" }) : ""}</div>${iconAction("Edit " + d.name, "duty", d.id, "edit")}</article>`;
 }
 function agendaRow(entry, ctx) {
+  if (entry.moveIn) return '<article class="rt-agenda-row"><div class="rt-time">' + icon("house") + '</div><div class="rt-agenda-detail"><h3>Move-in day</h3></div></article>';
   if (entry.d) return dutyRow(entry.d, ctx);
   const event = entry.n;
   const edit = ctx.user === "Niffe" || event.author === ctx.user;
@@ -250,7 +251,11 @@ function calendar(state, ctx) {
   const entries = [
     ...duties.map((d) => ({ date: d.date, time: d.time || "", d })),
     ...events.map((n) => ({ date: n.start.slice(0, 10), time: clock(n.start), n }))
-  ].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  ];
+  const { startDate, firstMealDate } = state.settings;
+  if (startDate && firstMealDate > startDate && calendarFilter !== "gaps" && (calendarFilter === "all" || startDate >= state.today))
+    entries.unshift({ date: startDate, time: "", moveIn: true });
+  entries.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const days = /* @__PURE__ */ new Map();
   for (const e of entries) {
     if (!days.has(e.date)) days.set(e.date, []);
@@ -327,7 +332,7 @@ function settings(state, user) {
   const s = state.settings;
   return heading("Settings", "Retreat and account") + section(
     "Retreat",
-    `<dl class="rt-facts"><div><dt>Timezone</dt><dd>Pacific/Auckland</dd></div><div><dt>Retreat dates</dt><dd>${s.startDate && s.endDate ? h(dayLabel(s.startDate) + " \u2013 " + dayLabel(s.endDate)) : "Not configured"}</dd></div><div><dt>First house cleaning</dt><dd>${s.firstCleaningDate ? h(dayLabel(s.firstCleaningDate)) : "Not configured"}</dd></div><div><dt>Meal defaults</dt><dd>${s.meals.map((m) => h(m.name) + " \xB7 " + h(m.time)).join("<br>") || "None"}</dd></div></dl>${user === "Niffe" ? `<div class="rt-panel-footer">${action("Edit retreat settings", "retreat-settings")}${action("Notification defaults", "push-defaults", { cls: "rt-quiet" })}</div>` : ""}`
+    `<dl class="rt-facts"><div><dt>Timezone</dt><dd>Pacific/Auckland</dd></div><div><dt>Retreat dates</dt><dd>${s.startDate && s.endDate ? h(dayLabel(s.startDate) + " \u2013 " + dayLabel(s.endDate)) : "Not configured"}</dd></div><div><dt>Meals begin</dt><dd>${s.startDate && s.endDate ? h(dayLabel(s.firstMealDate || s.startDate)) : "Not configured"}</dd></div><div><dt>First house cleaning</dt><dd>${s.firstCleaningDate ? h(dayLabel(s.firstCleaningDate)) : "Not configured"}</dd></div><div><dt>Meal defaults</dt><dd>${s.meals.map((m) => h(m.name) + " \xB7 " + h(m.time)).join("<br>") || "None"}</dd></div></dl>${user === "Niffe" ? `<div class="rt-panel-footer">${action("Edit retreat settings", "retreat-settings")}${action("Notification defaults", "push-defaults", { cls: "rt-quiet" })}</div>` : ""}`
   ) + "<div data-settings-extras></div>";
 }
 function modal(ctx, title, markup, submit) {
@@ -538,7 +543,8 @@ function settingsDialog(ctx) {
     ctx,
     "Retreat settings",
     `<div class="rt-fields">${field("Start date", input("startDate", "date", s.startDate))}${field("End date", input("endDate", "date", s.endDate))}</div>
-    ${field("First house cleaning", input("firstCleaningDate", "date", s.firstCleaningDate))}
+    <div class="rt-fields">${field("Meals begin", input("firstMealDate", "date", s.firstMealDate))}${field("First house cleaning", input("firstCleaningDate", "date", s.firstCleaningDate))}</div>
+    <p class="rt-form-help">Leave \u201CMeals begin\u201D blank to use the retreat start date.</p>
     <fieldset class="rt-meal-defaults"><legend>Recurring meal defaults</legend><div data-meals>${s.meals.map(mealRow).join("")}</div><button type="button" class="btn rt-quiet" data-plus>${icon("plus")}Add meal type</button></fieldset>${save()}`,
     (f) => {
       const meals = [...f.querySelectorAll("[data-meal]")].map((row) => ({
@@ -553,6 +559,7 @@ function settingsDialog(ctx) {
         version: s.version,
         startDate,
         endDate,
+        firstMealDate: value(f, "firstMealDate") || null,
         firstCleaningDate: value(f, "firstCleaningDate") || null,
         meals
       });
@@ -626,7 +633,7 @@ export function renderShared(root, view, ctx) {
         case "duty":
           return dutyDialog(ctx, find(state.duties));
         case "cook-reminder":
-          return await (await import("./notifications.js?v=ff06908153af")).editCookReminder(ctx, id);
+          return await (await import("./notifications.js?v=ed585f43b912")).editCookReminder(ctx, id);
         case "notice-new":
           return noticeDialog(ctx, "announcement");
         case "event-new":
@@ -661,7 +668,7 @@ export function renderShared(root, view, ctx) {
         case "retreat-settings":
           return settingsDialog(ctx);
         case "push-defaults":
-          return await (await import("./notifications.js?v=ff06908153af")).editRetreatPushDefaults(ctx);
+          return await (await import("./notifications.js?v=ed585f43b912")).editRetreatPushDefaults(ctx);
       }
     } catch (err) {
       button.disabled = false;
