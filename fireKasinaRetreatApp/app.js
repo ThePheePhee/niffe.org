@@ -1,18 +1,18 @@
-var _a, _b, _c, _d;
-import { icon } from "./icons.js?v=e5f92831381c";
-import { boardUpdates } from "./board-updates.js?v=e5f92831381c";
-import { appRoot, appURL } from "./app-path.js?v=e5f92831381c";
-import { renderShared, currentHouseItems } from "./shared.js?v=e5f92831381c";
-import { updateOutingNote } from "./outing-note.js?v=e5f92831381c";
-import { renderAlbum } from "./album.js?v=e5f92831381c";
-import { renderPreRetreat } from "./pre-retreat.js?v=e5f92831381c";
-import { renderUsefulInformation } from "./useful-information.js?v=e5f92831381c";
-import { renderRecipes } from "./recipes.js?v=e5f92831381c";
-import { attachAccountSettings } from "./account-settings.js?v=e5f92831381c";
-import { renderPractice, resetPracticeView } from "./practice.js?v=e5f92831381c";
-import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=e5f92831381c";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=e5f92831381c";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=e5f92831381c";
+var _a, _b, _c, _d, _e;
+import { icon } from "./icons.js?v=496032d188b3";
+import { boardUpdates } from "./board-updates.js?v=496032d188b3";
+import { appRoot, appURL, storagePrefix } from "./app-path.js?v=496032d188b3";
+import { renderShared, currentHouseItems } from "./shared.js?v=496032d188b3";
+import { updateOutingNote } from "./outing-note.js?v=496032d188b3";
+import { renderAlbum } from "./album.js?v=496032d188b3";
+import { renderPreRetreat } from "./pre-retreat.js?v=496032d188b3";
+import { renderUsefulInformation } from "./useful-information.js?v=496032d188b3";
+import { renderRecipes } from "./recipes.js?v=496032d188b3";
+import { attachAccountSettings } from "./account-settings.js?v=496032d188b3";
+import { renderPractice, resetPracticeView } from "./practice.js?v=496032d188b3";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=496032d188b3";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=496032d188b3";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=496032d188b3";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -62,6 +62,15 @@ document.addEventListener("focusin", dismissMenuOutside);
 const pagesHosted = ((_a = document.querySelector('meta[name="retreat-hosting"]')) == null ? void 0 : _a.content) === "pages" || ((_b = document.querySelector('meta[name="retreat-sample"]')) == null ? void 0 : _b.content) === "local";
 const shortHouse = pagesHosted && ((_c = document.querySelector('meta[name="retreat-short-house"]')) == null ? void 0 : _c.content) === "1";
 const display = shortHouse || ["display", "display.html"].some((path) => location.pathname === appURL(path).pathname);
+const loginGeneration = storagePrefix(appRoot.pathname, (_d = document.querySelector('meta[name="retreat-edition"]')) == null ? void 0 : _d.content) + "generation";
+function hasSavedLogin() {
+  var _a2;
+  try {
+    return pagesHosted && !display && ((_a2 = localStorage.getItem(loginGeneration)) == null ? void 0 : _a2.startsWith("saved-"));
+  } catch {
+    return false;
+  }
+}
 const einkEnabled = () => document.documentElement.hasAttribute("data-eink");
 function einkControl() {
   return `<label class="eink-control"><input type="checkbox" data-eink-toggle ${einkEnabled() ? "checked" : ""}><span>E-ink mode</span></label>`;
@@ -88,7 +97,7 @@ const selectView = () => {
   return Object.hasOwn(views, menuSection(route)) ? route : "house";
 };
 let user = null, state = null, entries = [], practiceLoaded = false, view = display ? "display" : selectView(), epoch = 0, requestNumber = 0, lastSync = 0, toastTimer;
-let loadingAuth = true, offline = false, rendered = "";
+let loadingAuth = true, retrySavedLogin = false, offline = false, rendered = "";
 const bus = "BroadcastChannel" in window ? new BroadcastChannel("fire-kasina-identity:" + appRoot.pathname) : null;
 const esc = (v) => String(v != null ? v : "").replace(
   /[&<>"']/g,
@@ -152,17 +161,19 @@ function stale() {
   );
 }
 async function api(path, options = {}) {
+  const stamp = epoch;
   if (pagesHosted) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=e5f92831381c") : import("./sample-api.js?v=e5f92831381c");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=496032d188b3") : import("./sample-api.js?v=496032d188b3");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
       clearTimeout(timer);
+      if (stamp !== epoch) throw new Error("The signed-in account changed. Reopen this page.");
       return await sampleApi(path, options);
     } catch (error) {
-      if (error.status === 401) await handleUnauthorized(path);
+      if (error.status === 401 && stamp === epoch) await handleUnauthorized(path);
       throw error;
     } finally {
       clearTimeout(timer);
@@ -187,7 +198,7 @@ async function api(path, options = {}) {
     throw new Error("Connection unavailable. Reconnect and check the latest entries before retrying.");
   }
   if (!response.ok) {
-    if (response.status === 401) await handleUnauthorized(path);
+    if (response.status === 401 && stamp === epoch) await handleUnauthorized(path);
     const data = await response.json().catch(() => ({}));
     throw Object.assign(new Error(data.error || "Could not load the retreat."), { status: response.status });
   }
@@ -215,6 +226,7 @@ function clearIdentity() {
   lastSync = 0;
   rendered = "";
   resetPracticeView();
+  retrySavedLogin = false;
   closeDialog();
   connection();
   loadingAuth = false;
@@ -314,7 +326,9 @@ function onSettingsExtras(container) {
     "Sign out?",
     `<p>Sign out of this device as ${esc(user)}.</p><button class="btn primary">Sign out</button>`,
     async () => {
+      const stamp = epoch;
       await api("/api/logout", { method: "POST", body: {} });
+      if (stamp !== epoch) return;
       bus == null ? void 0 : bus.postMessage("identity");
       clearIdentity();
     }
@@ -364,7 +378,7 @@ function onSettingsExtras(container) {
     }
   }
 }
-function signIn(mode = "login", firstName = "") {
+function signIn(mode = "login", firstName = "", rememberDevice = true) {
   const claiming = mode === "claim";
   const recovering = mode === "recover";
   const newPassword = claiming || recovering;
@@ -386,6 +400,11 @@ function signIn(mode = "login", firstName = "") {
   for (const node of main.querySelectorAll("[data-icon]")) node.innerHTML = icon(node.dataset.icon);
   for (const input of form.querySelectorAll("[data-field]")) input.name = input.dataset.field;
   if (!initial) form.elements.name.value = firstName;
+  const remember = form.querySelector("[data-remember]");
+  if (remember && pagesHosted) {
+    remember.closest("label").hidden = false;
+    remember.checked = rememberDevice;
+  }
   main.querySelector("#access-heading").textContent = heading;
   main.querySelector("[data-recovery-help]").hidden = !recovering;
   main.querySelector("[data-access-prompt]").textContent = recovering ? "" : claiming ? "Already have a password?" : "First visit?";
@@ -414,7 +433,7 @@ function signIn(mode = "login", firstName = "") {
   const toggles = main.querySelectorAll("[data-access-mode]");
   const error = form.querySelector(".form-error");
   for (const toggle of toggles) toggle.onclick = () => {
-    signIn(toggle.dataset.accessMode, form.elements.name.value);
+    signIn(toggle.dataset.accessMode, form.elements.name.value, remember == null ? void 0 : remember.checked);
     main.querySelector("#access-heading").focus();
   };
   form.querySelector("#reveal").onclick = (event) => {
@@ -459,19 +478,28 @@ function signIn(mode = "login", firstName = "") {
     if (newPassword && fields.confirmPassword.value !== password)
       return showError("Enter the same password in both fields.", fields.confirmPassword);
     ++epoch;
+    retrySavedLogin = false;
     loadingAuth = false;
     submit.disabled = true;
+    if (remember) remember.disabled = true;
     for (const toggle of toggles) toggle.disabled = true;
     form.setAttribute("aria-busy", "true");
     submit.textContent = claiming ? "Claiming account\u2026" : recovering ? "Saving password\u2026" : "Signing in\u2026";
     try {
       const result = await api(claiming ? "/api/claim" : recovering ? "/api/account/recover" : "/api/login", {
         method: "POST",
-        body: { name, password, ...newPassword ? { confirmPassword: fields.confirmPassword.value } : {}, ...recovering ? { code: fields.code.value.trim() } : {} }
+        body: {
+          name,
+          password,
+          ...pagesHosted ? { remember: (remember == null ? void 0 : remember.checked) === true } : {},
+          ...newPassword ? { confirmPassword: fields.confirmPassword.value } : {},
+          ...recovering ? { code: fields.code.value.trim() } : {}
+        }
       });
       if (!form.isConnected) return;
       epoch++;
       user = result.user;
+      if (result.storageUnavailable) toast("This browser could only keep you signed in for this tab.");
       bus == null ? void 0 : bus.postMessage("identity");
       await refresh(true);
       syncPushBinding(ctx()).catch(() => {
@@ -481,6 +509,7 @@ function signIn(mode = "login", firstName = "") {
       if (user && !state) render(true);
     } finally {
       submit.disabled = false;
+      if (remember) remember.disabled = false;
       for (const toggle of toggles) toggle.disabled = false;
       form.removeAttribute("aria-busy");
       submit.textContent = submitLabel;
@@ -629,6 +658,8 @@ async function restore() {
     return;
   }
   const stamp = epoch;
+  loadingAuth = true;
+  retrySavedLogin = false;
   try {
     const result = await api("/api/session");
     if (stamp !== epoch) return;
@@ -650,6 +681,8 @@ async function restore() {
     if (stamp === epoch) {
       loadingAuth = false;
       stale();
+      retrySavedLogin = !user && hasSavedLogin();
+      if (retrySavedLogin) connection("Reconnecting to confirm your saved sign-in\u2026");
       render();
     }
   }
@@ -664,7 +697,7 @@ function focusMain() {
   main.focus({ preventScroll: true });
   main.scrollIntoView({ block: "start" });
 }
-(_d = document.querySelector(".skip")) == null ? void 0 : _d.addEventListener("click", (event) => {
+(_e = document.querySelector(".skip")) == null ? void 0 : _e.addEventListener("click", (event) => {
   event.preventDefault();
   focusMain();
 });
@@ -709,6 +742,10 @@ window.addEventListener("online", () => {
 window.addEventListener("offline", stale);
 window.addEventListener("storage", (event) => {
   var _a2;
+  if (pagesHosted && !display && (event.key === loginGeneration || event.key === null)) {
+    if (!event.newValue || !bus) clearIdentity();
+    if (event.newValue && !bus) restore();
+  }
   if (pagesHosted && ((_a2 = event.key) == null ? void 0 : _a2.includes(":presence:"))) poll();
 });
 window.addEventListener("pageshow", (e) => {
@@ -727,7 +764,11 @@ dialog.addEventListener("close", () => {
 });
 async function poll() {
   var _a2;
-  if (document.hidden || loadingAuth || !(user || display)) return;
+  if (document.hidden || loadingAuth) return;
+  if (!user && !display) {
+    if (retrySavedLogin && navigator.onLine) await restore();
+    return;
+  }
   if (!display && dialog.open && !((_a2 = dialog.firstElementChild) == null ? void 0 : _a2.dataset.outingViewer)) {
     dialogUpdatePending = true;
     return;
@@ -773,5 +814,9 @@ setInterval(poll, 12e3);
 if (!shortHouse && "serviceWorker" in navigator)
   navigator.serviceWorker.register(appURL("sw.js"), { scope: appRoot.href }).catch(() => {
   });
-if (!display) render();
+if (hasSavedLogin() && !main.dataset.pendingAccess && !main.querySelector("#signin input:focus")) {
+  main.removeAttribute("data-entry-shell");
+  main.className = "app-page";
+  main.innerHTML = '<p class="loading" role="status">Signing you back in\u2026</p>';
+} else if (!display) render();
 restore();

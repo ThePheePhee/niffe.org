@@ -1,5 +1,5 @@
-import { attachFoodDownload, dietLabels } from "./food-report.js?v=e5f92831381c";
-import { onDialogClosed } from "./practice-voice.js?v=e5f92831381c";
+import { attachFoodDownload, dietLabels } from "./food-report.js?v=496032d188b3";
+import { onDialogClosed } from "./practice-voice.js?v=496032d188b3";
 function text(node, value) {
   if (node.textContent !== value) node.textContent = value;
 }

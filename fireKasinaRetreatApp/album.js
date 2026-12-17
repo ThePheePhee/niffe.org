@@ -1,5 +1,5 @@
-import { resizedPhoto } from "./practice-images.js?v=e5f92831381c";
-import { toBase64 } from "./backup-format.js?v=e5f92831381c";
+import { resizedPhoto } from "./practice-images.js?v=496032d188b3";
+import { toBase64 } from "./backup-format.js?v=496032d188b3";
 const dateFormat = new Intl.DateTimeFormat("en-NZ", {
   timeZone: "Pacific/Auckland",
   day: "numeric",

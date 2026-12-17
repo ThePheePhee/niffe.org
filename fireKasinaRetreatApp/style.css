@@ -535,6 +535,13 @@ fieldset {
   border: 0;
   color: var(--muted);
 }
+.remember-device {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  cursor: pointer;
+}
+.remember-device input { flex: none; margin: 0 .55rem 0 0; }
 .sign-submit {
   width: 100%;
   margin-top: 7px;
