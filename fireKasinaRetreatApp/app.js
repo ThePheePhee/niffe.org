@@ -1,18 +1,18 @@
 var _a, _b, _c, _d;
-import { icon } from "./icons.js?v=ed585f43b912";
-import { boardUpdates } from "./board-updates.js?v=ed585f43b912";
-import { appRoot, appURL } from "./app-path.js?v=ed585f43b912";
-import { renderShared, currentHouseItems } from "./shared.js?v=ed585f43b912";
-import { updateOutingNote } from "./outing-note.js?v=ed585f43b912";
-import { renderAlbum } from "./album.js?v=ed585f43b912";
-import { renderPreRetreat } from "./pre-retreat.js?v=ed585f43b912";
-import { renderUsefulInformation } from "./useful-information.js?v=ed585f43b912";
-import { renderRecipes } from "./recipes.js?v=ed585f43b912";
-import { attachAccountSettings } from "./account-settings.js?v=ed585f43b912";
-import { renderPractice, resetPracticeView } from "./practice.js?v=ed585f43b912";
-import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=ed585f43b912";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=ed585f43b912";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=ed585f43b912";
+import { icon } from "./icons.js?v=e5f92831381c";
+import { boardUpdates } from "./board-updates.js?v=e5f92831381c";
+import { appRoot, appURL } from "./app-path.js?v=e5f92831381c";
+import { renderShared, currentHouseItems } from "./shared.js?v=e5f92831381c";
+import { updateOutingNote } from "./outing-note.js?v=e5f92831381c";
+import { renderAlbum } from "./album.js?v=e5f92831381c";
+import { renderPreRetreat } from "./pre-retreat.js?v=e5f92831381c";
+import { renderUsefulInformation } from "./useful-information.js?v=e5f92831381c";
+import { renderRecipes } from "./recipes.js?v=e5f92831381c";
+import { attachAccountSettings } from "./account-settings.js?v=e5f92831381c";
+import { renderPractice, resetPracticeView } from "./practice.js?v=e5f92831381c";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=e5f92831381c";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=e5f92831381c";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=e5f92831381c";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -155,7 +155,7 @@ async function api(path, options = {}) {
   if (pagesHosted) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=ed585f43b912") : import("./sample-api.js?v=ed585f43b912");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=e5f92831381c") : import("./sample-api.js?v=e5f92831381c");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -496,6 +496,7 @@ function renderNavigation() {
   if (nav.dataset.key === navKey) return;
   nav.dataset.key = navKey;
   nav.hidden = !user || display;
+  if (!display) mast.querySelector(".wordmark").href = user ? "#house" : "./";
   mast.classList.toggle("member-header", !nav.hidden);
   setMenuOpen(false);
   menuLinks.innerHTML = nav.hidden ? "" : Object.entries(views).map(

@@ -1,4 +1,4 @@
-import { appRoot } from "./app-path.js?v=ed585f43b912";
+import { appRoot } from "./app-path.js?v=e5f92831381c";
 import {
   backupHTML,
   createRecovery,
@@ -6,11 +6,11 @@ import {
   encryptPractice,
   readBackupHTML,
   showRecovered
-} from "./backup-format.js?v=ed585f43b912";
-import { onDialogClosed } from "./practice-voice.js?v=ed585f43b912";
-import { shiftDay } from "./practice-stats.js?v=ed585f43b912";
-import { wallMinute } from "./time.js?v=ed585f43b912";
-import { renderJournalMail } from "./journal-mail.js?v=ed585f43b912";
+} from "./backup-format.js?v=e5f92831381c";
+import { onDialogClosed } from "./practice-voice.js?v=e5f92831381c";
+import { shiftDay } from "./practice-stats.js?v=e5f92831381c";
+import { wallMinute } from "./time.js?v=e5f92831381c";
+import { renderJournalMail } from "./journal-mail.js?v=e5f92831381c";
 const storageKey = (ctx) => "fire-kasina-backup:" + appRoot.pathname + ":" + ctx.user;
 const current = (ctx) => {
   var _a;

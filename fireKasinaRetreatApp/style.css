@@ -122,6 +122,8 @@ main:focus {
   align-items: center;
 }
 .wordmark {
+  color: var(--text);
+  text-decoration: none;
   font-family: var(--serif);
   font-size: 1.55rem;
   letter-spacing: -0.045em;
@@ -839,7 +841,6 @@ dialog form {
 .recipes-page [data-retry] { margin: .65rem 0; }
 .recipe-fields { display: grid; gap: 1rem; min-width: 0; border: 0; margin: 0; padding: 0; }
 
-.guide-home { color: var(--text); text-decoration: none; }
 .setup-guide { max-width: 44rem; padding-block: 2rem 3rem; }
 .setup-guide h1 { margin-bottom: 1.5rem; }
 .setup-guide section { padding-block: 1.25rem; border-top: 1px solid var(--line); }
