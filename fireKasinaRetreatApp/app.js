@@ -1,18 +1,18 @@
 var _a, _b, _c, _d, _e;
-import { icon } from "./icons.js?v=496032d188b3";
-import { boardUpdates } from "./board-updates.js?v=496032d188b3";
-import { appRoot, appURL, storagePrefix } from "./app-path.js?v=496032d188b3";
-import { renderShared, currentHouseItems } from "./shared.js?v=496032d188b3";
-import { updateOutingNote } from "./outing-note.js?v=496032d188b3";
-import { renderAlbum } from "./album.js?v=496032d188b3";
-import { renderPreRetreat } from "./pre-retreat.js?v=496032d188b3";
-import { renderUsefulInformation } from "./useful-information.js?v=496032d188b3";
-import { renderRecipes } from "./recipes.js?v=496032d188b3";
-import { attachAccountSettings } from "./account-settings.js?v=496032d188b3";
-import { renderPractice, resetPracticeView } from "./practice.js?v=496032d188b3";
-import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=496032d188b3";
-import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=496032d188b3";
-import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=496032d188b3";
+import { icon } from "./icons.js?v=5b0cbcc839cc";
+import { boardUpdates } from "./board-updates.js?v=5b0cbcc839cc";
+import { appRoot, appURL, storagePrefix } from "./app-path.js?v=5b0cbcc839cc";
+import { renderShared, currentHouseItems } from "./shared.js?v=5b0cbcc839cc";
+import { updateOutingNote } from "./outing-note.js?v=5b0cbcc839cc";
+import { renderAlbum } from "./album.js?v=5b0cbcc839cc";
+import { renderPreRetreat } from "./pre-retreat.js?v=5b0cbcc839cc";
+import { renderUsefulInformation } from "./useful-information.js?v=5b0cbcc839cc";
+import { renderRecipes } from "./recipes.js?v=5b0cbcc839cc";
+import { attachAccountSettings } from "./account-settings.js?v=5b0cbcc839cc";
+import { renderPractice, resetPracticeView } from "./practice.js?v=5b0cbcc839cc";
+import { renderArrivalSettings, syncArrival, pauseArrival, clearArrival } from "./arrival.js?v=5b0cbcc839cc";
+import { checkDailyBackup, clearBackupSession } from "./practice-backup.js?v=5b0cbcc839cc";
+import { renderNotifications, syncPushBinding, clearPushBinding } from "./notifications.js?v=5b0cbcc839cc";
 const main = document.querySelector("#main"), nav = document.querySelector("#navigation"), dialog = document.querySelector("#dialog");
 const entryHTML = main.hasAttribute("data-entry-shell") ? main.innerHTML : "";
 const notice = document.querySelector("#connection"), identity = document.querySelector("#identity");
@@ -165,7 +165,7 @@ async function api(path, options = {}) {
   if (pagesHosted) {
     let timer;
     try {
-      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=496032d188b3") : import("./sample-api.js?v=496032d188b3");
+      const bundle = shortHouse && location.origin === "https://niffe.org" ? import("./house-api.js?v=5b0cbcc839cc") : import("./sample-api.js?v=5b0cbcc839cc");
       const { sampleApi } = await Promise.race([bundle, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error("The retreat app could not load. Reconnect and reload this page.")), 2e4);
       })]);
@@ -566,7 +566,7 @@ function render(force = false) {
   rendered = view;
 }
 async function refresh(force = false) {
-  var _a2, _b2, _c2;
+  var _a2, _b2, _c2, _d2, _e2;
   if (!display && !user) return;
   if (user && nav.hidden) renderNavigation();
   const stamp = epoch, seq = ++requestNumber, current = view;
@@ -595,7 +595,10 @@ async function refresh(force = false) {
       privateRows = privateResult.entries;
     }
     const next = display ? result : result.state;
-    if (dialog.open) updateOutingNote(dialog.firstElementChild, next);
+    if (dialog.open) {
+      updateOutingNote(dialog.firstElementChild, next);
+      (_c2 = (_b2 = dialog.firstElementChild) == null ? void 0 : _b2.updateComments) == null ? void 0 : _c2.call(_b2, next);
+    }
     showSample(next.sample);
     const signature = (s) => {
       var _a3;
@@ -619,8 +622,8 @@ async function refresh(force = false) {
     lastSync = Date.now();
     connection();
     if (force || changed || rendered !== view) render();
-    else if (view === "album") (_b2 = main.querySelector("[data-album]")) == null ? void 0 : _b2.refreshAlbum();
-    else if (view === "pre-retreat") (_c2 = main.querySelector("[data-pre-retreat]")) == null ? void 0 : _c2.refreshFood();
+    else if (view === "album") (_d2 = main.querySelector("[data-album]")) == null ? void 0 : _d2.refreshAlbum();
+    else if (view === "pre-retreat") (_e2 = main.querySelector("[data-pre-retreat]")) == null ? void 0 : _e2.refreshFood();
     if (!display && user) {
       if (state.presenceUnavailable) pauseArrival();
       else syncArrival(ctx());
@@ -763,7 +766,7 @@ dialog.addEventListener("close", () => {
   }
 });
 async function poll() {
-  var _a2;
+  var _a2, _b2;
   if (document.hidden || loadingAuth) return;
   if (!user && !display) {
     if (retrySavedLogin && navigator.onLine) await restore();
@@ -771,7 +774,7 @@ async function poll() {
   }
   if (!display && dialog.open && !((_a2 = dialog.firstElementChild) == null ? void 0 : _a2.dataset.outingViewer)) {
     dialogUpdatePending = true;
-    return;
+    if (!((_b2 = dialog.firstElementChild) == null ? void 0 : _b2.updateComments)) return;
   }
   if (polling) {
     pollAgain = true;

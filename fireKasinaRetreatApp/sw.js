@@ -1,7 +1,7 @@
 const root = new URL(self.registration.scope);
 const atRoot = (path) => new URL(path, root).href;
 const namespace = "fire-kasina:" + root.pathname + ":";
-const SHELL = namespace + "shell:live-056130096d3a", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
+const SHELL = namespace + "shell:live-45b10a0da1fc", DEVICE = root.pathname === "/" ? "fk-device" : namespace + "device", BINDING = atRoot(".push-binding");
 function supportsWasmBigInt() {
   try {
     const bytes = Uint8Array.from([

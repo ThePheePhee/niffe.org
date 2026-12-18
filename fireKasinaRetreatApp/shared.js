@@ -1,8 +1,8 @@
-import { aucklandEpoch } from "./time.js?v=496032d188b3";
-import { renderHouseDisplay } from "./house-display.js?v=496032d188b3";
-import { openOutingNote, outingName } from "./outing-note.js?v=496032d188b3";
-import { dutyAlert } from "./duty-alert.js?v=496032d188b3";
-import { choreBalance } from "./chore-balance.js?v=496032d188b3";
+import { aucklandEpoch } from "./time.js?v=5b0cbcc839cc";
+import { renderHouseDisplay } from "./house-display.js?v=5b0cbcc839cc";
+import { openOutingNote, outingName } from "./outing-note.js?v=5b0cbcc839cc";
+import { dutyAlert } from "./duty-alert.js?v=5b0cbcc839cc";
+import { choreBalance } from "./chore-balance.js?v=5b0cbcc839cc";
 const escapeText = (value2) => String(value2 != null ? value2 : "").replace(
   /[&<>"']/g,
   (ch) => ({
@@ -25,6 +25,8 @@ const paths = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="m5 12 4 4L19 6"/>',
+  thumb: '<path d="M7 10H3v11h4zm0 0 5-8c2 0 3 1 2.5 3.5L14 9h5a2 2 0 0 1 2 2.4l-1.5 7.5A2.6 2.6 0 0 1 17 21H7"/>',
+  comment: '<path d="M7 18H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4z"/>',
   edit: '<path d="m14 5 5 5M4 20l5-1L21 7l-4-4L5 15l-1 5Z"/>',
   trash: '<path d="M4 6h16M9 6V3h6v3M7 6l1 15h8l1-15M10 9v8m4-8v8"/>',
   settings: '<path d="M3 6h11m4 0h3M3 12h3m4 0h11M3 18h9m4 0h5"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/>'
@@ -199,10 +201,23 @@ function noticeLists(state) {
   const events = state.notices.filter((n) => n.kind === "event" && (n.end || n.start) >= state.now).sort((a, b) => a.start.localeCompare(b.start));
   return { current, scheduled, history: history2, events };
 }
+function noticeFeedback(n) {
+  if (n.kind !== "announcement" || !n.reactions) return "";
+  const votes = ["up", "down"].map((direction) => {
+    const label2 = "Thumbs " + direction;
+    const count2 = n.reactions[direction];
+    return `<button type="button" data-action="notice-react"${data("id", n.id)} data-reaction="${direction}"
+      aria-pressed="${n.reactions.mine === direction}" title="${label2}" aria-label="${label2}, ${h(count2)}">${icon("thumb")}${h(count2)}</button>`;
+  }).join("");
+  const count = n.comments.length;
+  const label = count ? count + (count === 1 ? " comment" : " comments") : "Comment";
+  return `<div class="rt-notice-feedback" role="group" aria-label="Feedback on ${h(n.title)}">
+    ${votes}<button type="button" data-action="notice-comments"${data("id", n.id)} aria-haspopup="dialog">${icon("comment")}${label}</button></div>`;
+}
 function noticeRow(n, editable) {
   const isEvent = n.kind === "event";
   const time = isEvent && n.end ? `${when(n.start)} \u2013 ${n.start.slice(0, 10) === n.end.slice(0, 10) ? clock(n.end) : when(n.end)}` : when(n.start);
-  return `<article class="rt-notice"><div><small>${h(time)}</small><h3>${h(n.title)}</h3>${n.details ? `<p class="rt-preserve">${h(n.details)}</p>` : ""}${n.location ? `<p>${safeLocation(n.location)}</p>` : ""}</div>${editable ? iconAction("Edit " + n.title, "notice", n.id, "edit") : ""}</article>`;
+  return `<article class="rt-notice"><div><small>${h(time)}</small><h3>${h(n.title)}</h3>${n.details ? `<p class="rt-preserve">${h(n.details)}</p>` : ""}${n.location ? `<p>${safeLocation(n.location)}</p>` : ""}</div>${editable ? iconAction("Edit " + n.title, "notice", n.id, "edit") : ""}${noticeFeedback(n)}</article>`;
 }
 const nextMeal = (state) => state.duties.find((d) => d.kind === "meal" && !d.cancelled && isUpcomingDuty(d, state));
 export function currentHouseItems(state) {
@@ -434,6 +449,52 @@ function presenceDialog(ctx, person) {
     update();
   }
 }
+function commentsDialog(ctx, notice) {
+  let pending;
+  const form = modal(
+    ctx,
+    "Comments",
+    `<strong class="rt-comment-subject"></strong>
+    <ol class="rt-comments" aria-label="Comments" aria-live="polite" tabindex="0" hidden></ol>
+    ${field("Add a comment", '<textarea name="comment" rows="3" maxlength="1000" required></textarea>')}
+    ${save("Post comment")}`,
+    async (f) => {
+      const text = value(f, "comment");
+      if (!text) throw new Error("Enter a comment.");
+      if (text !== (pending == null ? void 0 : pending.text)) pending = { id: notice.id, text, commentId: crypto.randomUUID() };
+      f.elements.comment.readOnly = true;
+      try {
+        await ctx.mutate("notice.comment", pending);
+        if (ctx.isCurrent()) ctx.toast("Comment posted");
+      } finally {
+        f.elements.comment.readOnly = false;
+      }
+    }
+  );
+  const subject = form.querySelector(".rt-comment-subject");
+  const list = form.querySelector(".rt-comments");
+  const submit = form.querySelector('button[type="submit"]');
+  form.updateComments = (state) => {
+    const current = state.notices.find((n) => n.id === notice.id && n.reactions);
+    const title = (current == null ? void 0 : current.title) || "This announcement is no longer available.";
+    if (subject.textContent !== title) subject.textContent = title;
+    if (!form.dataset.saving) submit.disabled = !current;
+    if (!current) {
+      list.hidden = true;
+      list.replaceChildren();
+      return;
+    }
+    const added = current.comments.slice(list.children.length);
+    if (!added.length) return;
+    const atEnd = list.scrollHeight - list.clientHeight - list.scrollTop < 8;
+    list.insertAdjacentHTML("beforeend", added.map(
+      (c) => `<li><strong>${h(c.author)}</strong> <small>${h(when(c.createdAt))}</small><p class="rt-preserve">${h(c.text)}</p></li>`
+    ).join(""));
+    list.hidden = false;
+    if (atEnd) list.scrollTop = list.scrollHeight;
+  };
+  form.updateComments(ctx.state);
+}
 function noticeDialog(ctx, kind, n) {
   const event = kind === "event", names = ctx.state.people.map((p) => p.name);
   const title = n ? event ? "Edit event" : "Edit announcement" : event ? "Add event" : "Post announcement";
@@ -575,7 +636,7 @@ function settingsDialog(ctx) {
   });
 }
 export function renderShared(root, view, ctx) {
-  var _a, _b;
+  var _a, _b, _c;
   if (view === "display") return renderHouseDisplay(root, ctx);
   const { state, user } = ctx;
   const openArchives = view === "house" && currentUser === user ? Array.from(root.querySelectorAll("details[data-notice-group][open]"), (group) => group.dataset.noticeGroup) : [];
@@ -587,11 +648,14 @@ export function renderShared(root, view, ctx) {
   root.classList.add("rt-root");
   const content = view === "calendar" ? calendar(state, ctx) : view === "shopping" ? shopping(state) : view === "walks" ? walks(state) : view === "settings" ? settings(state, user) : renderHouse(state, user);
   const focusedOuting = root.contains(document.activeElement) && document.activeElement.dataset.outingPerson;
+  const focusedReaction = root.contains(document.activeElement) && document.activeElement.dataset.reaction;
+  const focusedId = focusedReaction && document.activeElement.dataset.id;
   root.innerHTML = `<div class="rt-view">${content}</div>`;
   for (const group of root.querySelectorAll("details[data-notice-group]"))
     group.open = openArchives.includes(group.dataset.noticeGroup);
   if (focusedOuting) (_a = root.querySelector(`[data-outing-person="${CSS.escape(focusedOuting)}"]`)) == null ? void 0 : _a.focus({ preventScroll: true });
-  if (view === "settings") (_b = ctx.onSettingsExtras) == null ? void 0 : _b.call(ctx, root.querySelector("[data-settings-extras]"));
+  if (focusedReaction) (_b = root.querySelector(`[data-reaction="${focusedReaction}"][data-id="${CSS.escape(focusedId)}"]`)) == null ? void 0 : _b.focus({ preventScroll: true });
+  if (view === "settings") (_c = ctx.onSettingsExtras) == null ? void 0 : _c.call(ctx, root.querySelector("[data-settings-extras]"));
   const container = root.querySelector(".rt-view");
   container.addEventListener("click", async (e) => {
     var _a2;
@@ -633,9 +697,24 @@ export function renderShared(root, view, ctx) {
         case "duty":
           return dutyDialog(ctx, find(state.duties));
         case "cook-reminder":
-          return await (await import("./notifications.js?v=496032d188b3")).editCookReminder(ctx, id);
+          return await (await import("./notifications.js?v=5b0cbcc839cc")).editCookReminder(ctx, id);
         case "notice-new":
           return noticeDialog(ctx, "announcement");
+        case "notice-comments":
+          return commentsDialog(ctx, find(state.notices));
+        case "notice-react": {
+          const group = button.closest(".rt-notice-feedback");
+          if (group.hasAttribute("aria-busy")) return;
+          group.setAttribute("aria-busy", "true");
+          const choice = button.dataset.reaction;
+          const reaction = find(state.notices).reactions.mine === choice ? null : choice;
+          try {
+            await ctx.mutate("notice.react", { id, reaction });
+          } finally {
+            group.removeAttribute("aria-busy");
+          }
+          break;
+        }
         case "event-new":
           return noticeDialog(ctx, "event");
         case "notice": {
@@ -668,7 +747,7 @@ export function renderShared(root, view, ctx) {
         case "retreat-settings":
           return settingsDialog(ctx);
         case "push-defaults":
-          return await (await import("./notifications.js?v=496032d188b3")).editRetreatPushDefaults(ctx);
+          return await (await import("./notifications.js?v=5b0cbcc839cc")).editRetreatPushDefaults(ctx);
       }
     } catch (err) {
       button.disabled = false;

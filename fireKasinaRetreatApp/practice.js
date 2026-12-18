@@ -1,9 +1,9 @@
-import { icon } from "./icons.js?v=496032d188b3";
-import { wallMinute, aucklandEpoch } from "./time.js?v=496032d188b3";
-import { duration, shiftDay, dayLabel, summarize, types } from "./practice-stats.js?v=496032d188b3";
-import { attachVoice, listenToSession, voiceFields } from "./practice-voice.js?v=496032d188b3";
-import { backupControls } from "./practice-backup.js?v=496032d188b3";
-import { attachImages, imageFields, viewImages } from "./practice-images.js?v=496032d188b3";
+import { icon } from "./icons.js?v=5b0cbcc839cc";
+import { wallMinute, aucklandEpoch } from "./time.js?v=5b0cbcc839cc";
+import { duration, shiftDay, dayLabel, summarize, types } from "./practice-stats.js?v=5b0cbcc839cc";
+import { attachVoice, listenToSession, voiceFields } from "./practice-voice.js?v=5b0cbcc839cc";
+import { backupControls } from "./practice-backup.js?v=5b0cbcc839cc";
+import { attachImages, imageFields, viewImages } from "./practice-images.js?v=5b0cbcc839cc";
 let tab = "dashboard", length = 7, end = null, selected = null, historyDate = "", historyLimit = 25;
 export function resetPracticeView() {
   unbindCloud();
